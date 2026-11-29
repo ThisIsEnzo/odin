@@ -106,7 +106,7 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
         <section className="request-section" aria-labelledby="request-visit-title"><div className="request-section-heading"><span aria-hidden="true">02</span><h2 id="request-visit-title">{t("visitTitle")}</h2></div>
           <div className="request-visit-fields">{input("visitDate", t("date"), "date")}{input("preferredStartTime", t("time"), "time")}</div>
           <p className="request-help" id="request-time-help">{t("timeHelp")}</p>
-</section>
+        </section>
         <section className="request-section" aria-labelledby="request-contact-title">
           <div className="request-section-heading"><span aria-hidden="true">03</span><h2 id="request-contact-title">{t("contactTitle")}</h2></div>
           <div className="request-contact-fields">{input("fullName", t("fullName"), "text", "name")}{input("email", t("email"), "email", "email")}{input("phone", t("phone"), "tel", "tel")}</div>

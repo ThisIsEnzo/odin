@@ -86,17 +86,12 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
     <div className="request-heading"><p className="eyebrow text-brand-primary">ON GROUND · KHAO MAI KAEO</p>
       <h1 ref={heading} tabIndex={-1}>{t(review ? "reviewTitle" : "title")}</h1><p>{t(review ? "reviewIntro" : "intro")}</p>
     </div>
-    <JourneyProgress ariaLabel={all("booking.v2.progress")} currentStep={review ? 1 : 0} labels={[t("visitTitle"), t("reviewTitle")]} />
+    <JourneyProgress ariaLabel={all("booking.v2.progress")} currentStep={review ? 1 : 0} labels={[t("choicesTitle"), t("reviewTitle")]} />
     {Object.keys(errors).length > 0 && <div ref={errorBox} tabIndex={-1} role="alert" className="request-errors"><p>{t("fixErrors")}</p><ul>{Object.keys(errors).map(path => <li key={path}><a href={`#${errorTarget(path)}`}>{errorLabel(path)}{message(path)}</a></li>)}</ul></div>}
     <p role="status" aria-live="polite" className="sr-only">{notice}</p>
     {!review ? <form noValidate onSubmit={e => {e.preventDefault(); goReview();}}>
       <fieldset disabled={busy} className="request-form-fields">
-        <section className="request-section" aria-labelledby="request-visit-title"><div className="request-section-heading"><span aria-hidden="true">01</span><h2 id="request-visit-title">{t("visitTitle")}</h2></div>
-          <div className="request-visit-fields">{input("visitDate", t("date"), "date")}{input("preferredStartTime", t("time"), "time")}</div>
-          <p className="request-help" id="request-time-help">{t("timeHelp")}</p>
-          <div className="request-contact-fields">{input("fullName", t("fullName"), "text", "name")}{input("email", t("email"), "email", "email")}{input("phone", t("phone"), "tel", "tel")}</div>
-        </section>
-        <section className="request-section" id="request-choices" tabIndex={-1} aria-labelledby="request-choices-title"><div className="request-section-heading"><span aria-hidden="true">02</span><h2 id="request-choices-title">{t("choicesTitle")}</h2></div>
+        <section className="request-section" id="request-choices" tabIndex={-1} aria-labelledby="request-choices-title"><div className="request-section-heading"><span aria-hidden="true">01</span><h2 id="request-choices-title">{t("choicesTitle")}</h2></div>
           <p className="request-help">{t("choicesHelp")}</p>
           {message("activities") && <p className="request-field-error">{message("activities")}</p>}
           <div className="request-card-grid">{catalog.map(activity => {
@@ -107,6 +102,14 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
           <h3 className="request-package-heading">{all("packages.heading")}</h3>
           <div className="request-card-grid">{packages.map(pack=><RequestPackageCard key={pack.id} pack={pack} selection={draft.packages?.find(s=>s.packageId===pack.id)} price={money(estimate.packages?.find(s=>s.packageId===pack.id)?.amount??null)} onChange={value=>change({packages:packages.flatMap(p=>{const chosen=p.id===pack.id?value:draft.packages?.find(s=>s.packageId===p.id);return chosen?[chosen]:[];})})}/>)}</div>
           {(draft.activities.length > 0 || !!draft.packages?.length) && <RequestEstimate amount={estimate.amount} snapshot={estimate.promotions} packageDiscounts={estimate.packageDiscounts} locale={locale} money={money}/>}
+        </section>
+        <section className="request-section" aria-labelledby="request-visit-title"><div className="request-section-heading"><span aria-hidden="true">02</span><h2 id="request-visit-title">{t("visitTitle")}</h2></div>
+          <div className="request-visit-fields">{input("visitDate", t("date"), "date")}{input("preferredStartTime", t("time"), "time")}</div>
+          <p className="request-help" id="request-time-help">{t("timeHelp")}</p>
+</section>
+        <section className="request-section" aria-labelledby="request-contact-title">
+          <div className="request-section-heading"><span aria-hidden="true">03</span><h2 id="request-contact-title">{t("contactTitle")}</h2></div>
+          <div className="request-contact-fields">{input("fullName", t("fullName"), "text", "name")}{input("email", t("email"), "email", "email")}{input("phone", t("phone"), "tel", "tel")}</div>
         </section>
         <section className="request-section request-notes"><label htmlFor="request-notes">{t("notes")}</label><span>{t("optional")}</span>
           <textarea className="request-input" id="request-notes" name="notes" rows={4} maxLength={500} value={draft.notes ?? ""} aria-invalid={!!message("notes")} onChange={e => change({notes: e.target.value})}/>

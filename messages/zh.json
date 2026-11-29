@@ -25,7 +25,7 @@
     "contact": "联系我们",
     "privacy": "隐私政策",
     "terms": "服务条款",
-    "bookNow": "规划到访"
+    "bookNow": "提交到访申请"
   },
   "footer": {
     "tagline": "骑马。探索。放松。用餐。",
@@ -35,14 +35,14 @@
     "languageHeading": "语言",
     "distanceFromPattaya": "距芭堤雅约 {distance}",
     "rightsReserved": "版权所有。",
-    "requestContact": "规划到访"
+    "requestContact": "提交到访申请"
   },
   "home": {
     "badge": "初版预览",
     "heroKicker": "骑马 · 探索 · 放松 · 用餐",
     "heroTitle": "让时光慢下来",
     "heroSubtitle": "骑马漫游，桑拿放松，再享一顿美食。",
-    "heroNote": "提交申请后，我们的团队会直接与您确认名额。",
+    "heroNote": "提交申请并不代表到访已获确认。我们的团队会审核详情，并与您联系确认是否有空位。",
     "secondaryCta": "浏览体验",
     "statDistanceLabel": "距芭堤雅的距离",
     "statDistance": "距芭堤雅 {distance}",
@@ -79,7 +79,7 @@
     "hours": "营业时间 {open}–{close}",
     "maxWeight": "最大承重 {max} 公斤",
     "priceFrom": "起价 {amount} {currency}",
-    "bookCta": "了解此体验",
+    "bookCta": "申请此体验",
     "pricePending": "由经理确认"
   },
   "whyOdin": {
@@ -128,14 +128,14 @@
     "hoursLabel": "每日营业",
     "avgSpendLabel": "人均消费",
     "menuComingSoon": "完整菜单详情即将公布。",
-    "cta": "规划到访"
+    "cta": "提交到访申请"
   },
   "packages": {
     "heading": "套餐",
     "intro": "选择乡野体验套餐。套餐价格与活动安排由经理确认。",
     "includesRestaurant": "含餐厅用餐",
     "mockNote": "套餐价格与安排由经理确认。",
-    "cta": "了解套餐",
+    "cta": "申请此套餐",
     "familyDay": {
       "title": "家庭日",
       "description": "适合全家人的轻松一天：小马骑乘、农场时光，以及在我们餐厅用餐。"
@@ -214,7 +214,7 @@
   "finalCta": {
     "heading": "准备好安排您在 ON GROUND 的一天了吗？",
     "body": "提交申请，我们的团队会直接与您确认可预订时间。",
-    "primaryCta": "规划到访",
+    "primaryCta": "提交到访申请",
     "secondaryCta": "浏览体验"
   },
   "booking": {
@@ -249,8 +249,8 @@
       "invalidUnitCount": "请选择足够的车辆，每位参加者最多一辆。",
       "unexpectedUnitCount": "此体验无需填写车辆数量。"
     },
-    "pageTitle": "规划到访",
-    "pageIntro": "告诉我们您想参加的活动以及时间——我们的团队会直接与您联系，确认是否可以预约。",
+    "pageTitle": "提交到访申请",
+    "pageIntro": "请提供您希望到访的日期和时间、联系方式，以及感兴趣的体验项目。我们的团队会审核申请，并与您联系确认是否有空位、具体时间和最终价格。",
     "packageContext": "此项目属于「{packageName}」套餐——请选择您想优先申请预约的体验项目。",
     "steps": {
       "experience": "体验项目",
@@ -293,7 +293,7 @@
     "success": {
       "badge": "已收到请求",
       "title": "申请已收到",
-      "body": "感谢您。我们已收到您的申请，团队会核对详情并与您联系确认名额。",
+      "body": "感谢您。我们已收到您的申请。团队会审核详情，并与您联系确认是否有空位、具体时间和最终价格。您的到访目前尚未得到确认。",
       "reference": "参考编号：{id}",
       "backHome": "返回首页",
       "viewExperiences": "返回体验项目"
@@ -388,8 +388,8 @@
       "startsFrom": "起价"
     },
     "v3": {
-      "title": "安排您的到访",
-      "intro": "选择日期，填写来访信息，再挑选心仪的体验。其余细节由我们的经理为您协调。",
+      "title": "提交到访申请",
+      "intro": "请提供您希望到访的日期和时间、联系方式，以及感兴趣的体验项目。我们的团队会审核申请，并与您联系确认是否有空位、具体时间和最终价格。",
       "visitTitle": "您的到访",
       "date": "到访日期",
       "time": "希望到达的时间",

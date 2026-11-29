@@ -25,7 +25,7 @@
     "contact": "Contact",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "bookNow": "Plan Your Visit"
+    "bookNow": "Request a Visit"
   },
   "footer": {
     "tagline": "Ride. Explore. Relax. Eat.",
@@ -35,14 +35,14 @@
     "languageHeading": "Language",
     "distanceFromPattaya": "Approximately {distance} from Pattaya",
     "rightsReserved": "All rights reserved.",
-    "requestContact": "Plan Your Visit"
+    "requestContact": "Send a Visit Request"
   },
   "home": {
     "badge": "Foundation preview",
     "heroKicker": "Ride · Explore · Relax · Eat",
     "heroTitle": "A slower kind of day.",
     "heroSubtitle": "Ride the trails. Unwind in the sauna. Stay for the table.",
-    "heroNote": "Send a request — our team will confirm availability with you directly.",
+    "heroNote": "Sending a request does not confirm your visit. Our team will review the details and contact you to confirm availability.",
     "secondaryCta": "Explore Experiences",
     "statDistanceLabel": "Distance from Pattaya",
     "statDistance": "{distance} from Pattaya",
@@ -79,7 +79,7 @@
     "hours": "Open {open}–{close}",
     "maxWeight": "Max weight {max} kg",
     "priceFrom": "From {amount} {currency}",
-    "bookCta": "Explore Experience",
+    "bookCta": "Request this experience",
     "pricePending": "Manager to confirm"
   },
   "whyOdin": {
@@ -128,14 +128,14 @@
     "hoursLabel": "Open daily",
     "avgSpendLabel": "Average spend",
     "menuComingSoon": "Full menu details coming soon.",
-    "cta": "Plan Your Visit"
+    "cta": "Request a Visit"
   },
   "packages": {
     "heading": "Packages",
     "intro": "Choose a countryside package. Package prices and activity arrangements will be confirmed by our manager.",
     "includesRestaurant": "Includes restaurant",
     "mockNote": "Package price and arrangements require manager confirmation.",
-    "cta": "Explore Package",
+    "cta": "Request this package",
     "familyDay": {
       "title": "Family Day",
       "description": "A relaxed day for the whole family: pony riding, time on the farm, and a meal at our restaurant."
@@ -214,7 +214,7 @@
   "finalCta": {
     "heading": "Ready to plan your day at ON GROUND?",
     "body": "Send a request and our team will confirm availability with you directly.",
-    "primaryCta": "Plan Your Visit",
+    "primaryCta": "Request a Visit",
     "secondaryCta": "Explore Experiences"
   },
   "booking": {
@@ -249,8 +249,8 @@
       "invalidUnitCount": "Choose enough vehicles for your guests, up to one per guest.",
       "unexpectedUnitCount": "Vehicle count is not needed for this experience."
     },
-    "pageTitle": "Plan Your Visit",
-    "pageIntro": "Tell us what you'd like to do and when — our team will follow up directly to confirm availability.",
+    "pageTitle": "Send a Visit Request",
+    "pageIntro": "Tell us when you would like to visit, how to contact you and which experiences interest you. Our team will review your request and contact you to confirm availability, timing and final prices.",
     "packageContext": "Part of the {packageName} package — choose which experience you'd like to request first.",
     "steps": {
       "experience": "Experience",
@@ -293,7 +293,7 @@
     "success": {
       "badge": "Received",
       "title": "Request Received",
-      "body": "Thank you. Your request has been received. Our team will review the details and contact you to confirm availability.",
+      "body": "Thank you. We have received your request. Our team will review the details and contact you to confirm availability, timing and final prices. Your visit is not confirmed yet.",
       "reference": "Reference: {id}",
       "backHome": "Back to home",
       "viewExperiences": "Back to Experiences"
@@ -388,8 +388,8 @@
       "startsFrom": "Starts from"
     },
     "v3": {
-      "title": "Plan your visit",
-      "intro": "Choose a day, tell us who is coming and pick your experiences. Our manager will take care of the details.",
+      "title": "Your visit request",
+      "intro": "Share your preferred visit date and time, contact details and the experiences you are interested in. Our team will review the request and confirm availability, timing and final prices with you.",
       "visitTitle": "Your visit",
       "date": "Visit date",
       "time": "Preferred arrival time",

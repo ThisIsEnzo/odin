@@ -12,6 +12,7 @@ import {buttonVariants} from "@/components/ui/Button";
 import {RequestEstimate} from "./RequestEstimate";
 import {RequestReceived} from "./RequestReceived";
 import {RequestActivityCard} from "./RequestActivityCard";
+import {JourneyProgress} from "./JourneyProgress";
 
 export interface BookingFlowProps {locale: Locale; initialExperienceId: ExperienceId | null; contextPackageId: string | null}
 export function BookingFlow({locale, initialExperienceId, contextPackageId}: BookingFlowProps) {
@@ -85,6 +86,7 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
     <div className="request-heading"><p className="eyebrow text-brand-primary">ON GROUND · KHAO MAI KAEO</p>
       <h1 ref={heading} tabIndex={-1}>{t(review ? "reviewTitle" : "title")}</h1><p>{t(review ? "reviewIntro" : "intro")}</p>
     </div>
+    <JourneyProgress ariaLabel={all("booking.v2.progress")} currentStep={review ? 1 : 0} labels={[t("visitTitle"), t("reviewTitle")]} />
     {Object.keys(errors).length > 0 && <div ref={errorBox} tabIndex={-1} role="alert" className="request-errors"><p>{t("fixErrors")}</p><ul>{Object.keys(errors).map(path => <li key={path}><a href={`#${errorTarget(path)}`}>{errorLabel(path)}{message(path)}</a></li>)}</ul></div>}
     <p role="status" aria-live="polite" className="sr-only">{notice}</p>
     {!review ? <form noValidate onSubmit={e => {e.preventDefault(); goReview();}}>

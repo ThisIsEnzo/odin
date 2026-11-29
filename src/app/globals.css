@@ -1556,3 +1556,55 @@ section[id] { scroll-margin-top: 7rem; }
 @media (prefers-reduced-motion: reduce) {
   .arrival-img { animation: none; }
 }
+
+
+/* 06B — compact, accessible progress indicator for the request/review journey. */
+.estate-booking .booking-journey-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: 42rem;
+  margin: 2rem 0 1.25rem;
+}
+.estate-booking .booking-journey-step {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-width: 0;
+  padding: .7rem 0;
+  border-top: 2px solid var(--color-hairline);
+  color: var(--color-text-secondary);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+.estate-booking .booking-journey-step[data-state="current"] {
+  border-top-color: var(--estate-clay);
+  color: var(--estate-forest);
+  font-weight: 650;
+}
+.estate-booking .booking-journey-step[data-state="complete"] {
+  border-top-color: var(--estate-forest);
+  color: var(--estate-forest);
+}
+.estate-booking .booking-journey-step-number {
+  display: grid;
+  flex: 0 0 1.8rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+.estate-booking .booking-journey-step[data-state="complete"] .booking-journey-step-number {
+  background: var(--estate-forest);
+  border-color: var(--estate-forest);
+  color: var(--estate-linen);
+}
+.estate-booking .booking-journey-step-label { min-width: 0; }
+@media (max-width: 480px) {
+  .estate-booking .booking-journey-progress { gap: .5rem; }
+  .estate-booking .booking-journey-step { align-items: flex-start; gap: .45rem; font-size: .75rem; }
+  .estate-booking .booking-journey-step-number { flex-basis: 1.55rem; width: 1.55rem; height: 1.55rem; }
+}

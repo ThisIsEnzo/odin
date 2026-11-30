@@ -8,11 +8,7 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 ::-webkit-scrollbar-thumb:hover { background: var(--le-clay); }
 ::selection { background: var(--le-ochre); color: var(--le-charcoal); }
 
-/* Hero — warm reflected light over the real farm photograph */
-
-@media (max-width: 767px) {
-
-}
+/* Hero — image treatment is defined in living-estate.css */
 
 /* Editorial statement — scaled for a calmer desktop reading measure. */
 .st {

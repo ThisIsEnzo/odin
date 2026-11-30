@@ -1,43 +1,40 @@
-# Hero art direction and QA — Iteration 06C
+# Hero — art direction and QA
 
 ## Priority
-
-The homepage Hero is the most important visual deliverable in the reference-led redesign. It must establish the quality benchmark for the rest of the site.
-
+The homepage Hero is the primary visual deliverable in Iteration 06C and sets the quality benchmark for ON GROUND.
 Reference: https://www.yachtrentalpattaya.com/
 
-## Current implementation decisions
+## Direction
+The arrival-frame composition uses one dominant authentic farm photograph, a left-anchored editorial column (kicker, heading, supporting line, two ranked actions), a restrained desktop location rail, and a linen arrival strip with existing facts: distance from Pattaya, restaurant hours and count of bookable experiences. It retains THE LIVING ESTATE palette and does not copy Bluewater branding or media.
 
-- Retain the existing authentic ON GROUND Hero asset: `public/images/hero/odin-hero-2.jpg`.
-- Keep a full-width photographic stage below the established ON GROUND navigation.
-- Use a stronger left-to-right darkening gradient for text contrast and a lower vignette for the CTA/facts area.
-- Maintain a left-aligned editorial message, one primary request action and one experience-discovery action.
-- Use existing localized proof facts only: approximate distance from Pattaya and number of bookable experiences.
-- Use responsive type sizes and separate desktop/mobile gradient, spacing and image crop rules.
-- Keep the original ON GROUND brand palette and wordmark; do not reproduce Bluewater's logo, colors or page composition.
-- Render the Hero heading as complete localized text rather than a whitespace-based word animation, avoiding incorrect segmentation for Thai and Chinese.
+The heading is rendered as complete localized text; no whitespace-based SplitText segmentation is used for Thai or Chinese.
 
-## Asset assessment limitation
+## Selected source image
+- `public/images/hero/odin-hero-2.jpg`, 2752 × 1536 (16:9), approximately 3.9 MB.
+- Supplied asset assessment: wide sunset farm scene, pavilion on the right, people and horse near the middle, mountains and open sky above.
+- `odin-hero-3.jpg` is a byte-identical duplicate of the restaurant image and remains assigned to Restaurant.
 
-The existing Hero asset is retained from the current implementation. The repository source marks the local photography as authentic, but this session could not inspect the binary image pixels in a local browser/editor. Its focal point, sharpness and exact mobile crop therefore still require visual confirmation. If it is not strong enough, request a new real property photograph rather than substituting stock or generated imagery.
+The Hero uses Next.js Image with `priority`, `sizes="100vw"` and quality 82. Actual optimized response size and LCP have not been measured. The existing image optimizer requires `sharp` and was not run.
 
-## Required visual QA before merge
+## Responsive composition
+Desktop uses a stage accounting for the header and arrival strip, with a focal point starting at 50% 58%. Mobile uses a CSS crop at 58% 52%, a shorter stage, hidden vertical rail and full-width primary action. The facts stack on narrow screens and become three columns from 768px. Thai and Chinese use locale-specific line-height and neutral letter spacing.
 
-Capture and inspect the real rendered homepage at:
+No dedicated mobile crop is present. The CSS crop is a reasoned fallback, not a substitute for a purpose-shot portrait image.
 
-- Desktop: 1280 × 800, 1440 × 900, 1920 × 1080.
-- Mobile: 360 × 800, 390 × 844, 430px width.
+## Motion and accessibility
+A restrained 1.6-second image settle is disabled under `prefers-reduced-motion`. Heading and actions are ordinary text and links and do not depend on animation.
 
-Check:
+## Verification status — NOT PASSED
+- Reference screenshots at 1440 × 900, 1920 × 1080 and 390 × 844 were not captured.
+- Implementation screenshots at 1280 × 800, 1440 × 900, 1920 × 1080, 360 × 800, 390 × 844 and 430px were not captured.
+- No rendered browser comparison was performed.
+- Typecheck, unit tests and production build were not run.
+- Image focal point, text/photo collision, contrast, mobile crop, strip wrapping and LCP remain unverified.
 
-- Hero image fills the frame without stretching or an awkward crop.
-- The main subject remains visible on desktop and mobile.
-- Text does not cover the focal subject and remains readable.
-- The heading and supporting line have balanced line lengths.
-- Primary and secondary actions remain visually distinct and discoverable.
-- The proof rail does not collide with the CTA or become too dense on mobile.
-- Header/Hero transition, safe areas and next-section seam feel deliberate.
-- Reduced-motion mode leaves all content visible immediately.
-- No horizontal overflow or browser console errors.
-
-Reference-vs-implementation screenshots were not captured in this implementation session. The Hero quality gate is therefore documented but not marked passed.
+## Required follow-up before merge
+1. Run `npm ci`, `npm run typecheck`, `npm test` and `npm run build`.
+2. Capture the viewport matrix above in EN, RU, TH and ZH on the real Preview build.
+3. Compare composition quality against the reference without imitating its brand.
+4. Check subject visibility, contrast, CTA position, arrival-strip wrapping, reduced motion and console errors.
+5. Measure Hero response size and LCP; optimize based on measurement.
+6. If mobile framing is weak, request a real portrait-oriented farm photo (4:5 or 3:4); do not use stock or generated imagery as venue photography.

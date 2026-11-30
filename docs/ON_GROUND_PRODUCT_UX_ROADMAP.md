@@ -2,10 +2,10 @@
 
 **Scope:** Follow-up work identified during the Iteration 05 UX/UI audit  
 **Target:** Tourists and residents in Pattaya / Chon Buri  
-**Branch:** `feature/odin-cinematic-experiences-iteration`  
+**Current implementation branch:** `feature/odin-06c-reference-led-redesign`  
 **Status:** Planning document — no implementation work or business facts are implied by this roadmap.
 
-This roadmap turns the audit findings into an ordered delivery plan. The delivery order is intentional: fix the visitor experience, content, localization, responsive/accessibility, SEO and performance first. Production credentials, integrations and end-to-end message delivery are the final launch gate, so we configure and verify them only after the rest of the journey is stable.
+This roadmap turns the audit findings into an ordered delivery plan. **Updated decision (30 November 2026): all remaining owner-supplied business confirmations are collected together in 06H, immediately before deployment.** Missing owner answers must not block UX, architecture, localization or technical work in 06C–06G. Until 06H, existing mock/provenance safeguards remain in force and unverified values must not be presented as facts. Production configuration and end-to-end delivery are also part of the final 06H launch gate.
 
 ## Principles and constraints
 
@@ -20,14 +20,13 @@ This roadmap turns the audit findings into an ordered delivery plan. The deliver
 
 | Priority | Workstream | Outcome | Dependency |
 |---|---|---|---|
-| Final launch gate | Enquiry delivery and production configuration | A real request reaches the business reliably | Production environment access and a confirmed delivery channel; complete after all UX/content/QA work |
-| P0 — trust / conversion | CTA and enquiry-state language | Visitors understand they are submitting a request, not receiving a confirmed booking | Confirm actual response/confirmation process |
-| P1 — high | Booking journey UX | Visitors choose what they want before being asked for personal details | Review current flow and preserve API/schema behaviour |
-| P1 — high | Business trust and visit planning | Accurate location, contact, directions and visit information | Owner-supplied verified business facts |
-| P1 — high | Photography and media content | Distinct, authentic imagery for each experience | Real venue photo assets and usage approval |
-| P1 — high | Locale quality | Correct typography and readable content in all four languages | Native-language review, especially TH and ZH |
-| P2 — quality | Responsive and accessibility QA | Reliable keyboard, touch, contrast and reduced-motion behaviour | Stable Preview build |
-| P2 — quality | SEO, metadata and performance | Consistent share previews, indexing metadata and efficient media | Confirmed canonical production URL and final image assets |
+| P0 — trust / conversion | Request language and booking UX | Visitors understand the request process and can submit a clear, reviewable request | Preserve current API/schema and request semantics |
+| P1 — high | 06C reference-led website redesign | Premium Hero, discoverable experience catalogue, useful detail pages and clearer conversion path | Existing canonical data and mock safeguards |
+| P1 — high | 06D photography and media | Distinct, authentic imagery with responsive delivery | Existing assets now; new owner-approved photography in 06H |
+| P1 — high | 06E localization | Correct EN / TH / RU / ZH content and typography | Technical localization now; owner copy approval in 06H |
+| P2 — quality | 06F responsive and accessibility QA | Reliable keyboard, touch, contrast and reduced-motion behavior | Stable Preview build |
+| P2 — quality | 06G SEO and performance | Consistent metadata, indexing and efficient media | Canonical production URL confirmed in 06H |
+| Final launch gate | 06H owner verification and production launch | All public facts are confirmed and real enquiry delivery is verified | Owner confirmation, Vercel access, production database and approved delivery channel |
 
 ---
 
@@ -51,6 +50,8 @@ This roadmap turns the audit findings into an ordered delivery plan. The deliver
 ---
 
 ## P1 — Improve conversion, confidence and visit planning
+
+**Scheduling rule:** the factual-content tasks below remain documented, but all owner approvals and replacements are deferred to 06H. Do not block 06C–06G while waiting for those answers. Keep mock data hidden and use explicit pending states until the final verification pass.
 
 ### P1.1 Review and improve BookingFlow sequence
 
@@ -244,11 +245,28 @@ Run a browser QA matrix on the actual Preview deployment:
 
 ---
 
-## Final launch gate — Production enquiry delivery
+## Final launch gate — Owner verification & production launch
 
-This work is deliberately scheduled **last**, after the public-facing flow, verified content, localization, responsive/accessibility QA, SEO and performance work are complete. Do not delay the current UX fixes while waiting for production API credentials.
+This is the last step immediately before deployment. It collects **all remaining confirmations from the business owner** and verifies the production enquiry pipeline. Do not move these questions into earlier implementation slices.
 
-### P0.1 Verify production enquiry delivery
+### 06H.1 Confirm all public business information
+
+- Confirm the exact visitor-facing address and correct map pin.
+- Confirm phone, email, WhatsApp and LINE contacts and which channels are monitored.
+- Confirm activity and restaurant operating/visit hours, weekly closure days and seasonal restrictions.
+- Confirm walk-in/request requirements, parking, arrival arrangements and access restrictions.
+- Confirm activity prices, duration options, units, capacity and all safety/age/weight policies.
+- Confirm every package's composition, duration, participants, exclusions, price and discount rules.
+- Confirm restaurant opening rules, menu items, availability and prices.
+- Approve real photography, image descriptions and permissions for any identifiable people.
+- Approve real customer testimonials and permission to publish, or remove the section.
+- Approve privacy/terms and data-retention content for the actual operating jurisdiction.
+- Review all confirmed business facts and their EN / TH / RU / ZH translations.
+- Replace or remove every mock value, pending placeholder and outdated claim before public deployment.
+
+Record the owner's source, confirmation date and the code/data field updated for each item. Never put secrets or unnecessary personal data in source control.
+
+### 06H.2 Verify production enquiry delivery
 
 **Audit finding:** The Iteration 05 implementation note records that Vercel environment variables were not configured and that real enquiry delivery was therefore not ready. This is a documented deployment risk; the current live configuration must be rechecked rather than assumed.
 
@@ -272,22 +290,22 @@ This work is deliberately scheduled **last**, after the public-facing flow, veri
 - Failure states are visible to the visitor and diagnosable by the team.
 - No secrets or personal data are exposed in client logs.
 
-**Blocked by:** Vercel project access, confirmed production integration details and a person who can verify receipt.
+**Blocked by:** completed 06H owner confirmations, Vercel project access, a provisioned production database, approved delivery-channel credentials and a person who can verify receipt.
 
-## Delivery sequence
+## Updated delivery sequence
 
 | Slice | Scope | Exit gate |
 |---|---|---|
-| 06A | CTA / enquiry copy consistency | All states truthfully describe request vs confirmation |
-| 06B | Booking journey UX review and improvements | Full flow works without losing state or breaking contracts |
-| 06C | Verified location, contact, restaurant and package content | All published business facts approved by owner |
-| 06D | Authentic photo replacement and media optimization | Distinct, correct images across core sections |
-| 06E | EN / TH / RU / ZH typography and copy QA | Locale matrix passes |
-| 06F | Responsive + accessibility QA | Viewport, keyboard, contrast and reduced-motion checks pass |
-| 06G | SEO + performance final pass | Metadata, runtime and performance checks documented |
-| 06H | Production enquiry configuration and end-to-end delivery verification | Real test request reaches the business reliably |
+| 06A | CTA & enquiry copy consistency | All states truthfully describe request vs confirmation |
+| 06B | Booking journey UX | Visitors choose experiences before contact details; existing request behavior is preserved |
+| 06C | Reference-led website redesign, conversion/trust improvements and Hero-first visual refinement | Homepage, experience catalogue and four detail pages are implemented; Hero has a documented visual QA gate |
+| 06D | Photography & media | Existing media is audited/optimized; new property photography is added only when available and approved |
+| 06E | EN / TH / RU / ZH localization | Locale content and typography are reviewed across the new information architecture |
+| 06F | Responsive & accessibility QA | Viewport, keyboard, contrast and reduced-motion checks pass |
+| 06G | SEO & performance | Metadata, runtime and performance checks are documented |
+| 06H | Final owner verification & production launch | All business facts are confirmed, mock content is replaced or removed, production integrations and end-to-end request delivery pass |
 
-Slices may be split into smaller PRs. The production enquiry integration is intentionally the final implementation/verification step and must pass before public launch. P1 content work depends on verified owner inputs and should not be filled with placeholders disguised as facts.
+All owner confirmations — address/map pin, contact channels, actual opening and visit hours, access/parking, menu and prices, activity policies, package terms, photo permissions, legal content and review permissions — are deliberately grouped in 06H. Work in 06C–06G must not invent those values or wait for them.
 
 ## Release checklist
 
@@ -308,3 +326,12 @@ Slices may be split into smaller PRs. The production enquiry integration is inte
 This roadmap is based on the Iteration 05 source/documentation review and the preliminary UX audit. The Preview URL was protected by Vercel Authentication during that audit, so computed browser styles, live console/network behaviour and the actual 1440 × 900 / 375 × 812 rendering were not independently verified. Findings described as hypotheses or verification tasks must be confirmed in the browser before implementation is treated as a defect.
 
 The roadmap is planning documentation only. It does not claim that any item above has been implemented, tested, or released.
+
+
+## 06C implementation notes
+
+The reference-led redesign adds a real experience catalogue and individual activity pages while preserving Booking V3. The Hero is the primary visual quality gate; source-level changes alone are not acceptance. See:
+
+- [Bluewater reference benchmark](REFERENCE_BENCHMARK_BLUEWATER.md)
+- [Iteration 06C reference-led redesign](ITERATION_06C_REFERENCE_LED_REDESIGN.md)
+- [Hero art direction and QA](HERO_ART_DIRECTION_AND_QA.md)

@@ -385,7 +385,8 @@
       },
       "price": "Price",
       "from": "From {amount}",
-      "startsFrom": "Starts from"
+      "startsFrom": "Starts from",
+      "capacityNote": "Up to {max} guests per vehicle"
     },
     "v3": {
       "title": "Your visit request",
@@ -441,6 +442,41 @@
       "subtotal": "Package subtotal",
       "shared": "Shared",
       "solo": "Solo"
+    }
+  },
+  "plan": {
+    "kicker": "Before your visit",
+    "cta": "Plan your visit"
+  },
+  "catalogue": {
+    "kicker": "Experiences",
+    "title": "Choose your experience",
+    "intro": "Four ways to spend a day at ON GROUND. Approved prices are shown; anything unconfirmed is marked for manager confirmation.",
+    "details": "Details",
+    "glance": "At a glance",
+    "hoursLabel": "Operating hours",
+    "capacity": "Capacity",
+    "backToAll": "All experiences",
+    "allCta": "Explore all experiences"
+  },
+  "process": {
+    "kicker": "How it works",
+    "title": "From request to a day out",
+    "cta": "Plan your visit",
+    "notice": "This is a request, not a confirmed reservation. Our team confirms availability, timing and final price with you directly.",
+    "steps": {
+      "one": {
+        "title": "Choose your experiences",
+        "body": "Select the activities you would like to enjoy and set the guest counts."
+      },
+      "two": {
+        "title": "Send your request",
+        "body": "Share your preferred date, arrival time and contact details in one short form."
+      },
+      "three": {
+        "title": "We confirm with you",
+        "body": "Our manager reviews the request and agrees the arrangements with you directly."
+      }
     }
   }
 }

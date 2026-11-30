@@ -8,35 +8,7 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 ::-webkit-scrollbar-thumb:hover { background: var(--le-clay); }
 ::selection { background: var(--le-ochre); color: var(--le-charcoal); }
 
-/* Hero — warm reflected light over the real farm photograph */
-.le-hero-bloom {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  bottom: -34%;
-  width: min(920px, 130vw);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(8px);
-  background: radial-gradient(circle, rgb(255 222 166 / .42), rgb(214 154 60 / .18) 44%, transparent 70%);
-}
-.le-hero-inner { position: relative; z-index: 3; }
-.le-seam {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 88px;
-  background: linear-gradient(0deg, var(--le-linen), transparent);
-  pointer-events: none;
-}
-@media (max-width: 767px) {
-  .le-hero-bloom { bottom: -24%; width: 145vw; }
-  .le-seam { height: 64px; }
-}
+/* Hero — image treatment is defined in living-estate.css */
 
 /* Editorial statement — scaled for a calmer desktop reading measure. */
 .st {
@@ -296,69 +268,3 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 .le-pack { background: linear-gradient(180deg, #ece2ce, var(--le-sand) 20%); }
 .le-find { background: linear-gradient(180deg, #efe6d2, var(--le-sand) 22%); }
 .le-gal, .le-faq, .le-guest { background: linear-gradient(180deg, #fbf7ef, var(--le-linen) 18%); }
-
-/* 06C — Hero art direction: cinematic image, clear action and quiet proof points. */
-.le-hero-stage { min-height: clamp(680px, calc(100svh - 84px), 980px); }
-.le-hero-media img { object-position: 50% 56%; filter: saturate(1.06) contrast(1.035); }
-.le-hero-scrim {
-  background:
-    linear-gradient(90deg, rgb(16 29 21 / .78) 0%, rgb(16 29 21 / .58) 36%, rgb(16 29 21 / .18) 68%, transparent 100%),
-    linear-gradient(0deg, rgb(16 29 21 / .64), transparent 55%);
-}
-.le-hero-inner { padding-top: clamp(4rem, 7vh, 6rem); padding-bottom: clamp(3.5rem, 7vh, 5rem); gap: .9rem; }
-.le-hero-title {
-  max-width: 9ch;
-  font-size: clamp(3.5rem, 6.6vw, 6.6rem);
-  line-height: .96;
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.le-hero-sub { max-width: 36rem; font-size: clamp(1.05rem, 1.25vw, 1.22rem); line-height: 1.6; }
-.le-hero-actions { gap: 1rem 2rem; margin-top: .8rem; }
-.le-hero-proof {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 37rem);
-  margin-top: clamp(1.4rem, 3vh, 2.1rem);
-  border-top: 1px solid rgb(245 240 230 / .4);
-}
-.le-hero-proof-item { min-width: 0; padding: .8rem 1.5rem .2rem 0; }
-.le-hero-proof-item + .le-hero-proof-item { border-left: 1px solid rgb(245 240 230 / .3); padding-left: 1.5rem; }
-.le-hero-proof dt {
-  color: rgb(245 240 230 / .72);
-  font-size: .65rem;
-  letter-spacing: .14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.le-hero-proof dd {
-  margin-top: .3rem;
-  color: var(--le-linen);
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
-  font-weight: 500;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-@media (min-width: 1600px) {
-  .le-hero-title { font-size: clamp(6.2rem, 6.5vw, 7rem); }
-  .le-hero-inner { max-width: 1440px; }
-}
-@media (max-width: 767px) {
-  .le-hero-stage { min-height: clamp(660px, calc(100svh - 72px), 790px); }
-  .le-hero-scrim {
-    background:
-      linear-gradient(0deg, rgb(16 29 21 / .88) 0%, rgb(16 29 21 / .62) 48%, rgb(16 29 21 / .16) 100%),
-      linear-gradient(90deg, rgb(16 29 21 / .2), transparent 100%);
-  }
-  .le-hero-media img { object-position: 55% 52%; }
-  .le-hero-inner { padding-top: 5rem; padding-bottom: 2rem; gap: .8rem; }
-  .le-hero-title { max-width: 10ch; font-size: clamp(2.7rem, 11.5vw, 3.9rem); line-height: 1; }
-  .le-hero-sub { max-width: 32rem; font-size: 1rem; }
-  .le-hero-proof { width: 100%; margin-top: 1.2rem; }
-  .le-hero-proof-item { padding-right: .9rem; }
-  .le-hero-proof-item + .le-hero-proof-item { padding-left: .9rem; }
-  .le-hero-proof dt { font-size: .58rem; letter-spacing: .08em; }
-  .le-hero-proof dd { font-size: 1.1rem; }
-}
-:lang(th) .le-hero-proof dt, :lang(zh) .le-hero-proof dt { letter-spacing: .02em; }

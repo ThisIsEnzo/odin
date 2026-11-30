@@ -1,6 +1,6 @@
 /** One shared source for desktop Header, MobileNav and Footer. Only available destinations. */
 export const primaryNavItems = [
-  { href: "/#experiences", translationKey: "experiences" },
+  { href: "/experiences", translationKey: "experiences" },
   { href: "/#packages", translationKey: "packages" },
   { href: "/#restaurant", translationKey: "restaurant" },
   { href: "/#gallery", translationKey: "gallery" },

@@ -114,3 +114,11 @@ The homepage header overlays the Hero transparently, then changes to a transluce
 - Verify the full cascade at desktop and mobile sizes, including Thai/Chinese content density and reduced-motion behavior.
 
 - Preserved the Story pillar divider rhythm after adding per-item Reveal wrappers; only the first pillar omits the top divider.
+
+
+## 06C follow-up — Hero/header overlap and catalogue surface
+
+- Removed the top padding that left the Hero's solid charcoal fallback visible behind the transparent header. The Hero still uses a negative top margin equal to the responsive header height, so the image stage now begins at the top edge under the header instead of starting below a padded spacer.
+- Kept the header's existing height transition and scroll state: transparent over the Hero at the top; translucent linen glass at scroll positions beyond the existing threshold; transparent again when returning to the top. No zero-height header workaround was introduced.
+- Made the Experiences catalogue main area a column flex container and its linen page surface a flexible child, so the background fills the available viewport area and continues to the footer when content is shorter than the viewport.
+- No route, content, booking or business data behavior changed.

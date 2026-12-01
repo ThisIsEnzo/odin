@@ -1,4 +1,13 @@
+/* The catalogue fills the available main area so the linen surface
+   continues cleanly to the footer even when its content is shorter. */
+body:has(.cat-page) #main-content {
+  display: flex;
+  flex-direction: column;
+  background: var(--le-linen);
+}
 .cat-page {
+  flex: 1 0 auto;
+  width: 100%;
   background: var(--le-linen);
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }

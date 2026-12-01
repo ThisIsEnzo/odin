@@ -345,8 +345,9 @@
 /* 06C — premium Hero carousel, editorial facts and the moving estate ribbon. */
 .homepage .le-hero {
   --hero-header-height: 80px;
+  /* Pull the image stage behind the sticky header; do not leave a solid
+     Hero-background spacer above the actual image. */
   margin-top: calc(var(--hero-header-height) * -1);
-  padding-top: var(--hero-header-height);
 }
 @media (min-width: 1024px) {
   .homepage .le-hero { --hero-header-height: 88px; }

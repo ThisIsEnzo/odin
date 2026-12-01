@@ -7,6 +7,7 @@ import type { Experience } from "@/types/domain";
 import { offerPrice, confirmedHours, durationLabel } from "@/lib/offer";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 const CROP: Record<string, string> = {
   "horse-riding": "50% 35%",
@@ -38,9 +39,13 @@ export function Experiences({ items }: { items: Experience[] }) {
     <section id="experiences" className="le-exp" aria-labelledby="le-exp-title">
       <div className="le-wrap">
         <div className="le-exp-head">
-          <p className="le-note">01</p>
-          <h2 id="le-exp-title" className="le-display le-exp-title">{home("experiencesHeading")}</h2>
-          <p className="le-body">{home("experiencesIntro")}</p>
+          <Reveal>
+            <p className="le-note">01</p>
+            <h2 id="le-exp-title" className="le-display le-exp-title">{home("experiencesHeading")}</h2>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line}>
+            <p className="le-body">{home("experiencesIntro")}</p>
+          </Reveal>
         </div>
 
         <div className="cx-grid">
@@ -55,13 +60,14 @@ export function Experiences({ items }: { items: Experience[] }) {
               <Reveal
                 key={experience.id}
                 className="cx-reveal"
-                delayMs={index * MOTION.stagger.item}
+                delayMs={index * MOTION.stagger.line}
                 variant="mask"
               >
-                <article
-                  className={"cx cx-" + hue + (index % 2 === 1 ? " flip" : "")}
-                  aria-labelledby={"cx-title-" + experience.id}
-                >
+                <TiltCard className="cx-wrap">
+                  <article
+                    className={"cx cx-" + hue + (index % 2 === 1 ? " flip" : "")}
+                    aria-labelledby={"cx-title-" + experience.id}
+                  >
                 <div className="cx-media">
                   <Image
                     src={experience.bookingImage ?? "/images/gallery/odin-gallery-01.jpg"}
@@ -123,7 +129,8 @@ export function Experiences({ items }: { items: Experience[] }) {
                     {tc("bookCta")} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-                </article>
+                  </article>
+                </TiltCard>
               </Reveal>
             );
           })}

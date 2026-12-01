@@ -94,7 +94,6 @@ body:has(.cat-page) #main-content {
 .proc-steps p { max-width: 42ch; color: var(--le-muted); }
 .proc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--le-line); }
 .proc-foot .le-body { max-width: 56ch; }
-.explore-all { display: flex; justify-content: flex-start; padding-block: 0 clamp(3rem, 6vw, 5rem); background: var(--le-linen); }
 @media (min-width: 900px) {
   .proc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
   .detail-body { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: start; }
@@ -110,6 +109,3 @@ body:has(.cat-page) #main-content {
   .cat-card, .cat-media img { transition: none; }
 }
 
-
-/* Keep the hand-off from the experience cards to the full catalogue compact. */
-.explore-all { padding-block: 0 2.5rem; }

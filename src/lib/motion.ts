@@ -4,6 +4,7 @@ export const MOTION = {
   ease: { out: "cubic-bezier(0.16, 1, 0.3, 1)", inOut: "cubic-bezier(0.65, 0, 0.35, 1)", soft: "cubic-bezier(0.33, 1, 0.68, 1)" },
   distance: { sm: 12, md: 24, lg: 48 },
   stagger: { word: 55, line: 90, item: 110 },
+  hero: { step: 110, imageSettle: 1400, mobileStep: 85 },
 } as const;
 
 export function prefersReducedMotion(): boolean {

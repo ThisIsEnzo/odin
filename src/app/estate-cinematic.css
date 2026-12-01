@@ -268,3 +268,44 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 .le-pack { background: linear-gradient(180deg, #ece2ce, var(--le-sand) 20%); }
 .le-find { background: linear-gradient(180deg, #efe6d2, var(--le-sand) 22%); }
 .le-gal, .le-faq, .le-guest { background: linear-gradient(180deg, #fbf7ef, var(--le-linen) 18%); }
+
+
+/* 06C — refined arrival choreography, using the existing motion tokens and Reveal. */
+.le-hero-img { animation-duration: var(--hero-image-settle, 1400ms); }
+.hero-seq {
+  animation: hero-content-enter 900ms var(--le-ease) both;
+  animation-delay: calc(var(--seq, 1) * var(--hero-step-desktop, 110ms));
+}
+@keyframes hero-content-enter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.hero-arrival {
+  animation: hero-arrival-enter 760ms var(--le-ease) both;
+  animation-delay: calc(4 * var(--hero-step-desktop, 110ms) + 180ms);
+}
+@keyframes hero-arrival-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.le-hero-rail {
+  animation: hero-rail-enter 680ms var(--le-ease) both;
+  animation-delay: calc(3 * var(--hero-step-desktop, 110ms) + 170ms);
+}
+@keyframes hero-rail-enter {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.cx-reveal { min-width: 0; }
+
+@media (max-width: 767px) {
+  .hero-seq { animation-delay: calc(var(--seq, 1) * var(--hero-step-mobile, 85ms)); }
+  .hero-arrival { animation-delay: calc(4 * var(--hero-step-mobile, 85ms) + 170ms); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-seq, .hero-arrival, .le-hero-rail {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

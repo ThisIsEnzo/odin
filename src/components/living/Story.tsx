@@ -2,6 +2,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { siteConfig } from "@/data/odin/site";
 import { experiences } from "@/data/odin/experiences";
+import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 const PILLARS = ["pillarRide", "pillarRest", "pillarTable"] as const;
 
@@ -15,7 +17,7 @@ export function Story() {
       </div>
       <div className="le-story-scrim" aria-hidden="true" />
       <div className="le-wrap le-story-inner">
-        <div className="le-story-copy">
+        <Reveal className="le-story-copy">
           <p className="le-note le-note-light">{t("kicker")}</p>
           <h2 id="le-story-title" className="le-display le-story-quote">{t("heading")}</h2>
           <p className="le-story-lead">{t("lead")}</p>
@@ -23,8 +25,8 @@ export function Story() {
             <span>{t("distanceNote", { distance: siteConfig.locationDistanceFromPattaya })}</span>
             <span>{t("experienceCount", { count: experiences.length })}</span>
           </p>
-        </div>
-        <div className="le-story-notes">
+        </Reveal>
+        <Reveal className="le-story-notes" delayMs={MOTION.stagger.item}>
           {PILLARS.map((key) => (
             <div className="le-story-note" key={key}>
               <span className="le-story-mark" aria-hidden="true">✳</span>
@@ -34,7 +36,7 @@ export function Story() {
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

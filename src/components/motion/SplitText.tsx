@@ -1,8 +1,10 @@
 "use client";
 
 import { Fragment, createElement, useEffect, useRef, useState, type ElementType } from "react";
+import { useLocale } from "next-intl";
 import { cn } from "@/lib/utils";
 import { MOTION } from "@/lib/motion";
+import { motionParts } from "@/lib/segment";
 
 type SplitTextProps = {
   id?: string;
@@ -21,44 +23,65 @@ export function SplitText({
   delayMs = 0,
   stagger = MOTION.stagger.word,
 }: SplitTextProps) {
+  const locale = useLocale();
   const ref = useRef<HTMLElement>(null);
   const [armed, setArmed] = useState(false);
   const [visible, setVisible] = useState(false);
-  const words = text.split(" ");
+  const parts = motionParts(text, locale);
 
   useEffect(() => {
     const node = ref.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     setArmed(true);
-    if (typeof IntersectionObserver === "undefined") {
+    let disposed = false;
+    let observer: IntersectionObserver | undefined;
+    let fallbackTimer: number | undefined;
+
+    const reveal = () => {
+      if (disposed) return;
       setVisible(true);
-      return;
+      if (fallbackTimer !== undefined) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = undefined;
+      }
+      observer?.disconnect();
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      reveal();
+      return () => { disposed = true; };
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
+    try {
+      observer = new IntersectionObserver(
+        ([entry]) => { if (entry?.isIntersecting) reveal(); },
+        { threshold: 0.3 },
+      );
+      observer.observe(node);
+      fallbackTimer = window.setTimeout(reveal, 1200);
+    } catch {
+      reveal();
+    }
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      disposed = true;
+      observer?.disconnect();
+      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
-  const children = words.map((word, index) => (
-    <Fragment key={word + "-" + index}>
-      {index ? " " : null}
-      <span
-        className="split-word"
-        style={armed ? { transitionDelay: (delayMs + index * stagger) + "ms" } : undefined}
-      >
-        {word}
-      </span>
+  let animatedIndex = 0;
+  const children = parts.map((part, index) => (
+    <Fragment key={index}>
+      {part.animate ? (
+        <span
+          className="split-word"
+          style={armed ? { transitionDelay: `${delayMs + animatedIndex++ * stagger}ms` } : undefined}
+        >
+          {part.text}
+        </span>
+      ) : part.text}
     </Fragment>
   ));
 

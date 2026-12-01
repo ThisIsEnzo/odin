@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandSeal } from "@/components/layout/BrandSeal";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function FinalCta() {
   const t = useTranslations("finalCta");
@@ -10,7 +11,7 @@ export function FinalCta() {
     <section className="le-close le-grain" aria-labelledby="le-close-title">
       <div className="le-close-bloom" aria-hidden="true" />
       <div className="le-wrap le-close-inner">
-        <div className="le-close-copy">
+        <Reveal className="le-close-copy">
           <span className="le-close-seal" aria-hidden="true"><BrandSeal /></span>
           <p className="le-note le-note-light">{home("heroKicker")}</p>
           <h2 id="le-close-title" className="le-display">{t("heading")}</h2>
@@ -20,7 +21,7 @@ export function FinalCta() {
             <Link href="/#experiences" className="le-link">{t("secondaryCta")}</Link>
           </div>
           <p className="le-close-location">KHAO MAI KAEO · CHON BURI · THAILAND</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

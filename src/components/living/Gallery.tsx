@@ -6,6 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { gallery } from "@/data/odin/gallery";
 import { GalleryLightbox } from "@/components/homepage/GalleryLightbox";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function Gallery() {
   const t = useTranslations();
@@ -31,7 +32,7 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="le-gal" aria-labelledby="le-gallery-title">
-      <div className="le-wrap">
+      <Reveal className="le-wrap" variant="mask">
         <p className="le-note">05</p>
         <h2 id="le-gallery-title" className="le-display le-gallery-title">{t("gallery.intro")}</h2>
         <div className="le-mosaic">
@@ -63,7 +64,7 @@ export function Gallery() {
             </button>
           ))}
         </div>
-      </div>
+      </Reveal>
       <GalleryLightbox items={items} openIndex={open} onOpenIndexChange={setOpen} />
     </section>
   );

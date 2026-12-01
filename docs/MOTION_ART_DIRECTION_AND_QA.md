@@ -112,3 +112,5 @@ The homepage header overlays the Hero transparently, then changes to a transluce
 - Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
 - Check the unscrolled transparent header over the Hero and the matte-glass state after scroll.
 - Verify the full cascade at desktop and mobile sizes, including Thai/Chinese content density and reduced-motion behavior.
+
+- Preserved the Story pillar divider rhythm after adding per-item Reveal wrappers; only the first pillar omits the top divider.

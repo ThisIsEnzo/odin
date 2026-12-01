@@ -780,3 +780,10 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
   .le-frame-slot:nth-child(2),
   .le-frame-slot:nth-child(3) { grid-column: span 1; aspect-ratio: 3 / 4; }
 }
+
+
+/* Each story pillar after the first retains its divider after Reveal wrapping. */
+.le-story-notes > .reveal + .reveal .le-story-note {
+  border-top: 1px solid var(--le-line);
+  padding-top: 1rem;
+}

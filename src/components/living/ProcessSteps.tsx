@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { Reveal } from "@/components/motion/Reveal";
 
 const STEPS = ["one", "two", "three"] as const;
 
@@ -10,7 +11,8 @@ export function ProcessSteps() {
       <div className="le-wrap">
         <p className="le-note">{t("kicker")}</p>
         <h2 id="proc-title" className="le-display proc-title">{t("title")}</h2>
-        <ol className="proc-steps">
+        <Reveal className="proc-steps-reveal" variant="mask">
+          <ol className="proc-steps">
           {STEPS.map((key, index) => (
             <li key={key}>
               <span className="proc-num" aria-hidden="true">0{index + 1}</span>
@@ -18,7 +20,8 @@ export function ProcessSteps() {
               <p className="le-body">{t("steps." + key + ".body")}</p>
             </li>
           ))}
-        </ol>
+          </ol>
+        </Reveal>
         <div className="proc-foot">
           <p className="le-body">{t("notice")}</p>
           <Link href="/book" className="le-cta">{t("cta")} <span aria-hidden="true">↗</span></Link>

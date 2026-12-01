@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { packages } from "@/data/odin/packages";
 import { offerPrice } from "@/lib/offer";
 import type { Package } from "@/types/domain";
+import { Reveal } from "@/components/motion/Reveal";
 
 const camel = (id: string) => id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
@@ -18,9 +19,11 @@ export function Packages() {
         <p className="le-note">03</p>
         <h2 id="le-pack-title" className="le-display le-pack-title">{t("heading")}</h2>
         <p className="le-body le-pack-intro">{t("intro")}</p>
-        <ol className="le-ledger">
+        <Reveal className="le-ledger-reveal" variant="mask">
+          <ol className="le-ledger">
           {packages.map((pack, index) => <PackageRow key={pack.id} pack={pack} index={index} />)}
-        </ol>
+          </ol>
+        </Reveal>
       </div>
     </section>
   );

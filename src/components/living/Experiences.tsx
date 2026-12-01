@@ -5,6 +5,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Experience } from "@/types/domain";
 import { offerPrice, confirmedHours, durationLabel } from "@/lib/offer";
+import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 const CROP: Record<string, string> = {
   "horse-riding": "50% 35%",
@@ -50,11 +52,16 @@ export function Experiences({ items }: { items: Experience[] }) {
             const hue = HUE[experience.id] ?? "horse";
 
             return (
-              <article
+              <Reveal
                 key={experience.id}
-                className={"cx cx-" + hue + (index % 2 === 1 ? " flip" : "")}
-                aria-labelledby={"cx-title-" + experience.id}
+                className="cx-reveal"
+                delayMs={index * MOTION.stagger.item}
+                variant="mask"
               >
+                <article
+                  className={"cx cx-" + hue + (index % 2 === 1 ? " flip" : "")}
+                  aria-labelledby={"cx-title-" + experience.id}
+                >
                 <div className="cx-media">
                   <Image
                     src={experience.bookingImage ?? "/images/gallery/odin-gallery-01.jpg"}
@@ -116,7 +123,8 @@ export function Experiences({ items }: { items: Experience[] }) {
                     {tc("bookCta")} <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

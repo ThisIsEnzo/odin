@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/data/odin/site";
 import { restaurant } from "@/data/odin/restaurant";
 import { bookableExperiences } from "@/data/odin/experiences";
+import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 export function PlanVisit() {
   const t = useTranslations();
@@ -27,7 +29,7 @@ export function PlanVisit() {
   return (
     <section className="le-plan" aria-labelledby="le-plan-title">
       <div className="le-wrap le-plan-inner">
-        <div className="le-plan-intro">
+        <Reveal className="le-plan-intro">
           <p className="le-note">{t("plan.kicker")}</p>
           <h2 id="le-plan-title" className="le-display le-plan-title">{t("location.heading")}</h2>
           <p className="le-body le-plan-copy">{t("location.body")}</p>
@@ -39,13 +41,17 @@ export function PlanVisit() {
               {t("location.openInMaps")} <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
+        </Reveal>
         <dl className="le-plan-facts">
-          {facts.map((fact) => (
-            <div className="le-plan-fact" key={fact.label}>
+          {facts.map((fact, index) => (
+            <Reveal
+              className="le-plan-fact"
+              key={fact.label}
+              delayMs={index * MOTION.stagger.item}
+            >
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </div>

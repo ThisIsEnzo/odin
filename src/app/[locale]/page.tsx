@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { experiences } from "@/data/odin/experiences";
 import { Hero } from "@/components/living/Hero";
+import { Marquee } from "@/components/living/Marquee";
 import { Statement } from "@/components/living/Statement";
 import { PlanVisit } from "@/components/living/PlanVisit";
 import { Experiences } from "@/components/living/Experiences";
@@ -23,6 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <div className="homepage">
       <Hero />
+      <Marquee />
       <Statement />
       <PlanVisit />
       <Experiences items={experiences} />

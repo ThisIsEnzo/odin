@@ -55,3 +55,26 @@ Quality benchmark: [Yacht Rental Pattaya](https://www.yachtrentalpattaya.com/), 
 ## Review gate
 
 This PR should remain a Draft until CI and rendered browser QA are complete. The intended quality level cannot be claimed from source changes alone; inspect the Hero's first five seconds and the full homepage scroll on desktop and mobile before merge.
+
+
+## 06C — Hero carousel, glass facts and editorial ribbon
+
+The Hero uses two existing local venue photographs:
+- `/images/hero/odin-hero-2.jpg`
+- `/images/hero/odin-hero.jpg`
+
+The client-only `HeroFrames` layer cross-fades between them on a seven-second interval. Previous/next controls remain available; rotation pauses while the controls are hovered or contain keyboard focus, and automatic rotation is disabled when `prefers-reduced-motion: reduce` is active. The progress rail is updated directly without a React render on every animation frame.
+
+The glass fact panel contains only the existing bookable-experience count, the configured Pattaya distance, and the confirmed restaurant operating hours. Package count and ratings are intentionally omitted: package prices/configuration are still marked mock, and no verified review score is available.
+
+The location pill is localized in EN / RU / TH / ZH. The moving ribbon is decorative and derives its labels from the existing experience and restaurant translation namespaces plus the localized place label. It is not a second source of business facts.
+
+The homepage header overlays the Hero transparently, then changes to a translucent linen surface when the existing `is-scrolled` state is active. No Header component behavior was changed.
+
+## 06C validation status for this refinement
+
+- Both referenced Hero image paths exist in the repository.
+- All four locale JSON files were parsed and updated programmatically.
+- Typecheck, unit tests, lint, and production build: **NOT RUN in the GitHub-only implementation session**.
+- Browser / visual QA: **NOT RUN**. Confirm the first five seconds, header inversion, slide focal points, marquee motion, keyboard pause, reduced-motion behavior, and responsive overflow at the documented viewports before merging.
+- No booking/API/backend or business configuration was changed.

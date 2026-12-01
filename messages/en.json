@@ -56,7 +56,9 @@
     "heroPause": "Pause slideshow",
     "heroPlay": "Play slideshow",
     "statement": "A real farm twenty kilometres from the city — where a day is measured in rides, shade, steam and a shared table.",
-    "arrivalLabel": "Before you arrive"
+    "arrivalLabel": "Before you arrive",
+    "placeTag": "Khao Mai Kaeo · Chon Buri",
+    "heroCarouselLabel": "Hero image carousel"
   },
   "experiences": {
     "horseRiding": {

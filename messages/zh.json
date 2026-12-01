@@ -56,7 +56,9 @@
     "heroPause": "暂停幻灯片",
     "heroPlay": "播放幻灯片",
     "statement": "距离城市二十公里的真实农场——一天以骑行、树荫、蒸汽与一桌共食来度量。",
-    "arrivalLabel": "出行前"
+    "arrivalLabel": "出行前",
+    "placeTag": "考迈乔 · 春武里",
+    "heroCarouselLabel": "主视觉图片轮播"
   },
   "experiences": {
     "horseRiding": {

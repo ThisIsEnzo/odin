@@ -667,3 +667,42 @@ body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
     line-height: 1.8;
   }
 }
+
+
+/* 06C — transparent Hero header with legible navigation and a soft CTA surface. */
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  background: transparent;
+  background-image: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-nav-link,
+body:has(.le-hero) .ground-header:not(.is-scrolled) .language-control,
+body:has(.le-hero) .ground-header:not(.is-scrolled) .language-select {
+  color: var(--le-linen);
+  text-shadow: 0 1px 14px rgb(12 20 15 / .6);
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-header-cta {
+  background: rgb(246 241 231 / .94);
+  color: var(--le-forest);
+  border-color: transparent;
+  border-radius: 999px;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-brand-zone img { filter: none; }
+body:has(.le-hero) .ground-header.is-scrolled {
+  background: rgb(246 241 231 / .88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--le-line);
+}
+body:has(.le-hero) .ground-header.is-scrolled .ground-nav-link,
+body:has(.le-hero) .ground-header.is-scrolled .language-control,
+body:has(.le-hero) .ground-header.is-scrolled .language-select {
+  color: var(--le-ink);
+  text-shadow: none;
+}
+body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
+  background: var(--le-clay);
+  color: var(--le-linen);
+  border-color: var(--le-clay);
+}

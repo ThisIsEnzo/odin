@@ -6,6 +6,7 @@ import { packages } from "@/data/odin/packages";
 import { offerPrice } from "@/lib/offer";
 import type { Package } from "@/types/domain";
 import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 const camel = (id: string) => id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
@@ -16,9 +17,13 @@ export function Packages() {
   return (
     <section id="packages" className="le-pack" aria-labelledby="le-pack-title">
       <div className="le-wrap">
-        <p className="le-note">03</p>
-        <h2 id="le-pack-title" className="le-display le-pack-title">{t("heading")}</h2>
-        <p className="le-body le-pack-intro">{t("intro")}</p>
+        <Reveal>
+          <p className="le-note">03</p>
+          <h2 id="le-pack-title" className="le-display le-pack-title">{t("heading")}</h2>
+        </Reveal>
+        <Reveal delayMs={MOTION.stagger.line}>
+          <p className="le-body le-pack-intro">{t("intro")}</p>
+        </Reveal>
         <Reveal className="le-ledger-reveal" variant="mask">
           <ol className="le-ledger">
           {packages.map((pack, index) => <PackageRow key={pack.id} pack={pack} index={index} />)}

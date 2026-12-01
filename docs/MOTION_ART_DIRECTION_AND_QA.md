@@ -78,3 +78,21 @@ The homepage header overlays the Hero transparently, then changes to a transluce
 - Typecheck, unit tests, lint, and production build: **NOT RUN in the GitHub-only implementation session**.
 - Browser / visual QA: **NOT RUN**. Confirm the first five seconds, header inversion, slide focal points, marquee motion, keyboard pause, reduced-motion behavior, and responsive overflow at the documented viewports before merging.
 - No booking/API/backend or business configuration was changed.
+
+
+## 06C — card depth and section motion polish
+
+- Removed the additional decorative brand seal from the final CTA; the existing footer lockup remains the seal placement.
+- Kept the existing experience-card grid and mirrored two-column composition. Added equal implicit grid rows, full-height card wrappers, a warm sand fallback surface for media, consistent card depth, gentle image zoom and a restrained hover shadow.
+- Added `TiltCard` as an inner visual wrapper inside the existing `Reveal` wrapper. The tilt only responds to mouse pointers, resets on pointer leave/cancel, and is disabled by CSS and runtime checks when reduced motion is requested or the device uses touch.
+- Added staged section-heading/copy reveals to Experiences, Packages, Process Steps, Location and FAQ. Existing Reveal infrastructure and stagger tokens are reused; experience-card delays use the shared 90ms line stagger.
+- Updated the homepage header's unscrolled state to remain transparent while improving navigation contrast with text shadow and a soft linen CTA. The existing scrolled linen-glass state remains.
+- Tightened the spacer after the Experiences cards to 2.5rem.
+- Booking, pricing, APIs, data and request-to-book behavior were not changed.
+
+### Validation for this refinement
+
+- Source review completed against the current `main` files before editing.
+- Footer retains the only `BrandSeal` placement; Final CTA no longer renders a second seal.
+- Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
+- Visual checks still required for desktop/tablet/mobile card heights, missing-image fallback appearance, mouse tilt, keyboard behavior, touch devices, reduced motion, header readability at the Hero's light/dark focal points, and the full-page reveal sequence.

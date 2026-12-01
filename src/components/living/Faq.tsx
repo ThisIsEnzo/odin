@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import { siteConfig } from "@/data/odin/site";
 import { faq } from "@/data/odin/faq";
 import type { FAQItem } from "@/types/domain";
+import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 export function Faq() {
   const t = useTranslations("faq");
@@ -10,13 +12,13 @@ export function Faq() {
   return (
     <section id="faq" className="le-faq" aria-labelledby="le-faq-title">
       <div className="le-wrap le-faq-grid">
-        <div className="le-faq-rail">
+        <Reveal className="le-faq-rail">
           <p className="le-note">07</p>
           <h2 id="le-faq-title" className="le-display">{t("heading")}</h2>
-        </div>
-        <div className="le-qlist">
+        </Reveal>
+        <Reveal className="le-qlist" delayMs={MOTION.stagger.line}>
           {faq.map((item) => <FaqRow key={item.id} item={item} />)}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

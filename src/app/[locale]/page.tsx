@@ -1,5 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { experiences } from "@/data/odin/experiences";
 import { Hero } from "@/components/living/Hero";
 import { Marquee } from "@/components/living/Marquee";
@@ -19,8 +18,6 @@ import { FinalCta } from "@/components/living/FinalCta";
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations();
-
   return (
     <div className="homepage">
       <Hero />
@@ -28,11 +25,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Statement />
       <PlanVisit />
       <Experiences items={experiences} />
-      <div className="le-wrap explore-all">
-        <Link href="/experiences" className="le-cta">
-          {t("catalogue.allCta")} <span aria-hidden="true">→</span>
-        </Link>
-      </div>
       <ProcessSteps />
       <Story />
       <Packages />

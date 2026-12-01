@@ -16,9 +16,13 @@ export function Faq() {
           <p className="le-note">07</p>
           <h2 id="le-faq-title" className="le-display">{t("heading")}</h2>
         </Reveal>
-        <Reveal className="le-qlist" delayMs={MOTION.stagger.line}>
-          {faq.map((item) => <FaqRow key={item.id} item={item} />)}
-        </Reveal>
+        <div className="le-qlist">
+          {faq.map((item, index) => (
+            <Reveal key={item.id} className="le-q-reveal" delayMs={index * MOTION.stagger.line}>
+              <FaqRow item={item} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

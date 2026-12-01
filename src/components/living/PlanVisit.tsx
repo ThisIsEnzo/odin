@@ -29,25 +29,31 @@ export function PlanVisit() {
   return (
     <section className="le-plan" aria-labelledby="le-plan-title">
       <div className="le-wrap le-plan-inner">
-        <Reveal className="le-plan-intro">
-          <p className="le-note">{t("plan.kicker")}</p>
-          <h2 id="le-plan-title" className="le-display le-plan-title">{t("location.heading")}</h2>
-          <p className="le-body le-plan-copy">{t("location.body")}</p>
-          <div className="le-plan-actions">
-            <Link href="/book" className="le-cta">
-              {t("plan.cta")} <span aria-hidden="true">↗</span>
-            </Link>
-            <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link">
-              {t("location.openInMaps")} <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </Reveal>
+        <div className="le-plan-intro">
+          <Reveal>
+            <p className="le-note">{t("plan.kicker")}</p>
+            <h2 id="le-plan-title" className="le-display le-plan-title">{t("location.heading")}</h2>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line}>
+            <p className="le-body le-plan-copy">{t("location.body")}</p>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line * 2}>
+            <div className="le-plan-actions">
+              <Link href="/book" className="le-cta">
+                {t("plan.cta")} <span aria-hidden="true">↗</span>
+              </Link>
+              <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link">
+                {t("location.openInMaps")} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </Reveal>
+        </div>
         <dl className="le-plan-facts">
           {facts.map((fact, index) => (
             <Reveal
               className="le-plan-fact"
               key={fact.label}
-              delayMs={index * MOTION.stagger.item}
+              delayMs={index * MOTION.stagger.line}
             >
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>

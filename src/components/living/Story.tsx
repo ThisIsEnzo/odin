@@ -17,26 +17,32 @@ export function Story() {
       </div>
       <div className="le-story-scrim" aria-hidden="true" />
       <div className="le-wrap le-story-inner">
-        <Reveal className="le-story-copy">
-          <p className="le-note le-note-light">{t("kicker")}</p>
-          <h2 id="le-story-title" className="le-display le-story-quote">{t("heading")}</h2>
-          <p className="le-story-lead">{t("lead")}</p>
-          <p className="le-story-caption">
-            <span>{t("distanceNote", { distance: siteConfig.locationDistanceFromPattaya })}</span>
-            <span>{t("experienceCount", { count: experiences.length })}</span>
-          </p>
-        </Reveal>
-        <Reveal className="le-story-notes" delayMs={MOTION.stagger.item}>
-          {PILLARS.map((key) => (
-            <div className="le-story-note" key={key}>
+        <div className="le-story-copy">
+          <Reveal>
+            <p className="le-note le-note-light">{t("kicker")}</p>
+            <h2 id="le-story-title" className="le-display le-story-quote">{t("heading")}</h2>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line}>
+            <p className="le-story-lead">{t("lead")}</p>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line * 2}>
+            <p className="le-story-caption">
+              <span>{t("distanceNote", { distance: siteConfig.locationDistanceFromPattaya })}</span>
+              <span>{t("experienceCount", { count: experiences.length })}</span>
+            </p>
+          </Reveal>
+        </div>
+        <div className="le-story-notes">
+          {PILLARS.map((key, index) => (
+            <Reveal className="le-story-note" key={key} delayMs={index * MOTION.stagger.line}>
               <span className="le-story-mark" aria-hidden="true">✳</span>
               <div>
                 <h3>{t(`${key}.title`)}</h3>
                 <p>{t(`${key}.description`)}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

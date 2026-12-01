@@ -9,14 +9,20 @@ export function Location() {
   return (
     <section id="location" className="le-find" aria-labelledby="le-location-title">
       <div className="le-wrap le-find-grid">
-        <Reveal className="le-find-copy">
-          <h2 id="le-location-title" className="le-display">{t("heading")}</h2>
-          <p className="le-body">{t("body")}</p>
-          <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link le-directions">
-            {t("openInMaps")} <span aria-hidden="true">↗</span>
-          </a>
-        </Reveal>
-        <Reveal className="le-map" delayMs={MOTION.stagger.line}>
+        <div className="le-find-copy">
+          <Reveal>
+            <h2 id="le-location-title" className="le-display">{t("heading")}</h2>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line}>
+            <p className="le-body">{t("body")}</p>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line * 2}>
+            <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link le-directions">
+              {t("openInMaps")} <span aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
+        </div>
+        <Reveal className="le-map" delayMs={MOTION.stagger.line * 3}>
           <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-map-fallback">
             {t("openInMaps")} <span aria-hidden="true">↗</span>
           </a>

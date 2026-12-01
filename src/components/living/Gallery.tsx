@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { gallery } from "@/data/odin/gallery";
 import { GalleryLightbox } from "@/components/homepage/GalleryLightbox";
 import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 export function Gallery() {
   const t = useTranslations();
@@ -32,39 +33,47 @@ export function Gallery() {
 
   return (
     <section id="gallery" className="le-gal" aria-labelledby="le-gallery-title">
-      <Reveal className="le-wrap" variant="mask">
-        <p className="le-note">05</p>
-        <h2 id="le-gallery-title" className="le-display le-gallery-title">{t("gallery.intro")}</h2>
+      <div className="le-wrap">
+        <Reveal>
+          <p className="le-note">05</p>
+          <h2 id="le-gallery-title" className="le-display le-gallery-title">{t("gallery.intro")}</h2>
+        </Reveal>
         <div className="le-mosaic">
           {items.map((item, index) => (
-            <button
+            <Reveal
               key={item.key}
-              type="button"
-              className="le-frame"
-              onClick={() => !failed.has(item.key) && setOpen(index)}
-              disabled={failed.has(item.key)}
-              aria-label={item.alt}
+              className="le-frame-slot"
+              delayMs={index * MOTION.stagger.line}
+              variant="mask"
             >
-              {failed.has(item.key) ? (
-                <span className="le-frame-fallback" aria-hidden="true">ON GROUND</span>
-              ) : (
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  priority={index === 0}
-                  sizes="(min-width:1024px) 40vw, (min-width:768px) 50vw, 100vw"
-                  style={{ objectPosition: item.focus }}
-                  onError={() => markFailed(item.key)}
-                />
-              )}
-              {!failed.has(item.key) ? (
-                <span className="le-expand" aria-hidden="true"><Maximize2 size={15} /></span>
-              ) : null}
-            </button>
+              <button
+                type="button"
+                className="le-frame"
+                onClick={() => !failed.has(item.key) && setOpen(index)}
+                disabled={failed.has(item.key)}
+                aria-label={item.alt}
+              >
+                {failed.has(item.key) ? (
+                  <span className="le-frame-fallback" aria-hidden="true">ON GROUND</span>
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    priority={index === 0}
+                    sizes="(min-width:1024px) 40vw, (min-width:768px) 50vw, 100vw"
+                    style={{ objectPosition: item.focus }}
+                    onError={() => markFailed(item.key)}
+                  />
+                )}
+                {!failed.has(item.key) ? (
+                  <span className="le-expand" aria-hidden="true"><Maximize2 size={15} /></span>
+                ) : null}
+              </button>
+            </Reveal>
           ))}
         </div>
-      </Reveal>
+      </div>
       <GalleryLightbox items={items} openIndex={open} onOpenIndexChange={setOpen} />
     </section>
   );

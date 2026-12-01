@@ -96,3 +96,19 @@ The homepage header overlays the Hero transparently, then changes to a transluce
 - Footer retains the only `BrandSeal` placement; Final CTA no longer renders a second seal.
 - Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
 - Visual checks still required for desktop/tablet/mobile card heights, missing-image fallback appearance, mouse tilt, keyboard behavior, touch devices, reduced motion, header readability at the Hero's light/dark focal points, and the full-page reveal sequence.
+
+
+## 06C follow-up — transparent Hero header and full section cascade
+
+- Made the unscrolled homepage header background explicitly transparent, including the mineral texture supplied by the shared brand-material class. The existing scrolled state remains a translucent linen surface so navigation contrast is preserved after the Hero.
+- Reused the shared Reveal component and 90ms line-stagger token for heading, copy, facts, cards and supporting content across Plan Visit, Experiences, Story, Process Steps, Packages, Restaurant, Gallery, Guest Stories, Location, FAQ and Final CTA.
+- Experience cards already use index-based 90ms delays; process steps, package rows, gallery tiles, Story pillars and guest entries now use the same cadence. Plan Visit facts, Story copy and Restaurant/Location/Final CTA groups also enter in deliberate stages.
+- Kept ordered/unordered list semantics by placing Reveal inside existing list items.
+- No business data, prices, booking behavior, API contracts or persistence behavior changed.
+
+### Validation
+
+- Source edits were based on PR #26 head dfefe8d64001586bf6ceae8fa46c895c085f0242.
+- Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
+- Check the unscrolled transparent header over the Hero and the matte-glass state after scroll.
+- Verify the full cascade at desktop and mobile sizes, including Thai/Chinese content density and reduced-motion behavior.

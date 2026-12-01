@@ -100,3 +100,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cat-card, .cat-media img { transition: none; }
 }
+
+
+/* Keep the hand-off from the experience cards to the full catalogue compact. */
+.explore-all { padding-block: 0 2.5rem; }

@@ -131,4 +131,5 @@ export function HeroFrames() {
         <span ref={progressRef} />
       </div>
     </>
+  );
 }

@@ -14,74 +14,67 @@ type RevealProps = {
 /**
  * Progressive-enhancement reveal.
  *
- * The server-rendered content is visible by default. Motion is armed only
- * after mount and only when reduced motion is not requested. Elements already
- * in or near the viewport reveal immediately; other elements use
- * IntersectionObserver, with a finite fallback so a failed observer or a
- * no-scroll/full-page capture can never leave content hidden indefinitely.
+ * Content remains visible in server HTML and when reduced motion is requested.
+ * After hydration, off-screen items are armed and wait for IntersectionObserver.
+ * In-viewport items get two animation frames so the hidden start state is painted
+ * before the visible state is applied. There is deliberately no time-based
+ * fallback that reveals the rest of the page before the visitor scrolls.
  */
 export function Reveal({ children, className, delayMs = 0, variant = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [armed, setArmed] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [state, setState] = useState<"unarmed" | "hidden" | "visible">("unarmed");
 
   useEffect(() => {
     const node = ref.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    setArmed(true);
-
     let disposed = false;
     let observer: IntersectionObserver | undefined;
-    let fallbackTimer: number | undefined;
+    let armFrame = 0;
+    let revealFrame = 0;
 
     const reveal = () => {
       if (disposed) return;
-      setVisible(true);
-      if (fallbackTimer !== undefined) {
-        window.clearTimeout(fallbackTimer);
-        fallbackTimer = undefined;
-      }
+      setState("visible");
       observer?.disconnect();
     };
+
+    const revealAfterPaint = () => {
+      armFrame = window.requestAnimationFrame(() => {
+        revealFrame = window.requestAnimationFrame(reveal);
+      });
+    };
+
+    setState("hidden");
 
     const rect = node.getBoundingClientRect();
     const isNearViewport = rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
 
-    if (isNearViewport) {
-      setVisible(true);
-      return () => {
-        disposed = true;
-      };
-    }
-
-    // Start the safety net before creating the observer: even a constructor or
-    // observe() failure must not strand a hidden section.
-    fallbackTimer = window.setTimeout(reveal, 900);
-
-    if (typeof IntersectionObserver === "undefined") {
-      reveal();
+    if (isNearViewport || typeof IntersectionObserver === "undefined") {
+      revealAfterPaint();
     } else {
       try {
         observer = new IntersectionObserver(
           ([entry]) => {
             if (entry?.isIntersecting) reveal();
           },
-          { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+          { threshold: 0.05, rootMargin: "0px 0px -8% 0px" },
         );
         observer.observe(node);
       } catch {
-        reveal();
+        revealAfterPaint();
       }
     }
 
     return () => {
       disposed = true;
       observer?.disconnect();
-      if (fallbackTimer !== undefined) window.clearTimeout(fallbackTimer);
+      if (armFrame) window.cancelAnimationFrame(armFrame);
+      if (revealFrame) window.cancelAnimationFrame(revealFrame);
     };
   }, []);
 
+  const armed = state !== "unarmed";
   const style: CSSProperties | undefined = armed && delayMs
     ? { transitionDelay: `${delayMs}ms` }
     : undefined;
@@ -94,7 +87,7 @@ export function Reveal({ children, className, delayMs = 0, variant = "up" }: Rev
         className,
         armed && "reveal",
         armed && variantClass,
-        armed && visible && "reveal-visible",
+        state === "visible" && "reveal-visible",
       )}
       style={style}
     >

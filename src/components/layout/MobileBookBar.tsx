@@ -9,7 +9,13 @@ export function MobileBookBar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [shown, setShown] = useState(false);
+  const [stable, setStable] = useState(false);
   const onBookRoute = pathname === "/book" || pathname.startsWith("/book/");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setStable(true), 100);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (onBookRoute) {
@@ -50,10 +56,14 @@ export function MobileBookBar() {
 
   return (
     <div
-      aria-hidden={!shown}
-      className={cn("mobile-book-bar fixed inset-x-0 bottom-0 z-40 sm:hidden", shown && "is-visible")}
+      aria-hidden={!shown || !stable}
+      className={cn("mobile-book-bar fixed inset-x-0 bottom-0 z-40 sm:hidden", shown && stable && "is-visible")}
+      style={{
+        transform: shown && stable ? "translateY(0)" : "translateY(110%)",
+        transition: "transform 0.3s ease",
+      }}
     >
-      {shown ? (
+      {shown && stable ? (
         <Link
           href="/book"
           className="mobile-book-bar-link flex min-h-14 items-center justify-center gap-2 px-6 text-sm font-medium"

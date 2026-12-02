@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Stable document edges and consistent text rasterization. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* ===========================================================================
    ON GROUND — "Editorial Estate" design system
    Warm earth/terracotta/cream brand (sampled from the official photograph),

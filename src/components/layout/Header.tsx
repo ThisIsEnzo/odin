@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -10,7 +10,37 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 
 export function Header() {
+  const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const element = headerRef.current;
+    if (!element) return;
+
+    const root = document.documentElement;
+    const syncHeaderHeight = () => {
+      root.style.setProperty("--hero-header-height", `${element.offsetHeight}px`);
+    };
+
+    syncHeaderHeight();
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", syncHeaderHeight);
+      window.addEventListener("scroll", syncHeaderHeight, { passive: true });
+      return () => {
+        window.removeEventListener("resize", syncHeaderHeight);
+        window.removeEventListener("scroll", syncHeaderHeight);
+        root.style.removeProperty("--hero-header-height");
+      };
+    }
+
+    const observer = new ResizeObserver(syncHeaderHeight);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--hero-header-height");
+    };
+  }, []);
+
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
     update(); window.addEventListener("scroll", update, {passive:true});
@@ -20,7 +50,7 @@ export function Header() {
   const tCommon = useTranslations("common");
 
   return (
-    <header className={`ground-header brand-material sticky top-0 z-30 border-b border-brand-cream/20 ${scrolled ? "is-scrolled" : ""}`}>
+    <header ref={headerRef} className={`ground-header brand-material sticky top-0 z-30 border-b border-brand-cream/20 ${scrolled ? "is-scrolled" : ""}`}>
       <Container className={`flex items-center justify-between gap-3 transition-[min-height] duration-300 ${scrolled ? "min-h-16" : "min-h-20 lg:min-h-22"}`}>
         <Link
           href="/"

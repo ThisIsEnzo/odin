@@ -47,7 +47,7 @@ export function Gallery() {
               key={item.key}
               className="le-frame-slot"
               delayMs={index * MOTION.stagger.item}
-              variant="mask"
+              variant="image"
             >
               <button
                 type="button"

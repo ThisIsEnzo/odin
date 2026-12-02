@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/odin/site";
 import { experiences } from "@/data/odin/experiences";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 const PILLARS = ["pillarRide", "pillarRest", "pillarTable"] as const;
 
@@ -18,14 +19,16 @@ export function Story() {
       <div className="le-story-scrim" aria-hidden="true" />
       <div className="le-wrap le-story-inner">
         <div className="le-story-copy">
-          <Reveal>
-            <p className="le-note le-note-light">{t("kicker")}</p>
-            <h2 id="le-story-title" className="le-display le-story-quote">{t("heading")}</h2>
-          </Reveal>
-          <Reveal delayMs={MOTION.stagger.line}>
-            <p className="le-story-lead">{t("lead")}</p>
-          </Reveal>
-          <Reveal delayMs={MOTION.stagger.line * 2}>
+          <SectionIntro
+            note={t("kicker")}
+            light
+            titleId="le-story-title"
+            title={t("heading")}
+            titleClassName="le-story-quote"
+            body={t("lead")}
+            bodyClassName="le-story-lead"
+          />
+          <Reveal delayMs={MOTION.stagger.line * 3}>
             <p className="le-story-caption">
               <span>{t("distanceNote", { distance: siteConfig.locationDistanceFromPattaya })}</span>
               <span>{t("experienceCount", { count: experiences.length })}</span>
@@ -34,7 +37,7 @@ export function Story() {
         </div>
         <div className="le-story-notes">
           {PILLARS.map((key, index) => (
-            <Reveal className="le-story-note" key={key} delayMs={index * MOTION.stagger.line}>
+            <Reveal className="le-story-note" key={key} delayMs={index * MOTION.stagger.item}>
               <span className="le-story-mark" aria-hidden="true">✳</span>
               <div>
                 <h3>{t(`${key}.title`)}</h3>

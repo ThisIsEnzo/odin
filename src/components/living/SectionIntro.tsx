@@ -10,7 +10,6 @@ type SectionIntroProps = {
   titleClassName?: string;
   body?: ReactNode;
   bodyClassName?: string;
-  bodyRevealClassName?: string;
   className?: string;
 };
 
@@ -23,7 +22,6 @@ export function SectionIntro({
   titleClassName,
   body,
   bodyClassName = "le-body",
-  bodyRevealClassName,
   className,
 }: SectionIntroProps) {
   const hasNote = note !== undefined && note !== null;
@@ -42,7 +40,7 @@ export function SectionIntro({
         </h2>
       </Reveal>
       {body !== undefined && body !== null ? (
-        <Reveal delayMs={titleDelay + MOTION.stagger.line} className={bodyRevealClassName}>
+        <Reveal delayMs={titleDelay + MOTION.stagger.line}>
           <p className={bodyClassName}>{body}</p>
         </Reveal>
       ) : null}

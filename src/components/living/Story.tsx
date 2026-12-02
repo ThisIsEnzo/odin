@@ -13,8 +13,10 @@ export function Story() {
 
   return (
     <section className="le-story le-grain" aria-labelledby="le-story-title">
-      <div className="le-story-media" aria-hidden="true">
-        <Image src="/images/gallery/odin-gallery-01.jpg" alt="" fill sizes="100vw" style={{ objectPosition: "center 42%" }} />
+      <div aria-hidden="true">
+        <Reveal className="le-story-media" variant="image">
+          <Image src="/images/gallery/odin-gallery-01.jpg" alt="" fill sizes="100vw" style={{ objectPosition: "center 42%" }} />
+        </Reveal>
       </div>
       <div className="le-story-scrim" aria-hidden="true" />
       <div className="le-wrap le-story-inner">

@@ -345,8 +345,9 @@
 /* 06C — premium Hero carousel, editorial facts and the moving estate ribbon. */
 .homepage .le-hero {
   --hero-header-height: 80px;
+  /* Pull the image stage behind the sticky header; do not leave a solid
+     Hero-background spacer above the actual image. */
   margin-top: calc(var(--hero-header-height) * -1);
-  padding-top: var(--hero-header-height);
 }
 @media (min-width: 1024px) {
   .homepage .le-hero { --hero-header-height: 88px; }
@@ -666,4 +667,124 @@ body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
     white-space: normal;
     line-height: 1.8;
   }
+}
+
+
+/* 06C — transparent Hero header with legible navigation and a soft CTA surface. */
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  background: transparent;
+  background-image: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-nav-link,
+body:has(.le-hero) .ground-header:not(.is-scrolled) .language-control,
+body:has(.le-hero) .ground-header:not(.is-scrolled) .language-select {
+  color: var(--le-linen);
+  text-shadow: 0 1px 14px rgb(12 20 15 / .6);
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-header-cta {
+  background: rgb(246 241 231 / .94);
+  color: var(--le-forest);
+  border-color: transparent;
+  border-radius: 999px;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-brand-zone img { filter: none; }
+body:has(.le-hero) .ground-header.is-scrolled {
+  background: rgb(246 241 231 / .88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--le-line);
+}
+body:has(.le-hero) .ground-header.is-scrolled .ground-nav-link,
+body:has(.le-hero) .ground-header.is-scrolled .language-control,
+body:has(.le-hero) .ground-header.is-scrolled .language-select {
+  color: var(--le-ink);
+  text-shadow: none;
+}
+body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
+  background: var(--le-clay);
+  color: var(--le-linen);
+  border-color: var(--le-clay);
+}
+
+
+/* 06C follow-up — explicitly clear the mineral texture and solid fill over the Hero.
+   The existing is-scrolled state deliberately remains a translucent linen surface. */
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Stagger the existing list items without changing list semantics. */
+.le-row { display: block; }
+.le-row-motion { min-width: 0; }
+.le-row-grid {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+.le-row-grid > i {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--le-clay);
+}
+.le-table-intro,
+.le-table-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9rem;
+}
+.le-frame-slot {
+  position: relative;
+  min-width: 0;
+  min-height: 180px;
+  overflow: hidden;
+  background: var(--le-sand);
+}
+.le-frame-slot:nth-child(1) { grid-column: span 4; aspect-ratio: 16 / 10; }
+.le-frame-slot:nth-child(2) { grid-column: span 2; aspect-ratio: 3 / 4; }
+.le-frame-slot:nth-child(3),
+.le-frame-slot:nth-child(4),
+.le-frame-slot:nth-child(5) { grid-column: span 2; aspect-ratio: 1 / 1; }
+.le-frame-slot .le-frame {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+.le-close-copy .le-close-body {
+  color: rgb(245 240 230 / .82);
+  max-width: 32rem;
+}
+@media (min-width: 1024px) {
+  .le-row-grid {
+    grid-template-columns: 3rem minmax(0, 1fr) 250px;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .le-row-grid .le-aside {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+    border-left: 1px solid var(--le-line);
+    padding-left: 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .le-frame-slot:nth-child(n) { grid-column: span 2; aspect-ratio: 4 / 3; }
+  .le-frame-slot:nth-child(2),
+  .le-frame-slot:nth-child(3) { grid-column: span 1; aspect-ratio: 3 / 4; }
+}
+
+
+/* Each story pillar after the first retains its divider after Reveal wrapping. */
+.le-story-notes > .reveal + .reveal .le-story-note {
+  border-top: 1px solid var(--le-line);
+  padding-top: 1rem;
 }

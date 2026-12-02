@@ -78,3 +78,47 @@ The homepage header overlays the Hero transparently, then changes to a transluce
 - Typecheck, unit tests, lint, and production build: **NOT RUN in the GitHub-only implementation session**.
 - Browser / visual QA: **NOT RUN**. Confirm the first five seconds, header inversion, slide focal points, marquee motion, keyboard pause, reduced-motion behavior, and responsive overflow at the documented viewports before merging.
 - No booking/API/backend or business configuration was changed.
+
+
+## 06C — card depth and section motion polish
+
+- Removed the additional decorative brand seal from the final CTA; the existing footer lockup remains the seal placement.
+- Kept the existing experience-card grid and mirrored two-column composition. Added equal implicit grid rows, full-height card wrappers, a warm sand fallback surface for media, consistent card depth, gentle image zoom and a restrained hover shadow.
+- Added `TiltCard` as an inner visual wrapper inside the existing `Reveal` wrapper. The tilt only responds to mouse pointers, resets on pointer leave/cancel, and is disabled by CSS and runtime checks when reduced motion is requested or the device uses touch.
+- Added staged section-heading/copy reveals to Experiences, Packages, Process Steps, Location and FAQ. Existing Reveal infrastructure and stagger tokens are reused; experience-card delays use the shared 90ms line stagger.
+- Updated the homepage header's unscrolled state to remain transparent while improving navigation contrast with text shadow and a soft linen CTA. The existing scrolled linen-glass state remains.
+- Tightened the spacer after the Experiences cards to 2.5rem.
+- Booking, pricing, APIs, data and request-to-book behavior were not changed.
+
+### Validation for this refinement
+
+- Source review completed against the current `main` files before editing.
+- Footer retains the only `BrandSeal` placement; Final CTA no longer renders a second seal.
+- Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
+- Visual checks still required for desktop/tablet/mobile card heights, missing-image fallback appearance, mouse tilt, keyboard behavior, touch devices, reduced motion, header readability at the Hero's light/dark focal points, and the full-page reveal sequence.
+
+
+## 06C follow-up — transparent Hero header and full section cascade
+
+- Made the unscrolled homepage header background explicitly transparent, including the mineral texture supplied by the shared brand-material class. The existing scrolled state remains a translucent linen surface so navigation contrast is preserved after the Hero.
+- Reused the shared Reveal component and 90ms line-stagger token for heading, copy, facts, cards and supporting content across Plan Visit, Experiences, Story, Process Steps, Packages, Restaurant, Gallery, Guest Stories, Location, FAQ and Final CTA.
+- Experience cards already use index-based 90ms delays; process steps, package rows, gallery tiles, Story pillars and guest entries now use the same cadence. Plan Visit facts, Story copy and Restaurant/Location/Final CTA groups also enter in deliberate stages.
+- Kept ordered/unordered list semantics by placing Reveal inside existing list items.
+- No business data, prices, booking behavior, API contracts or persistence behavior changed.
+
+### Validation
+
+- Source edits were based on PR #26 head dfefe8d64001586bf6ceae8fa46c895c085f0242.
+- Typecheck, unit tests, lint, production build and browser QA: **NOT RUN** in this GitHub-only editing session.
+- Check the unscrolled transparent header over the Hero and the matte-glass state after scroll.
+- Verify the full cascade at desktop and mobile sizes, including Thai/Chinese content density and reduced-motion behavior.
+
+- Preserved the Story pillar divider rhythm after adding per-item Reveal wrappers; only the first pillar omits the top divider.
+
+
+## 06C follow-up — Hero/header overlap and catalogue surface
+
+- Removed the top padding that left the Hero's solid charcoal fallback visible behind the transparent header. The Hero still uses a negative top margin equal to the responsive header height, so the image stage now begins at the top edge under the header instead of starting below a padded spacer.
+- Kept the header's existing height transition and scroll state: transparent over the Hero at the top; translucent linen glass at scroll positions beyond the existing threshold; transparent again when returning to the top. No zero-height header workaround was introduced.
+- Made the Experiences catalogue main area a column flex container and its linen page surface a flexible child, so the background fills the available viewport area and continues to the footer when content is shorter than the viewport.
+- No route, content, booking or business data behavior changed.

@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { siteConfig } from "@/data/odin/site";
+import { Reveal } from "@/components/motion/Reveal";
+import { MOTION } from "@/lib/motion";
 
 export function Location() {
   const t = useTranslations("location");
@@ -8,13 +10,19 @@ export function Location() {
     <section id="location" className="le-find" aria-labelledby="le-location-title">
       <div className="le-wrap le-find-grid">
         <div className="le-find-copy">
-          <h2 id="le-location-title" className="le-display">{t("heading")}</h2>
-          <p className="le-body">{t("body")}</p>
-          <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link le-directions">
-            {t("openInMaps")} <span aria-hidden="true">↗</span>
-          </a>
+          <Reveal>
+            <h2 id="le-location-title" className="le-display">{t("heading")}</h2>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line}>
+            <p className="le-body">{t("body")}</p>
+          </Reveal>
+          <Reveal delayMs={MOTION.stagger.line * 2}>
+            <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-link le-directions">
+              {t("openInMaps")} <span aria-hidden="true">↗</span>
+            </a>
+          </Reveal>
         </div>
-        <div className="le-map">
+        <Reveal className="le-map" delayMs={MOTION.stagger.line * 3}>
           <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="le-map-fallback">
             {t("openInMaps")} <span aria-hidden="true">↗</span>
           </a>
@@ -25,7 +33,7 @@ export function Location() {
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

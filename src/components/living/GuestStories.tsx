@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { reviews } from "@/data/odin/reviews";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 export function GuestStories() {
   const t = useTranslations("reviews");
@@ -12,14 +13,15 @@ export function GuestStories() {
       <div className="le-wrap">
         {real.length > 0 ? (
           <>
-            <Reveal>
-              <p className="le-note">06</p>
-              <h2 id="le-guest-title" className="le-display">{t("heading")}</h2>
-            </Reveal>
+            <SectionIntro
+              note="06"
+              titleId="le-guest-title"
+              title={t("heading")}
+            />
             <ul className="le-guest-list">
               {real.map((review, index) => (
                 <li className="le-guest-entry" key={review.id}>
-                  <Reveal delayMs={index * MOTION.stagger.line}>
+                  <Reveal delayMs={index * MOTION.stagger.item}>
                     <p className="le-guest-stars" aria-label={`${review.rating} out of 5 stars`}>
                       <span aria-hidden="true">{"★".repeat(review.rating)}</span>
                     </p>
@@ -33,13 +35,12 @@ export function GuestStories() {
           <div className="le-guest-empty">
             <span className="le-guest-mark" aria-hidden="true">&ldquo;</span>
             <div>
-              <Reveal>
-                <p className="le-note">{t("heading")}</p>
-                <h2 id="le-guest-title" className="le-display">{t("comingSoonTitle")}</h2>
-              </Reveal>
-              <Reveal delayMs={MOTION.stagger.line}>
-                <p className="le-body">{t("comingSoonBody")}</p>
-              </Reveal>
+              <SectionIntro
+                note={t("heading")}
+                titleId="le-guest-title"
+                title={t("comingSoonTitle")}
+                body={t("comingSoonBody")}
+              />
             </div>
           </div>
         )}

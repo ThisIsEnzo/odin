@@ -14,11 +14,10 @@ type RevealProps = {
 /**
  * Progressive-enhancement reveal.
  *
- * Content remains visible in server HTML and when reduced motion is requested.
- * After hydration, off-screen items are armed and wait for IntersectionObserver.
- * In-viewport items get two animation frames so the hidden start state is painted
- * before the visible state is applied. There is deliberately no time-based
- * fallback that reveals the rest of the page before the visitor scrolls.
+ * Server-rendered content is visible by default. After hydration, elements
+ * near the viewport animate in; off-screen elements wait for the observer.
+ * A passive scroll/resize position check backs up IntersectionObserver so
+ * content can never remain hidden if an observer notification is missed.
  */
 export function Reveal({ children, className, delayMs = 0, variant = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,11 +31,35 @@ export function Reveal({ children, className, delayMs = 0, variant = "up" }: Rev
     let observer: IntersectionObserver | undefined;
     let armFrame = 0;
     let revealFrame = 0;
+    let scrollFrame = 0;
+
+    const isInRevealBand = () => {
+      const rect = node.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
+    };
+
+    const stopFallbackListeners = () => {
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+      if (scrollFrame) {
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+      }
+    };
 
     const reveal = () => {
       if (disposed) return;
       setState("visible");
       observer?.disconnect();
+      stopFallbackListeners();
+    };
+
+    const checkPosition = () => {
+      if (scrollFrame || disposed) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (isInRevealBand()) reveal();
+      });
     };
 
     const revealAfterPaint = () => {
@@ -47,28 +70,34 @@ export function Reveal({ children, className, delayMs = 0, variant = "up" }: Rev
 
     setState("hidden");
 
-    const rect = node.getBoundingClientRect();
-    const isNearViewport = rect.top < window.innerHeight * 0.95 && rect.bottom > 0;
-
-    if (isNearViewport || typeof IntersectionObserver === "undefined") {
+    if (isInRevealBand()) {
       revealAfterPaint();
     } else {
-      try {
-        observer = new IntersectionObserver(
-          ([entry]) => {
-            if (entry?.isIntersecting) reveal();
-          },
-          { threshold: 0.05, rootMargin: "0px 0px -8% 0px" },
-        );
-        observer.observe(node);
-      } catch {
-        revealAfterPaint();
+      window.addEventListener("scroll", checkPosition, { passive: true });
+      window.addEventListener("resize", checkPosition, { passive: true });
+
+      if (typeof IntersectionObserver !== "undefined") {
+        try {
+          observer = new IntersectionObserver(
+            ([entry]) => {
+              if (entry?.isIntersecting) reveal();
+            },
+            { threshold: 0, rootMargin: "0px 0px 64px 0px" },
+          );
+          observer.observe(node);
+        } catch {
+          // The scroll/resize check remains active as a safe fallback.
+        }
       }
+
+      // Recheck after layout settles (fonts, responsive images and header resize).
+      checkPosition();
     }
 
     return () => {
       disposed = true;
       observer?.disconnect();
+      stopFallbackListeners();
       if (armFrame) window.cancelAnimationFrame(armFrame);
       if (revealFrame) window.cancelAnimationFrame(revealFrame);
     };

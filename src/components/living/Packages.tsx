@@ -7,6 +7,7 @@ import { offerPrice } from "@/lib/offer";
 import type { Package } from "@/types/domain";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 const camel = (id: string) => id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
@@ -17,13 +18,14 @@ export function Packages() {
   return (
     <section id="packages" className="le-pack" aria-labelledby="le-pack-title">
       <div className="le-wrap">
-        <Reveal>
-          <p className="le-note">03</p>
-          <h2 id="le-pack-title" className="le-display le-pack-title">{t("heading")}</h2>
-        </Reveal>
-        <Reveal delayMs={MOTION.stagger.line}>
-          <p className="le-body le-pack-intro">{t("intro")}</p>
-        </Reveal>
+        <SectionIntro
+          note="03"
+          titleId="le-pack-title"
+          title={t("heading")}
+          titleClassName="le-pack-title"
+          body={t("intro")}
+          bodyClassName="le-body le-pack-intro"
+        />
         <ol className="le-ledger">
           {packages.map((pack, index) => <PackageRow key={pack.id} pack={pack} index={index} />)}
         </ol>
@@ -41,7 +43,7 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
 
   return (
     <li className="le-row">
-      <Reveal className="le-row-motion" delayMs={index * MOTION.stagger.line}>
+      <Reveal className="le-row-motion" delayMs={index * MOTION.stagger.item}>
         <div className="le-row-grid">
           <i aria-hidden="true">0{index + 1}</i>
           <div className="le-row-main">

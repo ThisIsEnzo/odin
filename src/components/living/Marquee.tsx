@@ -13,12 +13,13 @@ export function Marquee() {
     t("home.placeTag"),
   ];
   const run = labels.map((label) => label.toUpperCase()).join("  •  ");
+  const continuous = `${run}  •  ${run}  •  `;
 
   return (
     <div className="hero-marquee" aria-hidden="true">
       <div className="hero-marquee-track">
-        <span>{run}{"  •  "}</span>
-        <span>{run}{"  •  "}</span>
+        <span>{continuous}</span>
+        <span>{continuous}</span>
       </div>
     </div>
   );

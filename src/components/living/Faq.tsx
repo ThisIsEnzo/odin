@@ -4,6 +4,7 @@ import { faq } from "@/data/odin/faq";
 import type { FAQItem } from "@/types/domain";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 export function Faq() {
   const t = useTranslations("faq");
@@ -12,13 +13,15 @@ export function Faq() {
   return (
     <section id="faq" className="le-faq" aria-labelledby="le-faq-title">
       <div className="le-wrap le-faq-grid">
-        <Reveal className="le-faq-rail">
-          <p className="le-note">07</p>
-          <h2 id="le-faq-title" className="le-display">{t("heading")}</h2>
-        </Reveal>
+        <SectionIntro
+          className="le-faq-rail"
+          note="07"
+          titleId="le-faq-title"
+          title={t("heading")}
+        />
         <div className="le-qlist">
           {faq.map((item, index) => (
-            <Reveal key={item.id} className="le-q-reveal" delayMs={index * MOTION.stagger.line}>
+            <Reveal key={item.id} className="le-q-reveal" delayMs={index * MOTION.stagger.item}>
               <FaqRow item={item} />
             </Reveal>
           ))}

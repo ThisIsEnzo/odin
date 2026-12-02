@@ -7,6 +7,7 @@ import { restaurant } from "@/data/odin/restaurant";
 import { bookableExperiences } from "@/data/odin/experiences";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 export function PlanVisit() {
   const t = useTranslations();
@@ -30,14 +31,15 @@ export function PlanVisit() {
     <section className="le-plan" aria-labelledby="le-plan-title">
       <div className="le-wrap le-plan-inner">
         <div className="le-plan-intro">
-          <Reveal>
-            <p className="le-note">{t("plan.kicker")}</p>
-            <h2 id="le-plan-title" className="le-display le-plan-title">{t("location.heading")}</h2>
-          </Reveal>
-          <Reveal delayMs={MOTION.stagger.line}>
-            <p className="le-body le-plan-copy">{t("location.body")}</p>
-          </Reveal>
-          <Reveal delayMs={MOTION.stagger.line * 2}>
+          <SectionIntro
+            note={t("plan.kicker")}
+            titleId="le-plan-title"
+            title={t("location.heading")}
+            titleClassName="le-plan-title"
+            body={t("location.body")}
+            bodyClassName="le-body le-plan-copy"
+          />
+          <Reveal delayMs={MOTION.stagger.line * 3}>
             <div className="le-plan-actions">
               <Link href="/book" className="le-cta">
                 {t("plan.cta")} <span aria-hidden="true">↗</span>
@@ -53,7 +55,7 @@ export function PlanVisit() {
             <Reveal
               className="le-plan-fact"
               key={fact.label}
-              delayMs={index * MOTION.stagger.line}
+              delayMs={index * MOTION.stagger.item}
             >
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>

@@ -8,6 +8,7 @@ import { offerPrice, confirmedHours, durationLabel } from "@/lib/offer";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
 import { TiltCard } from "@/components/motion/TiltCard";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 const CROP: Record<string, string> = {
   "horse-riding": "50% 35%",
@@ -38,15 +39,14 @@ export function Experiences({ items }: { items: Experience[] }) {
   return (
     <section id="experiences" className="le-exp" aria-labelledby="le-exp-title">
       <div className="le-wrap">
-        <div className="le-exp-head">
-          <Reveal>
-            <p className="le-note">01</p>
-            <h2 id="le-exp-title" className="le-display le-exp-title">{home("experiencesHeading")}</h2>
-          </Reveal>
-          <Reveal delayMs={MOTION.stagger.line}>
-            <p className="le-body">{home("experiencesIntro")}</p>
-          </Reveal>
-        </div>
+        <SectionIntro
+          className="le-exp-head"
+          note="01"
+          titleId="le-exp-title"
+          title={home("experiencesHeading")}
+          titleClassName="le-exp-title"
+          body={home("experiencesIntro")}
+        />
 
         <div className="cx-grid">
           {items.map((experience, index) => {
@@ -60,7 +60,7 @@ export function Experiences({ items }: { items: Experience[] }) {
               <Reveal
                 key={experience.id}
                 className="cx-reveal"
-                delayMs={index * MOTION.stagger.line}
+                delayMs={index * MOTION.stagger.item}
                 variant="mask"
               >
                 <TiltCard className="cx-wrap">

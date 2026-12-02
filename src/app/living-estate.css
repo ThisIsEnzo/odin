@@ -346,8 +346,8 @@
 /* 06C — premium Hero carousel, editorial facts and the moving estate ribbon. */
 body:has(.le-hero) { background-color: var(--le-charcoal); }
 .homepage .le-hero {
-  /* Match the real sticky-header height measured by Header.tsx, with a 1px overlap safety margin. */
-  margin-top: calc(var(--hero-header-height, 80px) * -1 - 1px);
+  /* Align the image stage exactly with the measured sticky-header height. */
+  margin-top: calc(var(--hero-header-height, 80px) * -1);
 }
 
 .le-hero-stage {
@@ -896,13 +896,13 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 }
 
 /* Experience card media follows its card's existing intersection reveal. */
+/* Keep card photos painted while the card wrapper performs its reveal. */
 .cx-reveal.reveal .cx-media img {
-  opacity: 0;
+  opacity: 1;
   transform: scale(1.05);
-  transition: opacity 1s var(--le-ease), transform 1.2s var(--le-ease);
+  transition: transform 1.2s var(--le-ease);
 }
 .cx-reveal.reveal.reveal-visible .cx-media img {
-  opacity: 1;
   transform: scale(1);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -945,8 +945,16 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 .le-hero-stage { position: relative; }
 .hero-progress { top: auto; bottom: 0; }
 body:has(.le-hero) .ground-header:not(.is-scrolled) {
-  border-top: 0 !important;
-  border-bottom: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled)::before,
+body:has(.le-hero) .ground-header:not(.is-scrolled)::after {
+  display: none !important;
+  content: none !important;
 }
 body:has(.le-hero) .ground-header .ground-header-cta,
 body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-header-cta,
@@ -955,4 +963,16 @@ body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta,
 .hero-cta-primary,
 .hero-cta-secondary {
   border-radius: 0;
+}
+
+
+/* Regression guard — homepage header must not paint a 1px edge above the Hero. */
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled) > * {
+  border-top: 0 !important;
 }

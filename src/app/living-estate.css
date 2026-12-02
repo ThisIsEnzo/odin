@@ -19,6 +19,7 @@
   --le-line-light: rgb(245 240 230 / .22);
   --le-gutter: 1.25rem;
   --le-max: 1280px;
+  --hero-header-height: 80px;
   --le-ease: cubic-bezier(.16, 1, .3, 1);
   --le-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
 }
@@ -52,7 +53,7 @@
 .le-hero-img { object-fit: cover; object-position: var(--hero-focus, 50% 58%); animation: hero-settle 1.6s var(--le-ease) both; }
 @keyframes hero-settle { from { transform: scale(1.035); } to { transform: scale(1); } }
 .le-hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(18 26 20 / .82) 0%, rgb(18 26 20 / .34) 34%, rgb(18 26 20 / 0) 62%), linear-gradient(90deg, rgb(18 26 20 / .34) 0%, rgb(18 26 20 / 0) 46%); }
-.le-hero-rail { position: absolute; top: 2rem; right: var(--le-gutter); z-index: 1; display: flex; align-items: center; gap: .75rem; writing-mode: vertical-rl; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: rgb(245 240 230 / .72); }
+.le-hero-rail { position: absolute; top: calc(var(--hero-header-height, 80px) + 1rem); right: var(--le-gutter); z-index: 1; display: flex; align-items: center; gap: .75rem; writing-mode: vertical-rl; font-size: .62rem; letter-spacing: .26em; text-transform: uppercase; color: rgb(245 240 230 / .72); }
 .le-hero-rail-rule { width: 1px; height: 3rem; background: currentColor; opacity: .5; }
 .le-hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--le-max); margin-inline: auto; padding: 0 var(--le-gutter) clamp(2.5rem, 5vh, 4rem); display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
 .le-hero-kicker { display: inline-flex; align-items: center; gap: .7rem; font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--le-ochre); }
@@ -343,14 +344,10 @@
 
 
 /* 06C — premium Hero carousel, editorial facts and the moving estate ribbon. */
+body:has(.le-hero) { background-color: var(--le-charcoal); }
 .homepage .le-hero {
-  --hero-header-height: 80px;
-  /* Pull the image stage behind the sticky header; do not leave a solid
-     Hero-background spacer above the actual image. */
-  margin-top: calc(var(--hero-header-height) * -1);
-}
-@media (min-width: 1024px) {
-  .homepage .le-hero { --hero-header-height: 88px; }
+  /* Match the real sticky-header height measured by Header.tsx, with a 1px overlap safety margin. */
+  margin-top: calc(var(--hero-header-height, 80px) * -1 - 1px);
 }
 
 .le-hero-stage {
@@ -382,25 +379,7 @@
     linear-gradient(0deg, rgb(12 20 15 / .72) 0%, transparent 54%);
 }
 
-.hero-glass-pill {
-  position: absolute;
-  top: calc(var(--hero-header-height, 80px) + 1rem);
-  right: var(--le-gutter);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  max-width: calc(100% - 2 * var(--le-gutter));
-  padding: .62rem 1rem;
-  border: 1px solid rgb(245 240 230 / .24);
-  border-radius: 999px;
-  background: rgb(18 26 20 / .42);
-  backdrop-filter: blur(12px);
-  color: var(--le-linen);
-  font-size: .66rem;
-  letter-spacing: .16em;
-  text-align: right;
-  text-transform: uppercase;
-}
+
 .le-hero-kicker {
   gap: .7rem;
   color: var(--le-ochre);
@@ -421,11 +400,11 @@
 .le-hero-kicker::after { display: none; }
 .le-hero-title {
   max-width: 11.5ch;
-  font-family: var(--font-sans);
-  font-size: clamp(3.5rem, 7.1vw, 6.8rem);
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: .96;
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.4vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.04;
 }
 .le-hero-sub { max-width: 35ch; }
 .le-hero-inner {
@@ -458,10 +437,11 @@
   width: min(780px, calc(100% - 2 * var(--le-gutter)));
   margin: 0 var(--le-gutter) 5.25rem;
   overflow: hidden;
-  border: 1px solid rgb(245 240 230 / .2);
-  border-radius: 14px;
-  background: rgb(18 26 20 / .36);
-  backdrop-filter: blur(14px) saturate(1.12);
+  border: 0;
+  border-top: 2px solid var(--le-ochre);
+  border-radius: 0;
+  background: rgb(12 20 15 / .66);
+  backdrop-filter: none;
 }
 .hero-glass-stats > div {
   display: grid;
@@ -494,7 +474,7 @@
   color: var(--le-linen);
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.5vw, 1.35rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
@@ -537,10 +517,19 @@
   font-size: .76rem;
   font-variant-numeric: tabular-nums;
 }
-.hero-counter b { font-weight: 600; }
+.hero-counter b, .hero-counter span:not(.hero-counter-rule) {
+  font-family: var(--font-display);
+  font-size: .95rem;
+}
+.hero-counter b { font-weight: 500; }
 .hero-counter-rule { width: 1.5rem; height: 1px; background: rgb(245 240 230 / .48); }
 .hero-progress {
-  grid-column: 1 / -1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 100%;
   height: 2px;
   overflow: hidden;
   background: rgb(245 240 230 / .22);
@@ -634,7 +623,6 @@ body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
   .hero-glass-stats dd { font-size: .94rem; }
   .hero-glass-stats svg { width: 14px; height: 14px; }
   .hero-controls { bottom: 1.15rem; }
-  .hero-glass-pill { top: calc(var(--hero-header-height, 80px) + .7rem); font-size: .58rem; }
 }
 @media (max-width: 374px) {
   .hero-glass-stats > div { display: block; padding: .65rem .45rem; }
@@ -654,8 +642,6 @@ body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta {
   letter-spacing: 0;
   line-height: 1.2;
 }
-:lang(th) .hero-glass-pill,
-:lang(zh) .hero-glass-pill { letter-spacing: .03em; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-frame { transition: none; }
@@ -787,4 +773,39 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 .le-story-notes > .reveal + .reveal .le-story-note {
   border-top: 1px solid var(--le-line);
   padding-top: 1rem;
+}
+
+
+/* 07 — architectural controls and scroll reveals. */
+.le-cta,
+.le-tab,
+.le-chip,
+.le-frame,
+.le-expand,
+.request-input,
+.request-add,
+.request-durations button,
+.request-count > div {
+  border-radius: 0;
+}
+.ground-header .ground-header-cta,
+.hero-cta {
+  border-radius: 999px;
+}
+.hero-round { border-radius: 50%; }
+
+.reveal.reveal-mask {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path .9s var(--le-ease);
+}
+.reveal.reveal-mask.reveal-visible {
+  clip-path: inset(0 0 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal.reveal-mask {
+    clip-path: none;
+    transition: none;
+  }
 }

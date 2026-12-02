@@ -525,6 +525,7 @@ body:has(.le-hero) { background-color: var(--le-charcoal); }
 .hero-counter-rule { width: 1.5rem; height: 1px; background: rgb(245 240 230 / .48); }
 .hero-progress {
   position: absolute;
+  top: auto;
   left: 0;
   right: 0;
   bottom: 0;
@@ -675,7 +676,7 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-header-cta {
   background: rgb(246 241 231 / .94);
   color: var(--le-forest);
   border-color: transparent;
-  border-radius: 999px;
+  border-radius: 0;
 }
 body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-brand-zone img { filter: none; }
 body:has(.le-hero) .ground-header.is-scrolled {
@@ -791,7 +792,7 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 }
 .ground-header .ground-header-cta,
 .hero-cta {
-  border-radius: 999px;
+  border-radius: 0;
 }
 .hero-round { border-radius: 50%; }
 
@@ -869,7 +870,7 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 .ground-header .ground-header-cta,
 .hero-cta-primary,
 .hero-cta-secondary {
-  border-radius: 999px;
+  border-radius: 0;
 }
 .hero-cta-secondary {
   min-height: 44px;
@@ -937,4 +938,21 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
     line-height: 1.8;
   }
   .hero-marquee-track span + span { display: none; }
+}
+
+
+/* Final pass — keep the Hero/header seam clean and all primary CTAs consistent. */
+.le-hero-stage { position: relative; }
+.hero-progress { top: auto; bottom: 0; }
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+body:has(.le-hero) .ground-header .ground-header-cta,
+body:has(.le-hero) .ground-header:not(.is-scrolled) .ground-header-cta,
+body:has(.le-hero) .ground-header.is-scrolled .ground-header-cta,
+.ground-header .ground-header-cta,
+.hero-cta-primary,
+.hero-cta-secondary {
+  border-radius: 0;
 }

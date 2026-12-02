@@ -11,7 +11,7 @@ export function Restaurant() {
 
   return (
     <section id="restaurant" className="le-table" aria-labelledby="le-table-title">
-      <Reveal className="le-table-media" variant="mask">
+      <Reveal className="le-table-media" variant="image">
         <Image src="/images/restaurant/odin-restaurant.jpg" alt={t("title")} fill
           sizes="(min-width:1024px) 58vw, 100vw" style={{ objectPosition: "center 55%" }} />
       </Reveal>

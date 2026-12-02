@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type RevealVariant = "up" | "scale" | "left" | "right" | "mask";
+type RevealVariant = "up" | "scale" | "left" | "right" | "mask" | "image";
 type RevealProps = {
   children: ReactNode;
   className?: string;

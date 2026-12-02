@@ -21,11 +21,11 @@ export function FinalCta() {
             body={t("body")}
             bodyClassName="le-close-body"
           />
-          <Reveal className="le-close-actions" delayMs={MOTION.stagger.line * 4}>
+          <Reveal className="le-close-actions" delayMs={MOTION.stagger.line * 3}>
             <Link href="/book" className="le-cta le-cta-light">{t("primaryCta")} <span aria-hidden="true">↗</span></Link>
             <Link href="/#experiences" className="le-link">{t("secondaryCta")}</Link>
           </Reveal>
-          <Reveal delayMs={MOTION.stagger.line * 3}>
+          <Reveal delayMs={MOTION.stagger.line * 4}>
             <p className="le-close-location">KHAO MAI KAEO · CHON BURI · THAILAND</p>
           </Reveal>
         </div>

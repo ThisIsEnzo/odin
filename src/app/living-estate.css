@@ -976,3 +976,35 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 body:has(.le-hero) .ground-header:not(.is-scrolled) > * {
   border-top: 0 !important;
 }
+
+
+/* Mobile header stability and explicit transparent-header border states. */
+body:has(.le-hero) .ground-header:not(.is-scrolled) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+body:has(.le-hero) .ground-header:not(.is-scrolled)::before,
+body:has(.le-hero) .ground-header:not(.is-scrolled)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Non-home pages retain a subtle divider while the header is at the top. */
+body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
+  border-bottom: 1px solid var(--le-line);
+}
+
+@media (max-width: 767px) {
+  .ground-header .site-container,
+  .ground-header .ground-header-cta {
+    transition: none !important;
+  }
+}
+
+.ground-header {
+  top: 0;
+  margin: 0;
+}

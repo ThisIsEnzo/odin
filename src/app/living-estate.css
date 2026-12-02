@@ -565,6 +565,7 @@ body:has(.le-hero) { background-color: var(--le-charcoal); }
   white-space: nowrap;
 }
 @keyframes hero-marquee-scroll {
+  from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
@@ -807,5 +808,128 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
   .reveal.reveal-mask {
     clip-path: none;
     transition: none;
+  }
+}
+
+
+/* 07 follow-up — consistent CTA geometry with intentional Hero/Header variants. */
+.le-cta,
+.hero-cta,
+.ground-header .ground-header-cta,
+.request-add,
+.le-row-cta,
+.cx-cta,
+.le-table-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 52px;
+  padding: .85rem 1.6rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--le-clay);
+  color: var(--le-linen);
+  font-weight: 500;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background-color .2s var(--le-ease), color .2s var(--le-ease), transform .2s var(--le-ease);
+}
+
+.le-cta:hover,
+.hero-cta:hover,
+.ground-header .ground-header-cta:hover,
+.request-add:hover,
+.le-row-cta:hover,
+.cx-cta:hover,
+.le-table-cta:hover {
+  background: #8e4529;
+}
+
+.le-cta:active,
+.hero-cta:active,
+.ground-header .ground-header-cta:active,
+.request-add:active,
+.le-row-cta:active,
+.cx-cta:active,
+.le-table-cta:active {
+  transform: translateY(1px);
+}
+
+/* Light surfaces stay light; the secondary Hero action remains outlined. */
+.le-cta-light,
+.hero-cta-primary {
+  background: var(--le-linen);
+  color: var(--le-forest);
+}
+.le-cta-light:hover,
+.hero-cta-primary:hover {
+  background: #fff;
+}
+.ground-header .ground-header-cta,
+.hero-cta-primary,
+.hero-cta-secondary {
+  border-radius: 999px;
+}
+.hero-cta-secondary {
+  min-height: 44px;
+  padding: .75rem 1.4rem;
+  border: 1px solid rgb(245 240 230 / .55);
+  background: transparent;
+  color: var(--le-linen);
+}
+.hero-cta-secondary:hover {
+  border-color: var(--le-linen);
+  background: rgb(245 240 230 / .1);
+}
+
+/* Image reveal variant; content remains progressively enhanced by Reveal. */
+.reveal.reveal-image {
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s var(--le-ease), transform 1.2s var(--le-ease);
+}
+.reveal.reveal-image.reveal-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Experience card media follows its card's existing intersection reveal. */
+.cx-reveal .cx-media img {
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s var(--le-ease), transform 1.2s var(--le-ease);
+}
+.cx-reveal.reveal-visible .cx-media img {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cx-wrap:hover .cx-media img { transform: scale(1.05); }
+}
+
+/* The repeated marquee runs meet exactly at their matching boundaries. */
+.hero-marquee-track { animation-duration: 60s; }
+.hero-marquee-track span { padding-right: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.reveal-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cx-reveal .cx-media img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-marquee-track,
+  .hero-marquee-track:hover {
+    animation: none;
+    transform: none;
+  }
+  .hero-marquee-track span {
+    white-space: normal;
+    line-height: 1.8;
   }
 }

@@ -895,12 +895,12 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 }
 
 /* Experience card media follows its card's existing intersection reveal. */
-.cx-reveal .cx-media img {
+.cx-reveal.reveal .cx-media img {
   opacity: 0;
   transform: scale(1.05);
   transition: opacity 1s var(--le-ease), transform 1.2s var(--le-ease);
 }
-.cx-reveal.reveal-visible .cx-media img {
+.cx-reveal.reveal.reveal-visible .cx-media img {
   opacity: 1;
   transform: scale(1);
 }
@@ -925,11 +925,16 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
   }
   .hero-marquee-track,
   .hero-marquee-track:hover {
+    display: block;
+    width: 100%;
     animation: none;
     transform: none;
   }
   .hero-marquee-track span {
+    display: block;
+    padding-right: 0;
     white-space: normal;
     line-height: 1.8;
   }
+  .hero-marquee-track span + span { display: none; }
 }

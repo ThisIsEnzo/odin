@@ -51,11 +51,9 @@ export function Hero() {
       <div className="le-hero-stage">
         <HeroFrames />
 
-        <p
-          className="hero-glass-pill hero-place hero-seq"
-          style={sequenceStyle(1)}
-        >
-          {t("placeTag")}
+        <p className="le-hero-rail hero-seq" style={sequenceStyle(1)}>
+          <span>{t("placeTag")}</span>
+          <span className="le-hero-rail-rule" aria-hidden="true" />
         </p>
 
         <div className="le-hero-inner">

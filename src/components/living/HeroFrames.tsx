@@ -126,10 +126,9 @@ export function HeroFrames() {
         >
           <span aria-hidden="true">›</span>
         </button>
-        <div className="hero-progress" aria-hidden="true">
-          <span ref={progressRef} />
-        </div>
+      </div>
+      <div className="hero-progress" aria-hidden="true">
+        <span ref={progressRef} />
       </div>
     </>
-  );
 }

@@ -8,6 +8,7 @@ import { gallery } from "@/data/odin/gallery";
 import { GalleryLightbox } from "@/components/homepage/GalleryLightbox";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
+import { SectionIntro } from "@/components/living/SectionIntro";
 
 export function Gallery() {
   const t = useTranslations();
@@ -34,16 +35,18 @@ export function Gallery() {
   return (
     <section id="gallery" className="le-gal" aria-labelledby="le-gallery-title">
       <div className="le-wrap">
-        <Reveal>
-          <p className="le-note">05</p>
-          <h2 id="le-gallery-title" className="le-display le-gallery-title">{t("gallery.intro")}</h2>
-        </Reveal>
+        <SectionIntro
+          note="05"
+          titleId="le-gallery-title"
+          title={t("gallery.intro")}
+          titleClassName="le-gallery-title"
+        />
         <div className="le-mosaic">
           {items.map((item, index) => (
             <Reveal
               key={item.key}
               className="le-frame-slot"
-              delayMs={index * MOTION.stagger.line}
+              delayMs={index * MOTION.stagger.item}
               variant="mask"
             >
               <button

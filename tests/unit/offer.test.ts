@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offerPrice, confirmedHours, durationLabel } from "@/lib/offer";
+import { offerPrice, packageOfferPrice, confirmedHours, durationLabel } from "@/lib/offer";
 import { experiences } from "@/data/odin/experiences";
 import { packages } from "@/data/odin/packages";
 
@@ -22,6 +22,24 @@ describe("offer trust and display helpers", () => {
     expect(offerPrice(undefined, packages[0])).toBeNull();
   });
 
+  it("keeps package discounts pending while package price is mock", () => {
+    expect(packageOfferPrice(packages[0]!)).toBeNull();
+  });
+
+  it("applies configured package discount only to a confirmed fixed price", () => {
+    const pack = structuredClone(packages[1]!);
+    Object.assign(pack, {
+      mock: { isMock: false },
+      price: { amount: 2000, currency: "THB" as const, unit: "activity" as const },
+      discountPercent: 10,
+    });
+    expect(packageOfferPrice(pack)).toMatchObject({
+      amount: 1800,
+      originalAmount: 2000,
+      discountPercent: 10,
+      currency: "THB",
+    });
+  });
   it("shows only explicitly confirmed horse-riding hours", () => {
     expect(confirmedHours(by("horse-riding"))).toEqual({ open: "07:00", close: "18:00" });
   });

@@ -6,8 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { primaryNavItems, bookNowItem } from "@/lib/nav-items";
-import { buttonVariants } from "@/components/ui/Button";
+import { primaryNavItems } from "@/lib/nav-items";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function MobileNav() {
@@ -61,15 +60,6 @@ export function MobileNav() {
               </Link>
             ))}
           </nav>
-
-          
-          <Link
-            href={bookNowItem.href}
-            onClick={() => setOpen(false)}
-            className={buttonVariants({ variant: "primary", size: "lg", className: "mt-auto w-full" })}
-          >
-            {t(bookNowItem.translationKey)}
-          </Link>
 
           <LanguageSwitcher />
         </Dialog.Content>

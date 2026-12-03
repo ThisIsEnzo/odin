@@ -1010,117 +1010,7 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
 }
 
 
-/* CTA polish — visible filled actions, restrained hover lift and a soft ripple. */
-.le-cta,
-.hero-cta-primary,
-.request-add,
-.le-row-cta,
-.cx-cta,
-.le-table-cta,
-.mobile-book-bar-link {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  cursor: pointer;
-  border: 0;
-  border-radius: 0;
-  text-decoration: none;
-  transition: background-color .2s var(--le-ease), color .2s var(--le-ease), transform .2s var(--le-ease), box-shadow .2s var(--le-ease);
-}
-
-.le-cta:not(.le-cta-light),
-.hero-cta-primary,
-.request-add,
-.le-row-cta,
-.cx-cta,
-.le-table-cta,
-.mobile-book-bar-link {
-  background: var(--le-clay);
-  color: var(--le-linen);
-}
-
-.le-cta::before,
-.hero-cta-primary::before,
-.ground-header .ground-header-cta::before,
-.request-add::before,
-.le-row-cta::before,
-.cx-cta::before,
-.le-table-cta::before,
-.mobile-book-bar-link::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  background: rgb(255 255 255 / .18);
-  transform: translate(-50%, -50%);
-  transition: width .55s var(--le-ease), height .55s var(--le-ease);
-}
-
-.le-cta:hover::before,
-.hero-cta-primary:hover::before,
-.ground-header .ground-header-cta:hover::before,
-.request-add:hover::before,
-.le-row-cta:hover::before,
-.cx-cta:hover::before,
-.le-table-cta:hover::before,
-.mobile-book-bar-link:hover::before {
-  width: 320px;
-  height: 320px;
-}
-
-.le-cta:not(.le-cta-light):hover,
-.hero-cta-primary:hover,
-.request-add:hover,
-.le-row-cta:hover,
-.cx-cta:hover,
-.le-table-cta:hover,
-.mobile-book-bar-link:hover {
-  background: #8e4529;
-  color: var(--le-linen);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(168 86 56 / .28);
-}
-
-.ground-header .ground-header-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(28 26 23 / .2);
-}
-
-.le-cta:active,
-.hero-cta-primary:active,
-.ground-header .ground-header-cta:active,
-.request-add:active,
-.le-row-cta:active,
-.cx-cta:active,
-.le-table-cta:active,
-.mobile-book-bar-link:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-.le-cta-light {
-  background: var(--le-linen);
-  color: var(--le-forest);
-}
-.le-cta-light:hover {
-  background: #fff;
-  color: var(--le-forest);
-}
-
-/* Hero and header remain the only intentionally rounded primary CTA surfaces. */
-.ground-header .ground-header-cta,
-.hero-cta-primary,
-.hero-cta-secondary {
-  border-radius: 999px;
-}
-
-/* Booking card actions had a more-specific transparent outline rule.
-   Explicitly restore the filled action surface for both activity and package cards. */
+/* Booking-only filled actions. Homepage CTA styling remains unchanged. */
 .estate-booking .request-card-bottom > .request-add {
   display: inline-flex;
   align-items: center;
@@ -1128,22 +1018,53 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
   gap: .55rem;
   min-height: 48px;
   padding: .7rem 1.1rem;
-  border: 0;
-  border-radius: 0;
+  border: 1px solid var(--le-clay);
+  border-radius: 2px;
   background: var(--le-clay);
   color: var(--le-linen);
   font-size: .9rem;
   font-weight: 500;
+  transition: background-color .2s var(--le-ease), transform .2s var(--le-ease), box-shadow .2s var(--le-ease);
 }
 .estate-booking .request-card-bottom > .request-add:hover {
   background: #8e4529;
+  border-color: #8e4529;
   color: var(--le-linen);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgb(168 86 56 / .28);
 }
-.estate-booking .request-card-bottom > .request-add:active {
-  transform: translateY(0);
-  box-shadow: none;
+.estate-booking .request-card-bottom > .request-add:active { transform: translateY(0); box-shadow: none; }
+.estate-booking .request-card-price p { font-variant-numeric: tabular-nums; }
+.estate-booking .request-card-price small { display: block; margin-top: .25rem; color: var(--le-muted); font-size: .78rem; line-height: 1.45; }
+.estate-booking .request-activity,
+.estate-booking .request-package { transition: border-color .24s var(--le-ease), box-shadow .24s var(--le-ease), transform .24s var(--le-ease); }
+.estate-booking .request-activity.is-included,
+.estate-booking .request-package.is-included { animation: booking-selection-in .32s var(--le-ease); }
+.estate-booking .request-review { animation: booking-stage-in .32s var(--le-ease); }
+.estate-booking .request-errors { animation: booking-error-in .22s var(--le-ease); }
+.estate-booking .request-durations button,
+.estate-booking .request-count button { transition: background-color .18s var(--le-ease), color .18s var(--le-ease), border-color .18s var(--le-ease), transform .18s var(--le-ease); }
+.estate-booking .request-photo img { transition: transform .55s var(--le-ease); }
+@keyframes booking-selection-in { from { box-shadow: 0 0 0 0 rgb(168 86 56 / .3); } to { box-shadow: 0 0 0 9px rgb(168 86 56 / 0); } }
+@keyframes booking-stage-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes booking-error-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .estate-booking .request-activity:hover,
+  .estate-booking .request-package:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -14px rgb(28 26 23 / .35); }
+  .estate-booking .request-activity:hover .request-photo img,
+  .estate-booking .request-package:hover .request-photo img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estate-booking .request-card-bottom > .request-add,
+  .estate-booking .request-activity,
+  .estate-booking .request-package,
+  .estate-booking .request-durations button,
+  .estate-booking .request-count button,
+  .estate-booking .request-photo img { transition: none !important; transform: none !important; }
+  .estate-booking .request-activity.is-included,
+  .estate-booking .request-package.is-included,
+  .estate-booking .request-review,
+  .estate-booking .request-errors { animation: none !important; }
 }
 
 /* Package price hierarchy: only confirmed fixed prices get a strike-through. */

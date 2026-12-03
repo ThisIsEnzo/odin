@@ -20,22 +20,29 @@ Package component durations remain absent by default because a package-specific 
 
 ## Pricing and business inputs
 
-| Activity | Confirmed tiers (THB) | Billing |
+Owner-provided rates now replace the previous mock/pending amounts:
+
+| Activity | Approved tiers (THB) | Billing |
 |---|---|---|
-| Horse | 60: 1200; 90: 1600; 120: 2000 | Per rider; 2 × 90 = 3200 |
-| Pony | 60: 600; 90: 800; 120: 1000 | Per rider |
-| ATV | 30: solo 600 / shared 900; 60: solo 1000 / shared 1500 | Occupancy per ATV |
-| Sauna | 60: 600; 90: 800; 120: 1000 | **Pending**, never multiplied by guests |
+| Horse Riding | 30: 800; 60: 1500; 90: 2200 | Per rider; maximum rider weight 90 kg |
+| Pony | 60: 600; 90: 800; 120: 1000 | Per rider; existing 60 kg limit unchanged |
+| ATV | 30: solo 600 / shared 900; 60: solo 1000 / shared 1500; 120: solo 1800 | Per vehicle; maximum weight 120 kg; shared 120-minute pricing remains pending |
+| Sauna | 60: 500; 120: 900 | One charge per booking, not per guest |
+| Restaurant | 300 per person, per meal | Charged only when included in a package |
 
-ATV validates `ceil(guests / 2) <= vehicles <= guests`. Shared vehicles = guests − vehicles; solo vehicles = 2 × vehicles − guests. For 5 guests, 30-minute totals are 2400 / 2700 / 3000 for 3 / 4 / 5 vehicles. Five guests with three ATVs at 60 minutes = 4000. Unknown 90/120-minute ATV prices remain pending and cannot be submitted as approved durations.
+ATV retains the existing occupancy arithmetic for 30/60-minute tiers: shared vehicles = guests − vehicles; solo vehicles = 2 × vehicles − guests. The 120-minute tier is solo-only. If any 120-minute vehicle has two occupants, the estimate remains pending rather than applying the solo rate to a shared vehicle.
 
-Horse/Pony 90/60 kg limits remain information on V3 cards; no weight input was introduced.
+Standalone activity cards show the lowest approved tier before selection. Selected activities use the existing canonical calculateSelectionEstimate path. Sauna uses quantityBasis=booking, so its charge is never multiplied by guest count.
 
-The existing fixed-price package architecture is preserved as explicit `pricingMode: fixed`. No fixed package price has been confirmed. Legacy mock amounts were removed; internal zero placeholders are marked mock and never rendered or billed as zero. All production packages remain Manager to confirm. Explicit `sum_components` support is available for future approved configuration and tested; switching to it is a business decision. Component totals remain pending whenever any billing basis/duration is unknown; no partial grand total is fabricated.
+Package component durations remain unconfigured and must be selected by the guest. Restaurant meals use the package party size (the maximum configured component guest count), never the sum of guests across components. Starting prices are informational only:
 
-Package `discountPercent` is configured as 10% for All Inclusive, 10% for Adventure Day and 15% for Couple Escape, using the existing exact basis-point promotion planner. The default stacking policy remains **EXCLUSIVE**; `discountStacking` and optional `discountStackingGroup` can explicitly select STACKABLE or BEST_ONLY. A percentage badge may be displayed while the package price is pending, but the site must not show an invented old/new amount or a monetary deduction. A struck-through original price and calculated discounted amount are shown only when an approved fixed package price is configured. If pricing remains mock/pending, the request estimate and notification must keep the amount as Manager to confirm.
+| Package | Starting calculation | Starting price |
+|---|---|---:|
+| All Inclusive | (Horse 800 + ATV solo 600 + Sauna 500 + 1 meal 300) × 90% | 1980 |
+| Adventure Day | (ATV solo 600 + Horse 800) × 90% | 1260 |
+| Couple Escape | (2 × Horse 800 + Sauna 500 + 2 meals 600) × 85% | 2295 |
 
-Remaining business inputs: approved fixed package prices (or explicit approval for component-sum mode), package-specific component durations, Sauna billing basis and final Sauna/package arrangements.
+The three packages use pricingMode=sum_components. The existing exact minor-unit promotion planner applies the configured 10% / 10% / 15% package discount once, with EXCLUSIVE stacking by default. No fixed mock package amount is displayed or billed. Final selected totals are pending until every required component duration and billing basis is known.
 
 ## Authority, persistence and notifications
 

@@ -17,9 +17,9 @@ export function CountControl({id, label, value, min, max, context, onChange}: {
     </div>
   </div>;
 }
-export function RequestActivityCard({activity, selection, onChange, error, price}: {
+export function RequestActivityCard({activity, selection, onChange, error, price, priceLabel, priceDetail, secondaryPrice}: {
   activity: Experience; selection?: BookingActivitySelection; onChange: (value?: BookingActivitySelection) => void;
-  error: (field: string) => string | undefined; price: string;
+  error: (field: string) => string | undefined; price: string; priceLabel?: string; priceDetail?: string; secondaryPrice?: string;
 }) {
   const all = useTranslations(), t = useTranslations("booking.v3"), p = useTranslations("booking.pricing");
   const addButton = useRef<HTMLButtonElement>(null);
@@ -48,7 +48,7 @@ export function RequestActivityCard({activity, selection, onChange, error, price
         </fieldset>
         {["activityId", "guestCount", "durationMinutes", "unitCount"].map(field => error(field) && <p id={`${prefix}-${field === "durationMinutes" ? "duration" : field}-error`} className="request-field-error" key={field}>{error(field)}</p>)}
       </div>}
-      <div className="request-card-bottom"><div><span>{p("subtotal")}</span><p>{price}</p></div>
+      <div className="request-card-bottom"><div className="request-card-price"><span>{priceLabel ?? p("subtotal")}</span><p>{price}</p>{priceDetail && <small>{priceDetail}</small>}{secondaryPrice && <small>{secondaryPrice}</small>}</div>
         {selection ? <button type="button" className="request-remove" aria-label={`${t("remove")}: ${name}`} onClick={() => {onChange(); requestAnimationFrame(() => addButton.current?.focus());}}>{t("remove")}</button>
           : <button type="button" ref={addButton} className="request-add" aria-label={`${t("add")}: ${name}`} onClick={() => onChange(createSelection(activity))}><span aria-hidden="true">+</span> {t("add")}</button>}
       </div>

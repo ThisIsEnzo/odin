@@ -2,6 +2,7 @@ import { experiences } from "@/data/odin/experiences";
 import messages from "../../../messages/en.json";
 import type { StoredBookingRequest } from "@/types/domain";
 import { packages } from "@/data/odin/packages";
+import { restaurant } from "@/data/odin/restaurant";
 
 export interface BookingNotificationPayload {
   reference: string;
@@ -32,7 +33,11 @@ export function buildBookingNotificationPayload(booking: StoredBookingRequest): 
         if(component.unitCount!==undefined)lines.push(`ATVs: ${component.unitCount}`);
       }
       const packageConfig=packages.find(item=>item.id===pack.packageId);
-      if(packageConfig?.includesRestaurant) lines.push("Restaurant included — arrangements to be agreed with staff");
+      if(packageConfig?.includesRestaurant) {
+        const meals=pack.restaurantMeals ?? Math.max(1,...pack.components.map(component=>component.guestCount));
+        const mealAmount=pack.restaurantAmount;
+        lines.push(`Restaurant included: ${meals} meal(s) × ${restaurant.mealPrice.amount} THB = ${mealAmount===undefined?`${restaurant.mealPrice.amount*meals} THB`:mealAmount===null?"manager to confirm":`${mealAmount} THB`}`);
+      }
       lines.push(`Package subtotal: ${pack.amount===null?'manager to confirm':`${pack.amount} THB`}`);
     }
     booking.activities.forEach((selection, index) => {

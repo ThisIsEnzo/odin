@@ -3,7 +3,7 @@ import {useTranslations} from "next-intl";
 import {experiences} from "@/data/odin/experiences";
 import {createPackageSelection} from "@/lib/booking/request";
 import type {Package,BookingPackageSelection} from "@/types/domain";
-export function RequestPackageCard({pack,selection,onChange,price}:{pack:Package;selection?:BookingPackageSelection;onChange:(value?:BookingPackageSelection)=>void;price:string}) {
+export function RequestPackageCard({pack,selection,onChange,price,priceLabel,priceNote}:{pack:Package;selection?:BookingPackageSelection;onChange:(value?:BookingPackageSelection)=>void;price:string;priceLabel?:string;priceNote?:string}) {
  const all=useTranslations(),t=useTranslations("booking.v3"),p=useTranslations("booking.pricing");
  const name=all(`${pack.translationNamespace}.title`);
  return <article data-package={pack.id} className={`request-package ${selection?"is-included":""}`}>
@@ -18,7 +18,7 @@ export function RequestPackageCard({pack,selection,onChange,price}:{pack:Package
        <option value="">{p("pending")}</option>{activity.durationOptions?.map(tier=><option key={tier.durationMinutes} value={tier.durationMinutes}>{p("minutes",{count:tier.durationMinutes})}</option>)}</select></label>:<p>{p("pending")}</p>}
     </li>;
    })}</ul>
-   <div className="request-card-bottom"><div><span>{all("booking.packages.subtotal")}</span><p>{price}</p></div>
+   <div className="request-card-bottom"><div className="request-card-price"><span>{priceLabel ?? all("booking.packages.subtotal")}</span><p>{price}</p>{priceNote && <small>{priceNote}</small>}</div>
     <button type="button" className={selection?"request-remove":"request-add"} aria-label={`${selection?t("remove"):all("packages.cta")}: ${name}`} onClick={()=>onChange(selection?undefined:createPackageSelection(pack))}>{selection?t("remove"):all("packages.cta")}</button>
    </div>
   </div>

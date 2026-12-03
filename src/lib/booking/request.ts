@@ -5,6 +5,7 @@ import {packages} from "@/data/odin/packages";
 import type {Package, BookingPackageSelection, PackageEstimateLine} from "@/types/domain";
 import { experiences } from "@/data/odin/experiences";
 import { siteConfig } from "@/data/odin/site";
+import { restaurant } from "@/data/odin/restaurant";
 import type { BookingActivitySelection, BookingEstimate, BookingRequestDraft, Experience } from "@/types/domain";
 import { isValidTimeFormat, maxBookingDate, thailandToday } from "./rules";
 
@@ -122,13 +123,68 @@ export function calculateSelectionEstimate(selection: BookingActivitySelection, 
     if(!Number.isInteger(selection.unitCount) || selection.unitCount!<bounds.min || selection.unitCount!>bounds.max)return pending;
   }
   let unitMinor:number,sharedMinor:number|undefined;
-  try {if(tier.price.currency!=="THB")return pending;unitMinor=moneyToMinor(tier.price.amount);if(tier.quantityBasis==="occupancy") {if(activity?.booking?.model!=="capacity_unit" || activity.booking.maxGuestsPerUnit!==2 || tier.sharedPrice?.currency!=="THB")return pending;sharedMinor=moneyToMinor(tier.sharedPrice.amount);}}catch{return pending;}
+  try {if(tier.price.currency!=="THB")return pending;unitMinor=moneyToMinor(tier.price.amount);if(tier.quantityBasis==="occupancy") {
+    if(activity?.booking?.model!=="capacity_unit" || activity.booking.maxGuestsPerUnit!==2)return pending;
+    if(tier.sharedPrice) {if(tier.sharedPrice.currency!=="THB")return pending;sharedMinor=moneyToMinor(tier.sharedPrice.amount);}
+  }}catch{return pending;}
   const quantity=tier.quantityBasis==="participant"?selection.guestCount:tier.quantityBasis==="booking"?1:selection.unitCount;
   if(!Number.isSafeInteger(quantity) || quantity!<1)return pending;
   const shared=selection.guestCount-quantity!,solo=2*quantity!-selection.guestCount;
+  if(shared>0 && sharedMinor===undefined)return pending;
   const minor=sharedMinor===undefined?BigInt(unitMinor)*BigInt(quantity!):BigInt(sharedMinor)*BigInt(shared)+BigInt(unitMinor)*BigInt(solo);
   if(minor>BigInt(Number.MAX_SAFE_INTEGER))throw new Error("Estimate exceeds safe money range");
   return {...pending,amount:Number(minor)/100,amountMinor:Number(minor),quantity,unit:tier.price.unit,...(sharedMinor===undefined?{unitAmount:tier.price.amount}:{occupancy:{shared,solo,soloAmount:tier.price.amount,sharedAmount:tier.sharedPrice!.amount}})};
+}
+
+/** Informational starting quote for a single activity; never submitted as a client price. */
+export function calculateActivityStartingPrice(activity: Experience, catalog: Experience[] = experiences) {
+  const tier = getDefaultDuration(activity);
+  if (!tier) return null;
+  const selection: BookingActivitySelection = {
+    activityId: activity.id,
+    guestCount: 1,
+    ...(activity.booking?.model === "capacity_unit" ? {unitCount: 1} : {}),
+    durationMinutes: tier.durationMinutes,
+  };
+  const estimate = calculateSelectionEstimate(selection, catalog);
+  if (estimate.amount === null) return null;
+  const sharedTier = [...(activity.durationOptions ?? [])]
+    .filter(option => option.sharedPrice?.currency === "THB" && option.quantityBasis === "occupancy")
+    .sort((a,b) => a.sharedPrice!.amount-b.sharedPrice!.amount || a.durationMinutes-b.durationMinutes)[0];
+  return {
+    amount: estimate.amount,
+    durationMinutes: tier.durationMinutes,
+    unit: tier.price.unit,
+    ...(sharedTier?.sharedPrice ? {sharedAmount: sharedTier.sharedPrice.amount, sharedDurationMinutes: sharedTier.durationMinutes} : {}),
+  };
+}
+
+/** Indicative package quote built from cheapest approved tiers, party size and one discount.
+ * It is display-only; the server estimate below remains authoritative for submitted selections.
+ */
+export function calculatePackageStartingPrice(pack: Package, catalog: Experience[] = experiences): number | null {
+  if (pack.pricingMode !== "sum_components" || !pack.components?.length) return null;
+  const amounts = pack.components.map(component => {
+    const activity = catalog.find(item => item.id === component.activityId && item.booking);
+    if (!activity) return null;
+    const tier = getDefaultDuration(activity);
+    if (!tier) return null;
+    return calculateSelectionEstimate({
+      ...component,
+      durationMinutes: component.durationMinutes ?? tier.durationMinutes,
+    }, catalog).amountMinor;
+  });
+  if (amounts.some(amount => amount === null)) return null;
+  let subtotalMinor = amounts.reduce<bigint>((sum, amount) => sum + BigInt(amount!), 0n);
+  if (pack.includesRestaurant) {
+    const meals = Math.max(1, ...pack.components.map(component => component.guestCount));
+    subtotalMinor += BigInt(moneyToMinor(restaurant.mealPrice.amount)) * BigInt(meals);
+  }
+  const percent = pack.discountPercent ?? 0;
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) return null;
+  const basisPoints = moneyToMinor(percent);
+  const discountMinor = (subtotalMinor * BigInt(basisPoints) + 5000n) / 10000n;
+  return Number(subtotalMinor - discountMinor) / 100;
 }
 
 /** Backend calls this immediately before storing the estimate and outbox. */
@@ -142,10 +198,16 @@ export function calculateRequestEstimate(draft: Pick<BookingRequestDraft,"activi
       const facts={...c,...(c.durationMinutes===undefined && chosen?.durationMinutes!==undefined?{durationMinutes:chosen.durationMinutes}:{})};
       return {...facts,amount:calculateSelectionEstimate(facts,catalog).amount};
     });
+    const restaurantMeals = pack?.pricingMode==="sum_components" && pack.includesRestaurant && pack.components?.length
+      ? Math.max(1, ...pack.components.map(component=>component.guestCount))
+      : 0;
+    const restaurantAmountMinor = restaurantMeals ? moneyToMinor(restaurant.mealPrice.amount) * restaurantMeals : 0;
     let amountMinor:number|null=null;
-    if(pack?.pricingMode==="sum_components" && components.length && components.every(c=>c.amount!==null))amountMinor=components.reduce((sum,c)=>sum+moneyToMinor(c.amount!),0);
-    else if(pack && pack.pricingMode!=="sum_components" && !pack.mock.isMock && pack.estimateBasis==="package" && pack.price.currency==="THB")amountMinor=moneyToMinor(pack.price.amount);
-    return {itemId:`package:${selection.packageId}`,packageId:selection.packageId,translationNamespace:pack?.translationNamespace??"",pricingMode:pack?.pricingMode??"fixed",components,amountMinor,amount:amountMinor===null?null:amountMinor/100};
+    if(pack?.pricingMode==="sum_components" && components.length && components.every(c=>c.amount!==null))
+      amountMinor=components.reduce((sum,c)=>sum+moneyToMinor(c.amount!),0)+restaurantAmountMinor;
+    else if(pack && pack.pricingMode!=="sum_components" && !pack.mock.isMock && pack.estimateBasis==="package" && pack.price.currency==="THB")
+      amountMinor=moneyToMinor(pack.price.amount);
+    return {itemId:`package:${selection.packageId}`,packageId:selection.packageId,translationNamespace:pack?.translationNamespace??"",pricingMode:pack?.pricingMode??"fixed",components,amountMinor,amount:amountMinor===null?null:amountMinor/100,...(restaurantMeals?{restaurantMeals,restaurantAmount:restaurantAmountMinor/100}:{})};
   });
   const packageOffers:PromotionConfig["promotions"][number][]=[];
   for(const line of packageLines) {

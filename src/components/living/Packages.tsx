@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { packages } from "@/data/odin/packages";
 import { packageOfferPrice } from "@/lib/offer";
+import { calculatePackageStartingPrice } from "@/lib/booking/request";
 import type { Package } from "@/types/domain";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
@@ -40,6 +41,8 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
   const packagesT = useTranslations("packages");
   const format = useFormatter();
   const price = packageOfferPrice(pack);
+  const startingPrice = calculatePackageStartingPrice(pack);
+  const pricing = useTranslations("booking.pricing");
 
   return (
     <li className="le-row">
@@ -72,6 +75,11 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
               <span className="le-amount">
                 {format.number(price.amount, { style: "currency", currency: price.currency, maximumFractionDigits: 2 })}
               </span>
+            ) : startingPrice !== null ? (
+              <>
+                <span className="le-amount">{pricing("from", {amount: format.number(startingPrice, {style:"currency",currency:"THB",maximumFractionDigits:0})})}</span>
+                <span className="le-unit">{pricing("packageStartingNote")}</span>
+              </>
             ) : (
               <>
                 <span className="le-pending">{packagesT("pricePending")}</span>

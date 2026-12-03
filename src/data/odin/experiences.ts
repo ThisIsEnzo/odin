@@ -5,8 +5,8 @@ import type { Experience } from "@/types/domain";
  * horse-riding and pony-riding. Do not change these without explicit
  * business sign-off — see /docs/BOOKING_RULES.md §2 and CLAUDE.md §6/§9.
  *
- * CONFIRMED: Horse/Pony per-rider and ATV occupancy duration tiers.
- * Sauna duration amounts are confirmed; quantity basis remains pending.
+ * OWNER-APPROVED: Horse Riding, ATV solo/shared, and Sauna booking rates.
+ * Sauna is charged once per booking. ATV shared tiers remain available at 30/60 minutes only.
  * MOCK: restrictions.minAge / maxAge on every entry (flagged
  * per-item in `mock`). See /docs/MOCK_DATA.md §3–4.
  *
@@ -23,11 +23,11 @@ export const experiences: Experience[] = [
     operatingHours: { open: "07:00", close: "18:00" },
     hoursConfirmed: true,
     restrictions: { minAge: 12, maxWeightKg: 90 },
-    price: { amount: 1200, currency: "THB", unit: "person" },
+    price: { amount: 800, currency: "THB", unit: "person" },
     durationOptions: [
-      {durationMinutes: 60, price: {amount: 1200, currency: "THB", unit: "person"}, quantityBasis: "participant"},
-      {durationMinutes: 90, price: {amount: 1600, currency: "THB", unit: "person"}, quantityBasis: "participant"},
-      {durationMinutes: 120, price: {amount: 2000, currency: "THB", unit: "person"}, quantityBasis: "participant"}
+      {durationMinutes: 30, price: {amount: 800, currency: "THB", unit: "person"}, quantityBasis: "participant"},
+      {durationMinutes: 60, price: {amount: 1500, currency: "THB", unit: "person"}, quantityBasis: "participant"},
+      {durationMinutes: 90, price: {amount: 2200, currency: "THB", unit: "person"}, quantityBasis: "participant"}
     ],
     bookingIntervalMinutes: 60,
     requiresWeight: true,
@@ -67,11 +67,12 @@ export const experiences: Experience[] = [
     slug: "atv",
     translationNamespace: "experiences.atv",
     operatingHours: { open: "07:00", close: "20:00" },
-    restrictions: { minAge: 16 },
+    restrictions: { minAge: 16, maxWeightKg: 120 },
     price: { amount: 600, currency: "THB", unit: "vehicle" },
     durationOptions: [
       {durationMinutes: 30, price: {amount: 600, currency: "THB", unit: "vehicle"}, quantityBasis: "occupancy", sharedPrice: {amount: 900, currency: "THB", unit: "vehicle"}},
-      {durationMinutes: 60, price: {amount: 1000, currency: "THB", unit: "vehicle"}, quantityBasis: "occupancy", sharedPrice: {amount: 1500, currency: "THB", unit: "vehicle"}}
+      {durationMinutes: 60, price: {amount: 1000, currency: "THB", unit: "vehicle"}, quantityBasis: "occupancy", sharedPrice: {amount: 1500, currency: "THB", unit: "vehicle"}},
+      {durationMinutes: 120, price: {amount: 1800, currency: "THB", unit: "vehicle"}, quantityBasis: "occupancy"}
     ],
     bookingIntervalMinutes: 30,
     requiresWeight: false,
@@ -89,17 +90,16 @@ export const experiences: Experience[] = [
     translationNamespace: "experiences.sauna",
     operatingHours: { open: "08:00", close: "21:00" },
     restrictions: {},
-    price: { amount: 600, currency: "THB", unit: "group" },
+    price: { amount: 500, currency: "THB", unit: "group" },
     durationOptions: [
-      {durationMinutes: 60, price: {amount: 600, currency: "THB", unit: "group"}, quantityBasis: "pending"},
-      {durationMinutes: 90, price: {amount: 800, currency: "THB", unit: "group"}, quantityBasis: "pending"},
-      {durationMinutes: 120, price: {amount: 1000, currency: "THB", unit: "group"}, quantityBasis: "pending"}
+      {durationMinutes: 60, price: {amount: 500, currency: "THB", unit: "group"}, quantityBasis: "booking"},
+      {durationMinutes: 120, price: {amount: 900, currency: "THB", unit: "group"}, quantityBasis: "booking"}
     ],
     bookingIntervalMinutes: 30,
     requiresWeight: false,
     gallerySlugs: ["sauna-01"],
     mock: {
-      price: { isMock: true },
+      price: { isMock: false },
       ageRestriction: { isMock: false, note: "No age restriction documented for sauna" },
     },
   },

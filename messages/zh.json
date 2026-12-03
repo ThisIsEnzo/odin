@@ -383,12 +383,15 @@
         "family": "每个家庭",
         "couple": "每对",
         "activity": "每项体验",
-        "group": "每组"
+        "group": "每组",
+        "booking": "每次预订"
       },
       "price": "价格",
       "from": "{amount} 起",
       "startsFrom": "起价",
-      "capacityNote": "每辆车最多可乘坐 {max} 位客人"
+      "capacityNote": "每辆车最多可乘坐 {max} 位客人",
+      "packageStartingNote": "指示性起价——最终总额取决于所选配置。",
+      "restaurantLine": "餐饮：{count} 餐 × ฿300 = {total}"
     },
     "v3": {
       "title": "提交到访申请",

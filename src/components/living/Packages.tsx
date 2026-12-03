@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { packages } from "@/data/odin/packages";
-import { offerPrice } from "@/lib/offer";
+import { packageOfferPrice } from "@/lib/offer";
 import type { Package } from "@/types/domain";
 import { Reveal } from "@/components/motion/Reveal";
 import { MOTION } from "@/lib/motion";
@@ -39,7 +39,7 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
   const tx = useTranslations("experiences");
   const packagesT = useTranslations("packages");
   const format = useFormatter();
-  const price = offerPrice(undefined, pack);
+  const price = packageOfferPrice(pack);
 
   return (
     <li className="le-row">
@@ -63,6 +63,11 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
             </div>
           </div>
           <div className="le-aside">
+            {price?.originalAmount !== undefined ? (
+              <span className="le-package-original-price">
+                {format.number(price.originalAmount, { style: "currency", currency: price.currency, maximumFractionDigits: 2 })}
+              </span>
+            ) : null}
             {price ? (
               <span className="le-amount">
                 {format.number(price.amount, { style: "currency", currency: price.currency, maximumFractionDigits: 2 })}
@@ -73,6 +78,9 @@ function PackageRow({ pack, index }: { pack: Package; index: number }) {
                 <span className="le-unit">{packagesT("mockNote")}</span>
               </>
             )}
+            {pack.discountPercent ? (
+              <span className="le-discount-badge">−{pack.discountPercent}%</span>
+            ) : null}
             <Link href={`/book?package=${encodeURIComponent(pack.id)}`} className="le-cta le-row-cta">
               {packagesT("cta")} <span aria-hidden="true">↗</span>
             </Link>

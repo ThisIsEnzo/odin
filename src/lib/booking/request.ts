@@ -13,10 +13,27 @@ export const MAX_REQUEST_GUESTS = 200;
 export function unitBounds(guestCount: number, maxGuestsPerUnit: number) {
   return { min: Math.ceil(guestCount / maxGuestsPerUnit), max: guestCount };
 }
+/** Pick the cheapest approved duration tier; mock and pending-basis tiers are never defaults. */
+export function getDefaultDuration(activity: Experience) {
+  if (activity.mock.price.isMock) return undefined;
+  return [...(activity.durationOptions ?? [])]
+    .filter(option =>
+      option.quantityBasis !== "pending" &&
+      option.price.currency === "THB" &&
+      Number.isFinite(option.price.amount) &&
+      option.price.amount >= 0,
+    )
+    .sort((a, b) => a.price.amount - b.price.amount || a.durationMinutes - b.durationMinutes)[0];
+}
+
 export function createSelection(activity: Experience): BookingActivitySelection {
-  return { activityId: activity.id, guestCount: 1,
+  const duration = getDefaultDuration(activity);
+  return {
+    activityId: activity.id,
+    guestCount: 1,
     ...(activity.booking?.model === "capacity_unit" ? { unitCount: 1 } : {}),
-    ...(activity.durationOptions?.length === 1 ? { durationMinutes: activity.durationOptions[0]!.durationMinutes } : {}) };
+    ...(duration ? { durationMinutes: duration.durationMinutes } : {}),
+  };
 }
 /** Keep a chosen unit count when possible; clamp only when guests make it invalid. */
 export function withGuestCount(selection: BookingActivitySelection, guestCount: number, activity: Experience) {

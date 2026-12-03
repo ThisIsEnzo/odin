@@ -14,9 +14,9 @@ Confirmed composition:
 | Adventure Day | ATV, Horse Riding |
 | Couple Escape | Horse Riding for **2 riders**, Sauna |
 
-Restaurant is absent from every canonical package. Couple Escape uses `guestCount: 2` in its Horse component, not duplicated display text. Other components retain the request model's one-guest/one-ATV baseline; these are request defaults, not an assertion of approved package capacity. Sauna arrangements, especially Couple Escape's Sauna guest count, still require business confirmation.
+Restaurant inclusion is configured per package: All Inclusive and Couple Escape include Restaurant; Adventure Day does not. Couple Escape is configured for two Horse riders and two Sauna guests. This records the latest package composition requested by the business owner; Sauna's quantity/billing basis and final arrangements still require operational confirmation.
 
-Package durations are absent by default. Guests may request an existing approved activity duration or leave it pending; no shortest-tier duration is inserted automatically. A configured package duration initializes the selection and locks that component's duration control.
+Package component durations remain absent by default because a package-specific duration has not been approved. For standalone activity selections, the form now preselects the least expensive approved tier: Horse 60 minutes, Pony 60 minutes and ATV 30 minutes. Mock or pending-basis tiers (including Sauna) are never selected automatically. Guests may still choose another approved duration, and package durations remain Manager to confirm.
 
 ## Pricing and business inputs
 
@@ -33,9 +33,9 @@ Horse/Pony 90/60 kg limits remain information on V3 cards; no weight input was i
 
 The existing fixed-price package architecture is preserved as explicit `pricingMode: fixed`. No fixed package price has been confirmed. Legacy mock amounts were removed; internal zero placeholders are marked mock and never rendered or billed as zero. All production packages remain Manager to confirm. Explicit `sum_components` support is available for future approved configuration and tested; switching to it is a business decision. Component totals remain pending whenever any billing basis/duration is unknown; no partial grand total is fabricated.
 
-Package `discountPercent` is config-driven. Null/undefined/zero produces no discount row or badge. Positive discounts are exact basis-point offers scoped to the package, passed through the existing planner alongside general promotions. Default policy is **EXCLUSIVE**; `discountStacking` and optional `discountStackingGroup` can explicitly select STACKABLE or BEST_ONLY. This preserves conflict groups, best-price selection and sequential percentage arithmetic instead of automatically combining matches. A losing package offer does not produce a misleading discount row. Production percentages remain zero because no percentage was confirmed. Positive percentages and approved fixed/component prices are synthetic test/browser fixtures only.
+Package `discountPercent` is configured as 10% for All Inclusive, 10% for Adventure Day and 15% for Couple Escape, using the existing exact basis-point promotion planner. The default stacking policy remains **EXCLUSIVE**; `discountStacking` and optional `discountStackingGroup` can explicitly select STACKABLE or BEST_ONLY. A percentage badge may be displayed while the package price is pending, but the site must not show an invented old/new amount or a monetary deduction. A struck-through original price and calculated discounted amount are shown only when an approved fixed package price is configured. If pricing remains mock/pending, the request estimate and notification must keep the amount as Manager to confirm.
 
-Remaining business inputs: approved fixed package prices (or explicit approval for component-sum mode), actual package discount percentages and stacking policy, approved/default package component durations and quantities, Sauna billing basis and package guest arrangements.
+Remaining business inputs: approved fixed package prices (or explicit approval for component-sum mode), package-specific component durations, Sauna billing basis and final Sauna/package arrangements.
 
 ## Authority, persistence and notifications
 

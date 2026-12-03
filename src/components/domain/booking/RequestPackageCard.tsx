@@ -9,6 +9,8 @@ export function RequestPackageCard({pack,selection,onChange,price}:{pack:Package
  return <article data-package={pack.id} className={`request-package ${selection?"is-included":""}`}>
   <div className="request-card-body"><h3>{name}</h3><p className="request-description">{all(`${pack.translationNamespace}.description`)}</p>
    {selection && <p className="request-package-included">✓ {t("included")}</p>}
+   {pack.includesRestaurant && <span className="le-chip">{all("packages.includesRestaurant")}</span>}
+   {pack.discountPercent ? <span className="le-discount-badge">−{pack.discountPercent}%</span> : null}
    <ul className="request-package-components">{(selection?.components ?? pack.components ?? []).map((component,index)=>{
     const activity=experiences.find(e=>e.id===component.activityId)!;
     return <li key={component.activityId}><strong>{all(`${activity.translationNamespace}.title`)}</strong><p>{t("guestSummary",{count:component.guestCount})}{component.unitCount!==undefined?` · ${all("booking.units.atv")}: ${component.unitCount}`:""}</p>

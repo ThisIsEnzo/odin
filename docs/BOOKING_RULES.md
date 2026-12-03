@@ -45,7 +45,11 @@ The server validates the public V3 schema, strips unknown client prices/estimate
 
 ## Packages and historical compatibility
 
-Current package contents/prices are mock. Public V3 is activity-first with no nested package editor. Homepage package CTAs now say Plan a visit and lead to an empty activity form. Existing valid `?package=` links show an explanatory note, without selecting or fabricating components/prices. The visitor can mention package interest in the single notes field. Confirmed package rules are a separate future product decision.
+Public Booking V3 supports canonical package selections alongside standalone activities. All Inclusive contains Horse Riding, ATV and Sauna and includes Restaurant. Adventure Day contains ATV and Horse Riding without Restaurant. Couple Escape contains Horse Riding for two riders plus Sauna for two guests and includes Restaurant. The package composition is canonical; staff still confirm final Sauna arrangements.
+
+Configured package discounts are 10% for All Inclusive, 10% for Adventure Day and 15% for Couple Escape. They use the existing server-side package promotion planner with EXCLUSIVE stacking by default. The browser never submits trusted price/discount data; the server recalculates and freezes the estimate. Package fixed prices remain mock/pending, so the public UI may show the configured percentage badge but must not invent a crossed-out price, discounted amount or numeric total. All package amounts remain Manager to confirm until approved pricing is supplied.
+
+Package component durations remain unset by default. Standalone selections preselect the least expensive approved duration tier only: Horse 60 minutes, Pony 60 minutes and ATV 30 minutes. Mock prices and pending billing bases, including Sauna, are excluded from this default. When a package-specific duration is approved and configured, that canonical duration is used; otherwise it remains Manager to confirm.
 
 V2 draft, item/component/participant types, schema, rules, estimates and repository reads remain for historical compatibility. Old per-activity timing/weight semantics are not silently changed. The active `/api/booking` accepts V3 only; V2/V1 public submissions are rejected. No automatic conversion of historical records is performed.
 

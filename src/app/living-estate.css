@@ -1008,3 +1008,222 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
   top: 0;
   margin: 0;
 }
+
+
+/* CTA polish — visible filled actions, restrained hover lift and a soft ripple. */
+.le-cta,
+.hero-cta-primary,
+.request-add,
+.le-row-cta,
+.cx-cta,
+.le-table-cta,
+.mobile-book-bar-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  transition: background-color .2s var(--le-ease), color .2s var(--le-ease), transform .2s var(--le-ease), box-shadow .2s var(--le-ease);
+}
+
+.le-cta:not(.le-cta-light),
+.hero-cta-primary,
+.request-add,
+.le-row-cta,
+.cx-cta,
+.le-table-cta,
+.mobile-book-bar-link {
+  background: var(--le-clay);
+  color: var(--le-linen);
+}
+
+.le-cta::before,
+.hero-cta-primary::before,
+.ground-header .ground-header-cta::before,
+.request-add::before,
+.le-row-cta::before,
+.cx-cta::before,
+.le-table-cta::before,
+.mobile-book-bar-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgb(255 255 255 / .18);
+  transform: translate(-50%, -50%);
+  transition: width .55s var(--le-ease), height .55s var(--le-ease);
+}
+
+.le-cta:hover::before,
+.hero-cta-primary:hover::before,
+.ground-header .ground-header-cta:hover::before,
+.request-add:hover::before,
+.le-row-cta:hover::before,
+.cx-cta:hover::before,
+.le-table-cta:hover::before,
+.mobile-book-bar-link:hover::before {
+  width: 320px;
+  height: 320px;
+}
+
+.le-cta:not(.le-cta-light):hover,
+.hero-cta-primary:hover,
+.request-add:hover,
+.le-row-cta:hover,
+.cx-cta:hover,
+.le-table-cta:hover,
+.mobile-book-bar-link:hover {
+  background: #8e4529;
+  color: var(--le-linen);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(168 86 56 / .28);
+}
+
+.ground-header .ground-header-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(28 26 23 / .2);
+}
+
+.le-cta:active,
+.hero-cta-primary:active,
+.ground-header .ground-header-cta:active,
+.request-add:active,
+.le-row-cta:active,
+.cx-cta:active,
+.le-table-cta:active,
+.mobile-book-bar-link:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.le-cta-light {
+  background: var(--le-linen);
+  color: var(--le-forest);
+}
+.le-cta-light:hover {
+  background: #fff;
+  color: var(--le-forest);
+}
+
+/* Hero and header remain the only intentionally rounded primary CTA surfaces. */
+.ground-header .ground-header-cta,
+.hero-cta-primary,
+.hero-cta-secondary {
+  border-radius: 999px;
+}
+
+/* Booking card actions had a more-specific transparent outline rule.
+   Explicitly restore the filled action surface for both activity and package cards. */
+.estate-booking .request-card-bottom > .request-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 48px;
+  padding: .7rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--le-clay);
+  color: var(--le-linen);
+  font-size: .9rem;
+  font-weight: 500;
+}
+.estate-booking .request-card-bottom > .request-add:hover {
+  background: #8e4529;
+  color: var(--le-linen);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(168 86 56 / .28);
+}
+.estate-booking .request-card-bottom > .request-add:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Package price hierarchy: only confirmed fixed prices get a strike-through. */
+.le-package-original-price {
+  color: var(--le-muted);
+  font-size: .82rem;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+.le-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 1.65rem;
+  padding: .2rem .5rem;
+  background: var(--le-ochre);
+  color: var(--le-forest);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1;
+  border-radius: 0;
+}
+
+/* Fine-pointer-only card and gallery feedback; no hover animation on touch. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .le-row {
+    transition: background-color .24s var(--le-ease);
+  }
+  .le-row:hover {
+    background-color: rgb(245 240 230 / .52);
+  }
+  .le-frame-slot .le-frame img {
+    transition: transform .65s var(--le-ease), filter .4s var(--le-ease);
+  }
+  .le-frame-slot:hover .le-frame img {
+    transform: scale(1.08);
+    filter: brightness(1.04) contrast(1.03);
+  }
+  .hero-glass-stats dd,
+  .le-plan-fact dd,
+  .le-facts dd {
+    transition: color .24s var(--le-ease), transform .24s var(--le-ease);
+  }
+  .hero-glass-stats > div:hover dd,
+  .le-plan-fact:hover dd,
+  .le-facts > div:hover dd {
+    transform: translateY(-2px);
+    color: var(--le-ochre);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-cta,
+  .hero-cta-primary,
+  .ground-header .ground-header-cta,
+  .request-add,
+  .le-row-cta,
+  .cx-cta,
+  .le-table-cta,
+  .mobile-book-bar-link,
+  .le-row,
+  .le-frame-slot .le-frame img,
+  .hero-glass-stats dd,
+  .le-plan-fact dd,
+  .le-facts dd {
+    transition: none !important;
+    transform: none !important;
+  }
+  .le-cta::before,
+  .hero-cta-primary::before,
+  .ground-header .ground-header-cta::before,
+  .request-add::before,
+  .le-row-cta::before,
+  .cx-cta::before,
+  .le-table-cta::before,
+  .mobile-book-bar-link::before {
+    display: none !important;
+  }
+}

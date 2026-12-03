@@ -1,5 +1,7 @@
 # ODIN — Mock Data Registry
 
+> Historical mock-data inventory. Current owner-approved Horse Riding, ATV, Sauna, Restaurant and fixed package prices supersede the older example amounts below; see [PACKAGE_PRICING_STATUS.md](PACKAGE_PRICING_STATUS.md). Do not treat the legacy numbers in this document as live offers.
+
 Status: Phase 0 draft. Purpose: a single, explicit audit trail of what's real vs. placeholder, so
 nothing MOCK quietly ships as if it were verified business information. Every row here should be
 re-confirmed with the ODIN business owner before production launch — see the checklist in §7.

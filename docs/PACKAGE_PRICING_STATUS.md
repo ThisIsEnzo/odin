@@ -4,45 +4,33 @@ Baseline: `booking/simplified-request-flow` at `c999596458478013baced01f014641a2
 
 ## Package selection
 
-The old homepage CTA lost the package ID; the route passed an ID only as informational context. V3 draft/schema, estimate and persistence supported activities only. CTAs now carry the canonical ID, the form initializes a real package selection, and all three packages can be added/removed directly. Package components appear in Form and Review; Edit and submission retain them. Package-only requests are valid, empty requests are rejected, and malformed IDs, duplicate packages, missing/extra/reordered components and forged canonical quantities are rejected. Unknown client pricing fields are stripped.
+Packages are fixed-price offers. Included activities, duration tiers, participant counts and ATV quantity are part of the canonical package definition. The request form lets a guest add or remove an entire package; it does not let them change its components, duration, guest counts or price. The server schema rejects altered/missing/reordered package components and modified preset values.
 
-Confirmed composition:
+| Package | Fixed inclusions | Base subtotal | Discount | Customer price |
+|---|---|---:|---:|---:|
+| All Inclusive | Horse 1 × 30 min; ATV 1 solo × 30 min; Sauna 1 × 60 min; 1 Restaurant meal | ฿2,200 | 10% | **฿1,980** |
+| Adventure Day | ATV 1 solo × 30 min; Horse 1 × 30 min | ฿1,400 | 10% | **฿1,260** |
+| Couple Escape | Horse 2 × 30 min; Sauna 2 × 60 min; 2 Restaurant meals | ฿3,200 | 15% | **฿2,720** |
 
-| Package | Components |
-|---|---|
-| All Inclusive | Horse Riding, ATV, Sauna |
-| Adventure Day | ATV, Horse Riding |
-| Couple Escape | Horse Riding for **2 riders**, Sauna |
-
-Restaurant inclusion is configured per package: All Inclusive and Couple Escape include Restaurant; Adventure Day does not. Couple Escape is configured for two Horse riders and two Sauna guests. This records the latest package composition requested by the business owner; Sauna's quantity/billing basis and final arrangements still require operational confirmation.
-
-Package component durations remain absent by default because a package-specific duration has not been approved. For standalone activity selections, the form now preselects the least expensive approved tier: Horse 60 minutes, Pony 60 minutes and ATV 30 minutes. Mock or pending-basis tiers (including Sauna) are never selected automatically. Guests may still choose another approved duration, and package durations remain Manager to confirm.
+Package prices are fixed. The displayed customer price is the base subtotal after the configured package discount. The UI does not show 'From' for packages and no selected package control can alter the fixed inputs.
 
 ## Pricing and business inputs
-
-Owner-provided rates now replace the previous mock/pending amounts:
 
 | Activity | Approved tiers (THB) | Billing |
 |---|---|---|
 | Horse Riding | 30: 800; 60: 1500; 90: 2200 | Per rider; maximum rider weight 90 kg |
 | Pony | 60: 600; 90: 800; 120: 1000 | Per rider; existing 60 kg limit unchanged |
 | ATV | 30: solo 600 / shared 900; 60: solo 1000 / shared 1500; 120: solo 1800 | Per vehicle; maximum weight 120 kg; shared 120-minute pricing remains pending |
-| Sauna | 60: 500; 120: 900 | One charge per booking, not per guest |
+| Sauna | 60: 500; 120: 900 | **Per person** |
 | Restaurant | 300 per person, per meal | Charged only when included in a package |
 
 ATV retains the existing occupancy arithmetic for 30/60-minute tiers: shared vehicles = guests − vehicles; solo vehicles = 2 × vehicles − guests. The 120-minute tier is solo-only. If any 120-minute vehicle has two occupants, the estimate remains pending rather than applying the solo rate to a shared vehicle.
 
-Standalone activity cards show the lowest approved tier before selection. Selected activities use the existing canonical calculateSelectionEstimate path. Sauna uses quantityBasis=booking, so its charge is never multiplied by guest count.
+Sauna uses `quantityBasis: participant` and a per-person booking model. One guest pays ฿500 for 60 minutes; two guests pay ฿1,000. The 120-minute rate is ฿900 per person.
 
-Package component durations remain unconfigured and must be selected by the guest. Restaurant meals use the package party size (the maximum configured component guest count), never the sum of guests across components. Starting prices are informational only:
+Restaurant meals use the fixed package party size, never a sum of guests across activities. The per-person meal amount is ฿300.
 
-| Package | Starting calculation | Starting price |
-|---|---|---:|
-| All Inclusive | (Horse 800 + ATV solo 600 + Sauna 500 + 1 meal 300) × 90% | 1980 |
-| Adventure Day | (ATV solo 600 + Horse 800) × 90% | 1260 |
-| Couple Escape | (2 × Horse 800 + Sauna 500 + 2 meals 600) × 85% | 2295 |
-
-The three packages use pricingMode=sum_components. The existing exact minor-unit promotion planner applies the configured 10% / 10% / 15% package discount once, with EXCLUSIVE stacking by default. No fixed mock package amount is displayed or billed. Final selected totals are pending until every required component duration and billing basis is known.
+Package price amounts in canonical data store the base subtotal before the package discount. The existing exact minor-unit promotion planner applies each configured package discount once, with EXCLUSIVE stacking.
 
 ## Authority, persistence and notifications
 

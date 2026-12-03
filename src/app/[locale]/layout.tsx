@@ -7,7 +7,6 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { HomepageAnchorNavigation } from "@/components/layout/HomepageAnchorNavigation";
 import { Footer } from "@/components/layout/Footer";
-import { MobileBookBar } from "@/components/layout/MobileBookBar";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import "../globals.css";
 import "../living-estate.css";
@@ -110,7 +109,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             {children}
           </main>
           <Footer />
-          <MobileBookBar />
         </NextIntlClientProvider>
       </body>
     </html>

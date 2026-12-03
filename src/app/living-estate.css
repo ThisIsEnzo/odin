@@ -1148,3 +1148,78 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
     display: none !important;
   }
 }
+
+
+/* Fixed package cards — stable rows, included durations and a clear price plate. */
+.estate-booking .request-package { border-radius: 2px; overflow: hidden; }
+.estate-booking .request-package .request-card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+.estate-booking .request-package-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .85rem;
+}
+.estate-booking .request-package-components {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 1.1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.estate-booking .request-package-component {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: .8rem 0;
+  border-top: 1px solid rgb(31 42 32 / .13);
+}
+.estate-booking .request-package-component-main { flex: 1 1 auto; min-width: 0; }
+.estate-booking .request-package-component-main strong {
+  display: block;
+  color: var(--le-forest);
+  font-size: .96rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.estate-booking .request-package-component-main p {
+  margin: .25rem 0 0;
+  color: var(--le-muted);
+  font-size: .8rem;
+}
+.estate-booking .request-package-component-duration {
+  flex: 0 0 auto;
+  color: var(--le-forest);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.estate-booking .request-package-note {
+  margin: 0 0 1.1rem;
+  color: var(--le-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.estate-booking .request-package .request-card-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: auto;
+}
+.estate-booking .request-package .request-card-price { min-width: 0; }
+.estate-booking .request-package .request-card-price p {
+  color: var(--le-forest);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}

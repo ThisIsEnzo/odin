@@ -5,7 +5,8 @@ import {packages} from "@/data/odin/packages";
 import {RequestPackageCard} from "./RequestPackageCard";
 import {bookableExperiences} from "@/data/odin/experiences";
 import type {BookingActivitySelection, BookingRequestDraft, ExperienceId, Locale} from "@/types/domain";
-import {bookingRequestSchema, calculateRequestEstimate, calculateActivityStartingPrice, calculatePackageStartingPrice, createSelection, createPackageSelection} from "@/lib/booking/request";
+import {bookingRequestSchema, calculateRequestEstimate, calculateActivityStartingPrice, createSelection, createPackageSelection} from "@/lib/booking/request";
+import {packageOfferPrice} from "@/lib/offer";
 import {Reveal} from "@/components/motion/Reveal";
 import {MOTION} from "@/lib/motion";
 import {maxBookingDate, thailandToday} from "@/lib/booking/rules";
@@ -28,7 +29,7 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
   const submitting = useRef(false), attempt = useRef<{body: string; key: string} | null>(null);
   const heading = useRef<HTMLHeadingElement>(null), errorBox = useRef<HTMLDivElement>(null);
   const estimate = calculateRequestEstimate(draft);
-  const money = (amount: number | null) => amount === null ? p("pending") : new Intl.NumberFormat(locale, {style: "currency", currency: "THB", maximumFractionDigits: 2}).format(amount);
+  const money = (amount: number | null) => amount === null ? p("pending") : new Intl.NumberFormat(locale, {style: "currency", currency: "THB", maximumFractionDigits: 0}).format(amount);
   const duration = (minutes?: number) => minutes === undefined ? p("pending") : p("minutes", {count: minutes});
   const date = (value: string) => new Intl.DateTimeFormat(locale, {day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Bangkok"}).format(new Date(`${value}T12:00:00+07:00`));
   const message = (path: string) => {const e = errors[path]; return e ? te.has(e.key) ? te(e.key, e.params as Record<string, string | number>) : te("invalidSubmission") : undefined;};
@@ -119,13 +120,18 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
           <div className="request-card-grid">{packages.map((pack,index)=>{
             const selection=draft.packages?.find(item=>item.packageId===pack.id);
             const packageLine=estimate.packages?.find(item=>item.packageId===pack.id);
-            const starting=selection?null:calculatePackageStartingPrice(pack);
-            const price=selection?money(packageLine?.amount??null):starting!==null?p("from",{amount:money(starting)}):p("pending");
-            const restaurantNote=selection&&packageLine?.restaurantMeals
-              ? p("restaurantLine",{count:packageLine.restaurantMeals,amount:money(300),total:money(packageLine.restaurantAmount??null)})
-              : selection? p("durationPending") : p("packageStartingNote");
+            const discount=estimate.packageDiscounts?.find(item=>item.id===`package-discount:${pack.id}`);
+            const fixedOffer=packageOfferPrice(pack);
+            const selectedPrice=packageLine?.amount===null || packageLine?.amount===undefined
+              ? null
+              : packageLine.amount-(discount?.discountAmount??0);
+            const price=selection?money(selectedPrice??null):fixedOffer?money(fixedOffer.amount):p("pending");
+            const mealCount=packageLine?.restaurantMeals;
+            const restaurantNote=selection&&mealCount
+              ? p("restaurantLine",{count:mealCount,amount:money(300),total:money(packageLine?.restaurantAmount??null)})
+              : p("fixedPackageNote");
             return <Reveal key={pack.id} className="request-card-reveal" delayMs={Math.min(index,5)*MOTION.stagger.item}>
-              <RequestPackageCard pack={pack} selection={selection} price={price} priceLabel={selection?all("booking.packages.subtotal"):p("price")} priceNote={restaurantNote}
+              <RequestPackageCard pack={pack} selection={selection} price={price} priceLabel={p("fixedPrice")} priceNote={restaurantNote}
                 onChange={value=>change({packages:packages.flatMap(item=>{const chosen=item.id===pack.id?value:draft.packages?.find(s=>s.packageId===item.id);return chosen?[chosen]:[];})})}/>
             </Reveal>;
           })}</div>
@@ -161,7 +167,8 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
       })}</section>}
       {estimate.packages?.map(pack=><section className="request-section request-review-package" key={pack.packageId}><h2>{all(`${pack.translationNamespace}.title`)}</h2>
         {pack.components.map(component=><div className="request-review-activity" key={component.activityId}><div><h3>{all(`${catalog.find(e=>e.id===component.activityId)!.translationNamespace}.title`)}</h3><p>{t("guestSummary",{count:component.guestCount})} · {duration(component.durationMinutes)}</p>{component.unitCount!==undefined && <p>{all("booking.units.atv")}: {component.unitCount}</p>}</div></div>)}
-        <p className="request-line-price"><span>{all("booking.packages.subtotal")}</span><strong>{money(pack.amount)}</strong></p>
+        <p className="request-line-price"><span>{p("fixedPrice")}</span><strong>{money(pack.amount===null?null:pack.amount-(estimate.packageDiscounts?.find(item=>item.id===`package-discount:${pack.packageId}`)?.discountAmount??0))}</strong></p>
+        {pack.restaurantMeals ? <p className="request-help">{p("restaurantLine",{count:pack.restaurantMeals,amount:money(300),total:money(pack.restaurantAmount??null)})}</p> : null}
       </section>)}
       {draft.notes && <Reveal delayMs={MOTION.stagger.line*2}><section className="request-section"><h2>{t("notesTitle")}</h2><p className="request-review-notes">{draft.notes}</p></section></Reveal>}
       <RequestEstimate amount={estimate.amount} snapshot={estimate.promotions} packageDiscounts={estimate.packageDiscounts} locale={locale} money={money} review/>

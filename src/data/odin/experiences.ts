@@ -5,8 +5,8 @@ import type { Experience } from "@/types/domain";
  * horse-riding and pony-riding. Do not change these without explicit
  * business sign-off — see /docs/BOOKING_RULES.md §2 and CLAUDE.md §6/§9.
  *
- * OWNER-APPROVED: Horse Riding, ATV solo/shared, and Sauna booking rates.
- * Sauna is charged once per booking. ATV shared tiers remain available at 30/60 minutes only.
+ * OWNER-APPROVED: Horse Riding, ATV solo/shared, and Sauna per-person rates.
+ * ATV shared tiers remain available at 30/60 minutes only.
  * MOCK: restrictions.minAge / maxAge on every entry (flagged
  * per-item in `mock`). See /docs/MOCK_DATA.md §3–4.
  *
@@ -84,16 +84,16 @@ export const experiences: Experience[] = [
   },
   {
     id: "sauna",
-    booking: { model: "group" },
+    booking: { model: "per_person" },
     bookingImage: "/images/experiences/odin-sauna.jpg",
     slug: "sauna",
     translationNamespace: "experiences.sauna",
     operatingHours: { open: "08:00", close: "21:00" },
     restrictions: {},
-    price: { amount: 500, currency: "THB", unit: "group" },
+    price: { amount: 500, currency: "THB", unit: "person" },
     durationOptions: [
-      {durationMinutes: 60, price: {amount: 500, currency: "THB", unit: "group"}, quantityBasis: "booking"},
-      {durationMinutes: 120, price: {amount: 900, currency: "THB", unit: "group"}, quantityBasis: "booking"}
+      {durationMinutes: 60, price: {amount: 500, currency: "THB", unit: "person"}, quantityBasis: "participant"},
+      {durationMinutes: 120, price: {amount: 900, currency: "THB", unit: "person"}, quantityBasis: "participant"}
     ],
     bookingIntervalMinutes: 30,
     requiresWeight: false,

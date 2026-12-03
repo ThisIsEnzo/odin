@@ -1,5 +1,5 @@
 # ON GROUND — Booking request rules
-> Updated package/pricing behavior: see [PACKAGE_PRICING_STATUS.md](PACKAGE_PRICING_STATUS.md). Confirmed Horse/Pony/ATV tiers and real V3 package selection supersede earlier statements that all prices/packages are mock or excluded. Fixed package prices, package durations and Sauna billing basis remain pending.
+> Current owner-approved prices, fixed package configurations and Sauna per-person billing are recorded in [PACKAGE_PRICING_STATUS.md](PACKAGE_PRICING_STATUS.md). The activity/package rules below reflect the active V3 implementation.
 
 
 The public flow is Booking V3: one form → Review → Send booking request → Request received. A request never reserves availability or confirms a booking/payment.
@@ -19,9 +19,9 @@ Date validation checks a real calendar date, today or later in Asia/Bangkok, the
 | Horse Riding | per_person | Guest count | Maximum rider weight 90 kg |
 | Pony Riding | per_person | Guest count | Maximum rider weight 60 kg |
 | ATV | capacity_unit | Guest count + unit count; max 2 guests/unit | Vehicle allocation confirmed by staff |
-| Sauna | group | Guest count | Duration/price pending |
+| Sauna | per_person | Guest count | ฿500 / 60 min; ฿900 / 120 min per person |
 
-Behavior determines controls, **not a pricing basis**. Sauna's group selection records the requested group size; it asserts no per-group/per-person rate. Prices remain dependent on approved tier metadata only. Existing mock age limits are not promoted into public validation.
+Behavior determines controls, while each approved duration tier independently defines its pricing basis. Sauna is a per-person activity; a two-person selection is charged twice. Existing mock age limits are not promoted into public validation.
 
 V3 has no weight field or weight-required validation. `restrictions.maxWeightKg` remains canonical, visible as premium information and included in staff notifications. `requiresWeight` remains only for historical V1/V2 interpretation; retired wizard components have been removed.
 
@@ -29,7 +29,7 @@ Each selected activity appears once with `guestCount >= 1`. For `capacity_unit`,
 
 ## Duration and pricing
 
-All four live `durationOptions` arrays remain empty. V3 therefore permits omission and displays Manager to confirm. Arbitrary supplied minutes are rejected. When canonical approved tiers are supplied, duration becomes required and must match an exact positive integer tier. No slot interval or legacy mock amount supplies a duration or price.
+Horse Riding, Pony Riding, ATV and Sauna now have canonical approved duration tiers. Standalone selected activities require an exact tier; new selections default to the lowest approved duration. Package component durations are fixed in the package definition and validated exactly. No slot interval or legacy mock amount supplies a duration or price.
 
 Approved `DurationOption.quantityBasis` is explicit:
 
@@ -45,11 +45,11 @@ The server validates the public V3 schema, strips unknown client prices/estimate
 
 ## Packages and historical compatibility
 
-Public Booking V3 supports canonical package selections alongside standalone activities. All Inclusive contains Horse Riding, ATV and Sauna and includes Restaurant. Adventure Day contains ATV and Horse Riding without Restaurant. Couple Escape contains Horse Riding for two riders plus Sauna for two guests and includes Restaurant. The package composition is canonical; staff still confirm final Sauna arrangements.
+Public Booking V3 supports canonical fixed package selections alongside standalone activities. All Inclusive includes one 30-minute Horse Riding, one 30-minute solo ATV, one 60-minute Sauna and one Restaurant meal. Adventure Day includes one 30-minute solo ATV and one 30-minute Horse Riding. Couple Escape includes two 30-minute Horse Riding participants, two 60-minute Sauna participants and two Restaurant meals. Package component durations, guest counts and vehicle counts are fixed in canonical data; the form cannot change them, and the server rejects altered components.
 
-Configured package discounts are 10% for All Inclusive, 10% for Adventure Day and 15% for Couple Escape. They use the existing server-side package promotion planner with EXCLUSIVE stacking by default. The browser never submits trusted price/discount data; the server recalculates and freezes the estimate. Package fixed prices remain mock/pending, so the public UI may show the configured percentage badge but must not invent a crossed-out price, discounted amount or numeric total. All package amounts remain Manager to confirm until approved pricing is supplied.
+Base package subtotals are ฿2,200 / ฿1,400 / ฿3,200. Configured discounts are 10% / 10% / 15%, producing fixed customer prices ฿1,980 / ฿1,260 / ฿2,720. The existing server-side minor-unit package promotion planner applies each discount once with EXCLUSIVE stacking by default. Canonical package price amounts are base subtotals before discount. The UI displays the final fixed customer amount, never a “From” price.
 
-Package component durations remain unset by default. Standalone selections preselect the least expensive approved duration tier only: Horse 60 minutes, Pony 60 minutes and ATV 30 minutes. Mock prices and pending billing bases, including Sauna, are excluded from this default. When a package-specific duration is approved and configured, that canonical duration is used; otherwise it remains Manager to confirm.
+Sauna is billed per participant. Restaurant costs ฿300 per guest per meal; package meal count uses configured party size, not the sum of guests across activities.
 
 V2 draft, item/component/participant types, schema, rules, estimates and repository reads remain for historical compatibility. Old per-activity timing/weight semantics are not silently changed. The active `/api/booking` accepts V3 only; V2/V1 public submissions are rejected. No automatic conversion of historical records is performed.
 

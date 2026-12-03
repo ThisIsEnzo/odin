@@ -134,7 +134,7 @@
   },
   "packages": {
     "heading": "Packages",
-    "intro": "Choose a countryside package. Package prices and activity arrangements will be confirmed by our manager.",
+    "intro": "Each package has a fixed price and preset activities, durations and guest counts.",
     "includesRestaurant": "Includes restaurant",
     "mockNote": "Package price and arrangements require manager confirmation.",
     "cta": "Request this package",
@@ -148,7 +148,7 @@
     },
     "coupleEscape": {
       "title": "Couple Escape",
-      "description": "Horse Riding for two riders, plus Sauna. Sauna guest arrangements will be confirmed by our manager."
+      "description": "Horse Riding for two, Sauna for two, and two restaurant meals."
     },
     "pricePending": "Manager to confirm",
     "allInclusive": {
@@ -391,7 +391,9 @@
       "startsFrom": "Starts from",
       "capacityNote": "Up to {max} guests per vehicle",
       "packageStartingNote": "Indicative starting price — final total depends on your selections.",
-      "restaurantLine": "Restaurant: {count, plural, one {# meal} other {# meals}} × ฿300 = {total}"
+      "restaurantLine": "Restaurant: {count, plural, one {# meal} other {# meals}} × ฿300 = {total}",
+      "fixedPrice": "Fixed package price",
+      "fixedPackageNote": "Activities, durations and guest counts are preset. The package price does not change."
     },
     "v3": {
       "title": "Your visit request",

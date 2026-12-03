@@ -31,6 +31,8 @@ export function buildBookingNotificationPayload(booking: StoredBookingRequest): 
         lines.push(`Included: ${name}`,`Guests: ${component.guestCount}`,`Duration: ${component.durationMinutes===undefined?'manager to confirm':`${component.durationMinutes} minutes`}`);
         if(component.unitCount!==undefined)lines.push(`ATVs: ${component.unitCount}`);
       }
+      const packageConfig=packages.find(item=>item.id===pack.packageId);
+      if(packageConfig?.includesRestaurant) lines.push("Restaurant included — arrangements to be agreed with staff");
       lines.push(`Package subtotal: ${pack.amount===null?'manager to confirm':`${pack.amount} THB`}`);
     }
     booking.activities.forEach((selection, index) => {

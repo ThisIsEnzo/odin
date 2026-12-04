@@ -46,6 +46,18 @@ describe('V3 estimates and staff messages',()=>{
   expect(calculateRequestEstimate({activities:[...d.activities,{activityId:'pony-riding',guestCount:1}]},catalog).amount).toBeNull();
   catalog[2]!.durationOptions[0]!.quantityBasis='participant';expect(calculateRequestEstimate({activities:[d.activities[1]!]},catalog).amount).toBe(1250);
  });
+ it('prices solo 120-minute ATVs while keeping unconfirmed shared occupancy pending',()=>{
+  const solo=calculateRequestEstimate({activities:[{activityId:'atv',guestCount:1,unitCount:1,durationMinutes:120}]});
+  expect(solo.items[0]?.amount).toBe(1800);
+  expect(solo.amount).toBe(1800);
+  const shared=calculateRequestEstimate({activities:[{activityId:'atv',guestCount:2,unitCount:1,durationMinutes:120}]});
+  expect(shared.items[0]?.amount).toBeNull();
+  expect(shared.amount).toBeNull();
+  expect(shared.promotions.pricingStatus).toBe('PENDING');
+  const mixed=calculateRequestEstimate({activities:[{activityId:'atv',guestCount:3,unitCount:2,durationMinutes:120}]});
+  expect(mixed.items[0]?.amount).toBeNull();
+  expect(mixed.amount).toBeNull();
+ });
  it('rounds money in minor units and never uses legacy mock prices',()=>{expect(calculateRequestEstimate(draft()).amount).toBe(5400);const catalog=structuredClone(experiences);catalog[0]!.durationOptions=[{durationMinutes:60,price:{amount:.1,currency:'THB',unit:'person'},quantityBasis:'participant'}];expect(calculateRequestEstimate({activities:[{activityId:'horse-riding',guestCount:3,durationMinutes:60}]},catalog).amount).toBe(.3);});
  it('staff receive global visit, counts, capacity, restrictions and pending total',async()=>{const saved=await new InMemoryBookingRepository().create(draft());const text=buildBookingNotificationPayload(saved).text;for(const value of ['Visit date: 2026-10-12','Preferred arrival time: 10:00','Customer: Guest','Horse Riding','Maximum rider weight: 90 kg','Maximum rider weight: 60 kg','Guests: 5','Units (ATVs): 3','Notes: A relaxed visit','Estimated total: 5400 THB'])expect(text).toContain(value);expect(text).not.toContain('Guest 1:');});
  it('memory replay returns the original V3 snapshot after prices change',async()=>{const tier=[{durationMinutes:60,price:{amount:250,currency:'THB' as const,unit:'vehicle' as const},quantityBasis:'unit' as const}];vi.spyOn(experiences[2]!,'durationOptions','get').mockReturnValue(tier);const repo=new InMemoryBookingRepository(),d={...draft(),activities:[{activityId:'atv',guestCount:5,unitCount:3,durationMinutes:60}]},key=crypto.randomUUID();const saved=await repo.create(d,{idempotencyKey:key});expect(saved.estimate.amount).toBe(750);vi.spyOn(experiences[2]!,'durationOptions','get').mockReturnValue([{...tier[0]!,price:{...tier[0]!.price,amount:999}}]);expect((await repo.create(d,{idempotencyKey:key})).estimate.amount).toBe(750);expect(await repo.getById(saved.id)).toEqual(saved);});

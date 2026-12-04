@@ -841,7 +841,6 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 .hero-cta:hover,
 .ground-header .ground-header-cta:hover,
 .request-add:hover,
-.le-row-cta:hover,
 .cx-cta:hover,
 .le-table-cta:hover {
   background: #8e4529;
@@ -1092,14 +1091,92 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
   border-radius: 0;
 }
 
+/* ===========================================================================
+   Packages ledger — interaction pass.
+   Replaces the full-row hover slab: no layout jump, no flush-edge band.
+   =========================================================================== */
+.le-ledger .le-row:hover,
+.le-ledger .le-row-motion:hover,
+.le-ledger .le-row-grid:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+.le-row:is(:hover, :focus-within) .le-cta {
+  transform: none;
+  box-shadow: none;
+}
+
+.le-row { position: relative; }
+
+/* Active hairline draws in from the left instead of a solid slab */
+.le-row::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -1px;
+  height: 1px;
+  background: var(--le-clay);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s var(--le-ease);
+  pointer-events: none;
+}
+.le-row:is(:hover, :focus-within)::after { transform: scaleX(1); }
+
+/* Inset warm plate with breathing room on every edge (button no longer
+   touches the highlight boundary) */
+.le-row-grid { position: relative; isolation: isolate; }
+.le-row-grid::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem -1.1rem;
+  z-index: -1;
+  border-radius: 2px;
+  background: rgb(230 220 200 / 0);
+  transition: background-color .25s var(--le-ease);
+  pointer-events: none;
+}
+.le-row:is(:hover, :focus-within) .le-row-grid::before {
+  background: rgb(230 220 200 / .42);
+}
+
+/* Quiet editorial accents */
+.le-row-grid > i,
+.le-row-main h3,
+.le-aside,
+.le-chip {
+  transition: color .2s var(--le-ease), border-color .2s var(--le-ease), transform .2s var(--le-ease);
+}
+.le-row:is(:hover, :focus-within) .le-row-grid > i { transform: translateY(-1px); }
+.le-row:is(:hover, :focus-within) .le-row-main h3 { color: #8e4529; }
+.le-row:is(:hover, :focus-within) .le-aside { border-left-color: rgb(168 86 56 / .45); }
+.le-row:is(:hover, :focus-within) .le-chip { border-color: rgb(168 86 56 / .3); }
+
+/* CTA: colour only, arrow nudges — no lift, no glow */
+.le-row-cta:hover { background: #8e4529; }
+.le-row-cta span[aria-hidden="true"] { transition: transform .2s var(--le-ease); }
+.le-row-cta:hover span[aria-hidden="true"],
+.le-row-cta:focus-visible span[aria-hidden="true"] { transform: translate(2px, -2px); }
+
+@media (max-width: 767px) {
+  .le-row-grid::before { inset: -0.6rem -0.6rem; }
+  .le-row:is(:hover, :focus-within) .le-row-grid > i { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-row::after,
+  .le-row-grid::before,
+  .le-row-grid > i,
+  .le-row-main h3,
+  .le-aside,
+  .le-chip,
+  .le-row-cta span[aria-hidden="true"] { transition: none; }
+  .le-row:is(:hover, :focus-within) .le-row-grid > i { transform: none; }
+  .le-row-cta:hover span[aria-hidden="true"] { transform: none; }
+}
+
 /* Fine-pointer-only card and gallery feedback; no hover animation on touch. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .le-row {
-    transition: background-color .24s var(--le-ease);
-  }
-  .le-row:hover {
-    background-color: rgb(245 240 230 / .52);
-  }
   .le-frame-slot .le-frame img {
     transition: transform .65s var(--le-ease), filter .4s var(--le-ease);
   }

@@ -1,11 +1,11 @@
 import {describe,it,expect} from 'vitest';
 import {experiences} from '@/data/odin/experiences';
+import {restaurant} from '@/data/odin/restaurant';
 import {packages} from '@/data/odin/packages';
 import {calculateRequestEstimate,createPackageSelection,createBookingRequestSchema} from '@/lib/booking/request';
 import {InMemoryBookingRepository} from '@/lib/booking/repository';
 import {buildBookingNotificationPayload} from '@/lib/booking/notify';
 import {calculatePackageStartingPrice,calculateActivityStartingPrice} from '@/lib/booking/request';
-import {restaurant} from '@/data/odin/restaurant';
 import {packageOfferPrice} from '@/lib/offer';
 import {offer} from '../fixtures/promotions';
 import type {BookingRequestDraft} from '@/types/domain';
@@ -41,7 +41,7 @@ describe('owner-approved current pricing',()=>{
   expect(price('atv',30,2,1)).toBe(900);expect(price('atv',60,2,1)).toBe(1500);
   expect(price('sauna',60,1)).toBe(500);expect(price('sauna',60,5)).toBe(2500);expect(price('sauna',120,2)).toBe(1800);
  });
- it('uses approved weight limits and Restaurant meal price',()=>{
+ it('uses approved rider/ATV weight limits and Restaurant meal price',()=>{
   expect(experiences.find(e=>e.id==='horse-riding')?.restrictions.maxWeightKg).toBe(90);
   expect(experiences.find(e=>e.id==='atv')?.restrictions.maxWeightKg).toBe(120);
   expect(restaurant.mealPrice).toEqual({amount:300,currency:'THB',unit:'person'});
@@ -52,11 +52,11 @@ describe('owner-approved current pricing',()=>{
   expect(calculateActivityStartingPrice(experiences.find(e=>e.id==='atv')!)).toMatchObject({amount:600,durationMinutes:30,sharedAmount:900});
   expect(calculateActivityStartingPrice(experiences.find(e=>e.id==='sauna')!)).toMatchObject({amount:500,durationMinutes:60});
  });
- it('Couple Escape is a fixed total with two Sauna charges and two meals',()=>{const pack=packages[2]!,selection=createPackageSelection(pack);const e=calculateRequestEstimate({...draft(),packages:[selection]},undefined,now,{version:'test',promotions:[]});expect(e.packages?.[0]).toMatchObject({restaurantMeals:2,restaurantAmount:600,amount:3200});expect(e.packageDiscounts?.[0]?.discountAmount).toBe(480);expect(e.amount).toBe(2720);});
- it('includes Restaurant meals in package estimate and applies package discount once',()=>{
-  const all=structuredClone(packages[0]!);all.components!.forEach(c=>c.durationMinutes=c.activityId==='horse-riding'?30:c.activityId==='atv'?30:60);
+ it('Couple Escape is a fixed two-person offer with its configured discount',()=>{const pack=packages[2]!,selection=createPackageSelection(pack);const e=calculateRequestEstimate({...draft(),packages:[selection]},undefined,now,{version:'test',promotions:[]});expect(e.packages?.[0]).toMatchObject({amount:3200,restaurantMeals:2,restaurantAmount:600});expect(e.packages?.[0]?.components.map(c=>[c.activityId,c.guestCount,c.durationMinutes])).toEqual([['horse-riding',2,30],['sauna',2,60]]);expect(e.packageDiscounts?.[0]?.discountAmount).toBe(480);expect(e.amount).toBe(2720);});
+ it('includes the fixed All Inclusive price and applies its package discount once',()=>{
+  const all=packages[0]!;
   const e=calculateRequestEstimate({...draft(),packages:[createPackageSelection(all)]},undefined,now,{version:'test',promotions:[]},[all]);
-  expect(e.packages?.[0]).toMatchObject({restaurantMeals:1,restaurantAmount:300,amount:2200});
+  expect(e.packages?.[0]).toMatchObject({amount:2200,restaurantMeals:1,restaurantAmount:300,components:[{activityId:'horse-riding',durationMinutes:30},{activityId:'atv',durationMinutes:30},{activityId:'sauna',durationMinutes:60}]});
   expect(e.amount).toBe(1980);expect(e.packageDiscounts?.[0]?.discountAmount).toBe(220);
  });
 });

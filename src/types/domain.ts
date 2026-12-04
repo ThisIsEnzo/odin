@@ -103,7 +103,16 @@ export interface Experience {
 
 export interface PackageComponent { activityId: ExperienceId; guestCount: number; unitCount?: number; durationMinutes?: number }
 export interface BookingPackageSelection { packageId: string; components: BookingActivitySelection[] }
-export interface PackageEstimateLine extends EstimateLine { packageId: string; translationNamespace: string; pricingMode: "fixed" | "sum_components"; components: (BookingActivitySelection & {amount: number | null})[] }
+export interface PackageEstimateLine extends EstimateLine {
+  packageId: string;
+  translationNamespace: string;
+  pricingMode: "fixed" | "sum_components";
+  components: (BookingActivitySelection & {amount: number | null})[];
+  /** Included Restaurant portions, derived from the package party size. */
+  restaurantMeals?: number;
+  /** Informational breakdown only; already included in the fixed package amount. */
+  restaurantAmount?: number | null;
+}
 export interface Package {
   components?: PackageComponent[];
   pricingMode?: "fixed" | "sum_components";
@@ -125,6 +134,8 @@ export interface RestaurantInfo {
   translationNamespace: string;
   operatingHours: OperatingHours;
   averageSpend: { min: number; max: number; currency: Currency; unit: "person" };
+  /** Confirmed fixed meal price, included in packages where specified. */
+  mealPrice: Money;
   cuisineTags: string[];
   menu: {
     /** Menu content itself is not yet defined at all — see MOCK_DATA.md §6. */

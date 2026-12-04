@@ -7,6 +7,7 @@ import {bookableExperiences} from "@/data/odin/experiences";
 import type {BookingActivitySelection, BookingRequestDraft, ExperienceId, Locale} from "@/types/domain";
 import {bookingRequestSchema, calculateRequestEstimate, calculateActivityStartingPrice, createSelection, createPackageSelection} from "@/lib/booking/request";
 import {packageOfferPrice} from "@/lib/offer";
+import {restaurant} from "@/data/odin/restaurant";
 import {Reveal} from "@/components/motion/Reveal";
 import {MOTION} from "@/lib/motion";
 import {maxBookingDate, thailandToday} from "@/lib/booking/rules";
@@ -19,7 +20,7 @@ import {JourneyProgress} from "./JourneyProgress";
 
 export interface BookingFlowProps {locale: Locale; initialExperienceId: ExperienceId | null; contextPackageId: string | null}
 export function BookingFlow({locale, initialExperienceId, contextPackageId}: BookingFlowProps) {
-  const t = useTranslations("booking.v3"), all = useTranslations(), p = useTranslations("booking.pricing"), te = useTranslations("booking.errors"), packageText = useTranslations("booking.packages");
+  const t = useTranslations("booking.v3"), all = useTranslations(), p = useTranslations("booking.pricing"), te = useTranslations("booking.errors");
   const catalog = bookableExperiences();
   const [draft, setDraft] = useState<BookingRequestDraft>(() => ({schemaVersion: 3, visitDate: "", preferredStartTime: "", customer: {fullName: "", email: "", phone: ""}, locale,
     activities: catalog.filter(e => e.id === initialExperienceId).map(createSelection), packages: packages.filter(p=>p.id===contextPackageId).map(createPackageSelection), notes: ""}));
@@ -102,36 +103,23 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
             const selectedEstimate = estimate.items.find(item => item.itemId === activity.id);
             const starting = selection ? null : calculateActivityStartingPrice(activity);
             const price = selection ? money(selectedEstimate?.amount ?? null) : starting ? p("from", {amount: money(starting.amount)}) : p("pending");
-            const unit = activity.booking?.model === "group" ? p("unit.booking") : activity.price.unit === "child" ? p("unit.child") : activity.booking?.model === "capacity_unit" ? p("unit.vehicle") : p("unit.person");
-            const selectedTier = selection ? activity.durationOptions?.find(tier => tier.durationMinutes === selection.durationMinutes) : undefined;
-            const priceDetail = selection
-              ? selectedTier ? `${p("minutes", {count: selectedTier.durationMinutes})} · ${selectedTier.quantityBasis === "booking" ? p("unit.booking") : unit}` : undefined
-              : starting ? `${p("minutes", {count: starting.durationMinutes})} · ${unit}` : undefined;
-            const sharedPrice = !selection && starting?.sharedAmount !== undefined
-              ? `${packageText("shared")}: ${p("from", {amount: money(starting.sharedAmount)})} · ${p("minutes", {count: starting.sharedDurationMinutes!})} · ${p("unit.vehicle")}`
-              : undefined;
             return <Reveal key={activity.id} className="request-card-reveal" delayMs={Math.min(index, 5) * MOTION.stagger.item}>
               <RequestActivityCard activity={activity} selection={selection} onChange={value => select(activity.id, value)}
                 error={field => message(`activities.${draft.activities.findIndex(a => a.activityId === activity.id)}.${field}`)}
-                price={price} priceLabel={selection ? p("subtotal") : p("price")} priceDetail={priceDetail} secondaryPrice={sharedPrice}/>
+                price={price}/>
             </Reveal>;
           })}</div>
           <Reveal><h3 className="request-package-heading">{all("packages.heading")}</h3></Reveal>
           <div className="request-card-grid">{packages.map((pack,index)=>{
             const selection=draft.packages?.find(item=>item.packageId===pack.id);
-            const packageLine=estimate.packages?.find(item=>item.packageId===pack.id);
-            const discount=estimate.packageDiscounts?.find(item=>item.id===`package-discount:${pack.id}`);
             const fixedOffer=packageOfferPrice(pack);
-            const selectedPrice=packageLine?.amount===null || packageLine?.amount===undefined
-              ? null
-              : packageLine.amount-(discount?.discountAmount??0);
-            const price=selection?money(selectedPrice??null):fixedOffer?money(fixedOffer.amount):p("pending");
-            const mealCount=packageLine?.restaurantMeals;
-            const restaurantNote=selection&&mealCount
-              ? p("restaurantLine",{count:mealCount,amount:money(300),total:money(packageLine?.restaurantAmount??null)})
+            const price=fixedOffer ? money(fixedOffer.amount) : p("pending");
+            const packageLine=estimate.packages?.find(item=>item.packageId===pack.id);
+            const priceNote=selection&&packageLine?.restaurantMeals
+              ? p("restaurantLine",{count:packageLine.restaurantMeals,amount:money(restaurant.mealPrice.amount),total:money(packageLine.restaurantAmount??null)})
               : p("fixedPackageNote");
             return <Reveal key={pack.id} className="request-card-reveal" delayMs={Math.min(index,5)*MOTION.stagger.item}>
-              <RequestPackageCard pack={pack} selection={selection} price={price} priceLabel={p("fixedPrice")} priceNote={restaurantNote}
+              <RequestPackageCard pack={pack} selection={selection} price={price} priceLabel={p("fixedPrice")} priceNote={priceNote}
                 onChange={value=>change({packages:packages.flatMap(item=>{const chosen=item.id===pack.id?value:draft.packages?.find(s=>s.packageId===item.id);return chosen?[chosen]:[];})})}/>
             </Reveal>;
           })}</div>
@@ -165,11 +153,24 @@ export function BookingFlow({locale, initialExperienceId, contextPackageId}: Boo
           <p className="request-line-price"><span>{p("subtotal")}</span><strong>{money(estimate.items[index]?.amount ?? null)}</strong></p>
         </div></article>;
       })}</section>}
-      {estimate.packages?.map(pack=><section className="request-section request-review-package" key={pack.packageId}><h2>{all(`${pack.translationNamespace}.title`)}</h2>
-        {pack.components.map(component=><div className="request-review-activity" key={component.activityId}><div><h3>{all(`${catalog.find(e=>e.id===component.activityId)!.translationNamespace}.title`)}</h3><p>{t("guestSummary",{count:component.guestCount})} · {duration(component.durationMinutes)}</p>{component.unitCount!==undefined && <p>{all("booking.units.atv")}: {component.unitCount}</p>}</div></div>)}
-        <p className="request-line-price"><span>{p("fixedPrice")}</span><strong>{money(pack.amount===null?null:pack.amount-(estimate.packageDiscounts?.find(item=>item.id===`package-discount:${pack.packageId}`)?.discountAmount??0))}</strong></p>
-        {pack.restaurantMeals ? <p className="request-help">{p("restaurantLine",{count:pack.restaurantMeals,amount:money(300),total:money(pack.restaurantAmount??null)})}</p> : null}
-      </section>)}
+      {estimate.packages?.map(packLine=>{
+        const packageConfig=packages.find(item=>item.id===packLine.packageId);
+        const customerPrice=packageConfig ? packageOfferPrice(packageConfig)?.amount ?? null : null;
+        return <section className="request-section request-review-package" key={packLine.packageId}>
+          <h2>{all(`${packLine.translationNamespace}.title`)}</h2>
+          {packLine.components.map(component=>{
+            const activity=catalog.find(e=>e.id===component.activityId);
+            if(!activity)return null;
+            return <div className="request-review-activity" key={component.activityId}><div>
+              <h3>{all(`${activity.translationNamespace}.title`)}</h3>
+              <p>{t("guestSummary",{count:component.guestCount})} · {duration(component.durationMinutes)}</p>
+              {component.unitCount!==undefined && <p>{all("booking.units.atv")}: {component.unitCount}</p>}
+            </div></div>;
+          })}
+          {packageConfig?.includesRestaurant ? <p className="request-help">{p("restaurantLine",{count:packLine.restaurantMeals??1,amount:money(restaurant.mealPrice.amount),total:money(packLine.restaurantAmount??null)})}</p> : null}
+          <p className="request-line-price"><span>{p("fixedPrice")}</span><strong>{money(customerPrice)}</strong></p>
+        </section>;
+      })}
       {draft.notes && <Reveal delayMs={MOTION.stagger.line*2}><section className="request-section"><h2>{t("notesTitle")}</h2><p className="request-review-notes">{draft.notes}</p></section></Reveal>}
       <RequestEstimate amount={estimate.amount} snapshot={estimate.promotions} packageDiscounts={estimate.packageDiscounts} locale={locale} money={money} review/>
       {failure && <p role="alert" className="request-errors">{failure}</p>}

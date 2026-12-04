@@ -2,6 +2,8 @@ import { z } from "zod";
 import {promotionConfig} from "@/data/odin/promotions";
 import {calculatePromotions, moneyToMinor, type PromotionConfig} from "./promotions";
 import {packages} from "@/data/odin/packages";
+import {restaurant} from "@/data/odin/restaurant";
+import {packageOfferPrice} from "@/lib/offer";
 import type {Package, BookingPackageSelection, PackageEstimateLine} from "@/types/domain";
 import { experiences } from "@/data/odin/experiences";
 import { siteConfig } from "@/data/odin/site";
@@ -131,6 +133,31 @@ export function calculateSelectionEstimate(selection: BookingActivitySelection, 
   return {...pending,amount:Number(minor)/100,amountMinor:Number(minor),quantity,unit:tier.price.unit,...(sharedMinor===undefined?{unitAmount:tier.price.amount}:{occupancy:{shared,solo,soloAmount:tier.price.amount,sharedAmount:tier.sharedPrice!.amount}})};
 }
 
+
+/** Informational starting price for a confirmed standalone activity. */
+export function calculateActivityStartingPrice(activity: Experience) {
+  const tier = getDefaultDuration(activity);
+  if (!tier) return null;
+  const selection: BookingActivitySelection = {
+    activityId: activity.id,
+    guestCount: 1,
+    ...(activity.booking?.model === "capacity_unit" ? {unitCount: 1} : {}),
+    durationMinutes: tier.durationMinutes,
+  };
+  const estimate = calculateSelectionEstimate(selection, [activity]);
+  if (estimate.amount === null) return null;
+  return {
+    amount: estimate.amount,
+    durationMinutes: tier.durationMinutes,
+    ...(tier.sharedPrice ? {sharedAmount: tier.sharedPrice.amount, sharedDurationMinutes: tier.durationMinutes} : {}),
+  };
+}
+
+/** Fixed package customer price after its configured package discount. */
+export function calculatePackageStartingPrice(pack: Package): number | null {
+  return packageOfferPrice(pack)?.amount ?? null;
+}
+
 /** Backend calls this immediately before storing the estimate and outbox. */
 export function calculateRequestEstimate(draft: Pick<BookingRequestDraft,"activities"> & Partial<Pick<BookingRequestDraft,"visitDate"|"packages">>,catalog:Experience[]=experiences,now:Date=new Date(),config:PromotionConfig=promotionConfig,packageCatalog:Package[]=packages):BookingEstimate {
   const items=draft.activities.map(a=>calculateSelectionEstimate(a,catalog));
@@ -145,7 +172,22 @@ export function calculateRequestEstimate(draft: Pick<BookingRequestDraft,"activi
     let amountMinor:number|null=null;
     if(pack?.pricingMode==="sum_components" && components.length && components.every(c=>c.amount!==null))amountMinor=components.reduce((sum,c)=>sum+moneyToMinor(c.amount!),0);
     else if(pack && pack.pricingMode!=="sum_components" && !pack.mock.isMock && pack.estimateBasis==="package" && pack.price.currency==="THB")amountMinor=moneyToMinor(pack.price.amount);
-    return {itemId:`package:${selection.packageId}`,packageId:selection.packageId,translationNamespace:pack?.translationNamespace??"",pricingMode:pack?.pricingMode??"fixed",components,amountMinor,amount:amountMinor===null?null:amountMinor/100};
+    const restaurantMeals = pack?.includesRestaurant
+      ? Math.max(1, ...(pack.components ?? []).map(component => component.guestCount))
+      : undefined;
+    const restaurantAmount = restaurantMeals === undefined
+      ? undefined
+      : moneyToMinor(restaurant.mealPrice.amount) * restaurantMeals / 100;
+    return {
+      itemId:`package:${selection.packageId}`,
+      packageId:selection.packageId,
+      translationNamespace:pack?.translationNamespace??"",
+      pricingMode:pack?.pricingMode??"fixed",
+      components,
+      amountMinor,
+      amount:amountMinor===null?null:amountMinor/100,
+      ...(restaurantMeals===undefined?{}:{restaurantMeals,restaurantAmount}),
+    };
   });
   const packageOffers:PromotionConfig["promotions"][number][]=[];
   for(const line of packageLines) {

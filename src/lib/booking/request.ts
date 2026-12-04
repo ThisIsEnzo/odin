@@ -124,10 +124,23 @@ export function calculateSelectionEstimate(selection: BookingActivitySelection, 
     if(!Number.isInteger(selection.unitCount) || selection.unitCount!<bounds.min || selection.unitCount!>bounds.max)return pending;
   }
   let unitMinor:number,sharedMinor:number|undefined;
-  try {if(tier.price.currency!=="THB")return pending;unitMinor=moneyToMinor(tier.price.amount);if(tier.quantityBasis==="occupancy") {if(activity?.booking?.model!=="capacity_unit" || activity.booking.maxGuestsPerUnit!==2 || tier.sharedPrice?.currency!=="THB")return pending;sharedMinor=moneyToMinor(tier.sharedPrice.amount);}}catch{return pending;}
   const quantity=tier.quantityBasis==="participant"?selection.guestCount:tier.quantityBasis==="booking"?1:selection.unitCount;
   if(!Number.isSafeInteger(quantity) || quantity!<1)return pending;
-  const shared=selection.guestCount-quantity!,solo=2*quantity!-selection.guestCount;
+  const shared=tier.quantityBasis==="occupancy"?selection.guestCount-quantity!:0;
+  const solo=tier.quantityBasis==="occupancy"?2*quantity!-selection.guestCount:quantity!;
+  try {
+    if(tier.price.currency!=="THB")return pending;
+    unitMinor=moneyToMinor(tier.price.amount);
+    if(tier.quantityBasis==="occupancy") {
+      if(activity?.booking?.model!=="capacity_unit" || activity.booking.maxGuestsPerUnit!==2 || shared<0 || solo<0)return pending;
+      // A missing shared tier must not hide an approved solo price, but any
+      // shared occupancy remains unpriced until the owner confirms that rate.
+      if(shared>0) {
+        if(tier.sharedPrice?.currency!=="THB")return pending;
+        sharedMinor=moneyToMinor(tier.sharedPrice.amount);
+      }
+    }
+  }catch{return pending;}
   const minor=sharedMinor===undefined?BigInt(unitMinor)*BigInt(quantity!):BigInt(sharedMinor)*BigInt(shared)+BigInt(unitMinor)*BigInt(solo);
   if(minor>BigInt(Number.MAX_SAFE_INTEGER))throw new Error("Estimate exceeds safe money range");
   return {...pending,amount:Number(minor)/100,amountMinor:Number(minor),quantity,unit:tier.price.unit,...(sharedMinor===undefined?{unitAmount:tier.price.amount}:{occupancy:{shared,solo,soloAmount:tier.price.amount,sharedAmount:tier.sharedPrice!.amount}})};

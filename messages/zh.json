@@ -25,7 +25,7 @@
     "contact": "联系我们",
     "privacy": "隐私政策",
     "terms": "服务条款",
-    "bookNow": "提交到访申请"
+    "bookNow": "立即预约"
   },
   "footer": {
     "tagline": "骑马。探索。放松。用餐。",
@@ -135,7 +135,7 @@
   },
   "packages": {
     "heading": "套餐",
-    "intro": "选择乡野体验套餐。套餐价格与活动安排由经理确认。",
+    "intro": "每个套餐均为固定价格，包含预设的活动、时长和人数。",
     "includesRestaurant": "含餐厅用餐",
     "mockNote": "套餐价格与安排由经理确认。",
     "cta": "申请此套餐",
@@ -149,7 +149,7 @@
     },
     "coupleEscape": {
       "title": "双人度假",
-      "description": "两位骑手的骑马体验，加桑拿。桑拿人数及安排由经理确认。"
+      "description": "两人骑马、两人桑拿，以及两份餐厅餐食。"
     },
     "pricePending": "由经理确认",
     "allInclusive": {
@@ -384,12 +384,17 @@
         "family": "每个家庭",
         "couple": "每对",
         "activity": "每项体验",
-        "group": "每组"
+        "group": "每组",
+        "booking": "每次预订"
       },
       "price": "价格",
       "from": "{amount} 起",
       "startsFrom": "起价",
-      "capacityNote": "每辆车最多可乘坐 {max} 位客人"
+      "capacityNote": "每辆车最多可乘坐 {max} 位客人",
+      "packageStartingNote": "指示性起价——最终总额取决于所选配置。",
+      "restaurantLine": "餐饮：{count} 餐 × ฿300 = {total}",
+      "fixedPrice": "套餐固定价格",
+      "fixedPackageNote": "活动、时长和人数均已预设。套餐价格不会变动。"
     },
     "v3": {
       "title": "提交到访申请",

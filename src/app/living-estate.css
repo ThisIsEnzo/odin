@@ -841,7 +841,6 @@ body:has(.le-hero) .ground-header:not(.is-scrolled) {
 .hero-cta:hover,
 .ground-header .ground-header-cta:hover,
 .request-add:hover,
-.le-row-cta:hover,
 .cx-cta:hover,
 .le-table-cta:hover {
   background: #8e4529;
@@ -1007,4 +1006,297 @@ body:not(:has(.le-hero)) .ground-header:not(.is-scrolled) {
 .ground-header {
   top: 0;
   margin: 0;
+}
+
+
+/* Booking-only filled actions. Homepage CTA styling remains unchanged. */
+.estate-booking .request-card-bottom > .request-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 48px;
+  padding: .7rem 1.1rem;
+  border: 1px solid var(--le-clay);
+  border-radius: 2px;
+  background: var(--le-clay);
+  color: var(--le-linen);
+  font-size: .9rem;
+  font-weight: 500;
+  transition: background-color .2s var(--le-ease), transform .2s var(--le-ease), box-shadow .2s var(--le-ease);
+}
+.estate-booking .request-card-bottom > .request-add:hover {
+  background: #8e4529;
+  border-color: #8e4529;
+  color: var(--le-linen);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(168 86 56 / .28);
+}
+.estate-booking .request-card-bottom > .request-add:active { transform: translateY(0); box-shadow: none; }
+.estate-booking .request-card-price p { font-variant-numeric: tabular-nums; }
+.estate-booking .request-card-price small { display: block; margin-top: .25rem; color: var(--le-muted); font-size: .78rem; line-height: 1.45; }
+.estate-booking .request-activity,
+.estate-booking .request-package { transition: border-color .24s var(--le-ease), box-shadow .24s var(--le-ease), transform .24s var(--le-ease); }
+.estate-booking .request-activity.is-included,
+.estate-booking .request-package.is-included { animation: booking-selection-in .32s var(--le-ease); }
+.estate-booking .request-review { animation: booking-stage-in .32s var(--le-ease); }
+.estate-booking .request-errors { animation: booking-error-in .22s var(--le-ease); }
+.estate-booking .request-durations button,
+.estate-booking .request-count button { transition: background-color .18s var(--le-ease), color .18s var(--le-ease), border-color .18s var(--le-ease), transform .18s var(--le-ease); }
+.estate-booking .request-photo img { transition: transform .55s var(--le-ease); }
+@keyframes booking-selection-in { from { box-shadow: 0 0 0 0 rgb(168 86 56 / .3); } to { box-shadow: 0 0 0 9px rgb(168 86 56 / 0); } }
+@keyframes booking-stage-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes booking-error-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .estate-booking .request-activity:hover,
+  .estate-booking .request-package:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -14px rgb(28 26 23 / .35); }
+  .estate-booking .request-activity:hover .request-photo img,
+  .estate-booking .request-package:hover .request-photo img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estate-booking .request-card-bottom > .request-add,
+  .estate-booking .request-activity,
+  .estate-booking .request-package,
+  .estate-booking .request-durations button,
+  .estate-booking .request-count button,
+  .estate-booking .request-photo img { transition: none !important; transform: none !important; }
+  .estate-booking .request-activity.is-included,
+  .estate-booking .request-package.is-included,
+  .estate-booking .request-review,
+  .estate-booking .request-errors { animation: none !important; }
+}
+
+/* Package price hierarchy: only confirmed fixed prices get a strike-through. */
+.le-package-original-price {
+  color: var(--le-muted);
+  font-size: .82rem;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+.le-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 1.65rem;
+  padding: .2rem .5rem;
+  background: var(--le-ochre);
+  color: var(--le-forest);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1;
+  border-radius: 0;
+}
+
+/* ===========================================================================
+   Packages ledger — interaction pass.
+   Replaces the full-row hover slab: no layout jump, no flush-edge band.
+   =========================================================================== */
+.le-ledger .le-row:hover,
+.le-ledger .le-row-motion:hover,
+.le-ledger .le-row-grid:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+}
+.le-row:is(:hover, :focus-within) .le-cta {
+  transform: none;
+  box-shadow: none;
+}
+
+.le-row { position: relative; }
+
+/* Active hairline draws in from the left instead of a solid slab */
+.le-row::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -1px;
+  height: 1px;
+  background: var(--le-clay);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s var(--le-ease);
+  pointer-events: none;
+}
+.le-row:is(:hover, :focus-within)::after { transform: scaleX(1); }
+
+/* Inset warm plate with breathing room on every edge (button no longer
+   touches the highlight boundary) */
+.le-row-grid { position: relative; isolation: isolate; }
+.le-row-grid::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem -1.1rem;
+  z-index: -1;
+  border-radius: 2px;
+  background: rgb(230 220 200 / 0);
+  transition: background-color .25s var(--le-ease);
+  pointer-events: none;
+}
+.le-row:is(:hover, :focus-within) .le-row-grid::before {
+  background: rgb(230 220 200 / .42);
+}
+
+/* Quiet editorial accents */
+.le-row-grid > i,
+.le-row-main h3,
+.le-aside,
+.le-chip {
+  transition: color .2s var(--le-ease), border-color .2s var(--le-ease), transform .2s var(--le-ease);
+}
+.le-row:is(:hover, :focus-within) .le-row-grid > i { transform: translateY(-1px); }
+.le-row:is(:hover, :focus-within) .le-row-main h3 { color: #8e4529; }
+.le-row:is(:hover, :focus-within) .le-aside { border-left-color: rgb(168 86 56 / .45); }
+.le-row:is(:hover, :focus-within) .le-chip { border-color: rgb(168 86 56 / .3); }
+
+/* CTA: colour only, arrow nudges — no lift, no glow */
+.le-row-cta:hover { background: #8e4529; }
+.le-row-cta span[aria-hidden="true"] { transition: transform .2s var(--le-ease); }
+.le-row-cta:hover span[aria-hidden="true"],
+.le-row-cta:focus-visible span[aria-hidden="true"] { transform: translate(2px, -2px); }
+
+@media (max-width: 767px) {
+  .le-row-grid::before { inset: -0.6rem -0.6rem; }
+  .le-row:is(:hover, :focus-within) .le-row-grid > i { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-row::after,
+  .le-row-grid::before,
+  .le-row-grid > i,
+  .le-row-main h3,
+  .le-aside,
+  .le-chip,
+  .le-row-cta span[aria-hidden="true"] { transition: none; }
+  .le-row:is(:hover, :focus-within) .le-row-grid > i { transform: none; }
+  .le-row-cta:hover span[aria-hidden="true"] { transform: none; }
+}
+
+/* Fine-pointer-only card and gallery feedback; no hover animation on touch. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .le-frame-slot .le-frame img {
+    transition: transform .65s var(--le-ease), filter .4s var(--le-ease);
+  }
+  .le-frame-slot:hover .le-frame img {
+    transform: scale(1.08);
+    filter: brightness(1.04) contrast(1.03);
+  }
+  .hero-glass-stats dd,
+  .le-plan-fact dd,
+  .le-facts dd {
+    transition: color .24s var(--le-ease), transform .24s var(--le-ease);
+  }
+  .hero-glass-stats > div:hover dd,
+  .le-plan-fact:hover dd,
+  .le-facts > div:hover dd {
+    transform: translateY(-2px);
+    color: var(--le-ochre);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .le-cta,
+  .hero-cta-primary,
+  .ground-header .ground-header-cta,
+  .request-add,
+  .le-row-cta,
+  .cx-cta,
+  .le-table-cta,
+  .mobile-book-bar-link,
+  .le-row,
+  .le-frame-slot .le-frame img,
+  .hero-glass-stats dd,
+  .le-plan-fact dd,
+  .le-facts dd {
+    transition: none !important;
+    transform: none !important;
+  }
+  .le-cta::before,
+  .hero-cta-primary::before,
+  .ground-header .ground-header-cta::before,
+  .request-add::before,
+  .le-row-cta::before,
+  .cx-cta::before,
+  .le-table-cta::before,
+  .mobile-book-bar-link::before {
+    display: none !important;
+  }
+}
+
+
+/* Fixed package cards — stable rows, included durations and a clear price plate. */
+.estate-booking .request-package { border-radius: 2px; overflow: hidden; }
+.estate-booking .request-package .request-card-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+.estate-booking .request-package-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .85rem;
+}
+.estate-booking .request-package-components {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 1.1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.estate-booking .request-package-component {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: .8rem 0;
+  border-top: 1px solid rgb(31 42 32 / .13);
+}
+.estate-booking .request-package-component-main { flex: 1 1 auto; min-width: 0; }
+.estate-booking .request-package-component-main strong {
+  display: block;
+  color: var(--le-forest);
+  font-size: .96rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.estate-booking .request-package-component-main p {
+  margin: .25rem 0 0;
+  color: var(--le-muted);
+  font-size: .8rem;
+}
+.estate-booking .request-package-component-duration {
+  flex: 0 0 auto;
+  color: var(--le-forest);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.estate-booking .request-package-note {
+  margin: 0 0 1.1rem;
+  color: var(--le-muted);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+.estate-booking .request-package .request-card-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: auto;
+}
+.estate-booking .request-package .request-card-price { min-width: 0; }
+.estate-booking .request-package .request-card-price p {
+  color: var(--le-forest);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }

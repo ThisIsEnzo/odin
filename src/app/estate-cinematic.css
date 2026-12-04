@@ -317,7 +317,7 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 .cx {
   height: 100%;
   box-shadow: 0 1px 2px rgb(28 26 23 / .06), 0 14px 34px -22px rgb(28 26 23 / .4);
-  transition: box-shadow 260ms cubic-bezier(.16, 1, .3, 1);
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1), box-shadow 300ms cubic-bezier(.16, 1, .3, 1);
 }
 .cx-media {
   min-height: 240px;
@@ -329,9 +329,10 @@ html { scrollbar-color: var(--le-stone) var(--le-sand); scrollbar-width: thin; }
 .cx-cta { margin-top: auto; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cx-wrap:hover .cx {
+    transform: translateY(-6px);
     box-shadow: 0 2px 4px rgb(28 26 23 / .07), 0 26px 52px -26px rgb(28 26 23 / .5);
   }
-  .cx-wrap:hover .cx-media img { transform: scale(1.05); }
+  .cx-wrap:hover .cx-media img { transform: scale(1.08); }
 }
 .tilt {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));

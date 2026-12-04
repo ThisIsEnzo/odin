@@ -9,4 +9,3 @@ export const primaryNavItems = [
 export const footerNavItems = [{ href: "/#faq", translationKey: "faq" }] as const;
 // No approved legal content yet: do not publish broken or invented legal destinations.
 export const legalNavItems: readonly {href:string;translationKey:string}[] = [];
-export const bookNowItem = { href: "/book", translationKey: "bookNow" } as const;

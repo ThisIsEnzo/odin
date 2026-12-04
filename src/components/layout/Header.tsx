@@ -4,8 +4,7 @@ import { BrandLogo } from "./BrandLogo";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
-import { buttonVariants } from "@/components/ui/Button";
-import { primaryNavItems, bookNowItem } from "@/lib/nav-items";
+import { primaryNavItems } from "@/lib/nav-items";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileNav } from "./MobileNav";
 
@@ -76,16 +75,6 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher className="hidden xl:inline-flex" />
-          <Link
-            href={bookNowItem.href}
-            className={buttonVariants({
-              variant: "primary",
-              size: "sm",
-              className: "ground-header-cta md:transition-[background-color,color,border-color] md:duration-200",
-            })}
-          >
-            {t(bookNowItem.translationKey)}
-          </Link>
           <MobileNav />
         </div>
       </Container>

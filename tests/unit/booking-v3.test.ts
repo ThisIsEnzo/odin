@@ -14,6 +14,12 @@ describe('V3 canonical request rules',()=>{
   const bounds=unitBounds(guests,2);for(let units=0;units<=guests+1;units++){const d=draft();d.activities=[{activityId:'atv',guestCount:guests,unitCount:units,durationMinutes:30}];expect(schema.safeParse(d).success).toBe(units>=bounds.min&&units<=bounds.max);}
  });
  it.each([3,4,5])('allows 5 guests and %i ATVs',units=>{const d=draft();d.activities=[{activityId:'atv',guestCount:5,unitCount:units,durationMinutes:30}];expect(schema.safeParse(d).success).toBe(true);});
+ it('defaults to the cheapest confirmed duration and leaves pending/mock tiers unset',()=>{
+  expect(createSelection(experiences.find(e=>e.id==='horse-riding')!).durationMinutes).toBe(60);
+  expect(createSelection(experiences.find(e=>e.id==='pony-riding')!).durationMinutes).toBe(60);
+  expect(createSelection(experiences.find(e=>e.id==='atv')!).durationMinutes).toBe(30);
+  expect(createSelection(experiences.find(e=>e.id==='sauna')!).durationMinutes).toBeUndefined();
+ });
  it('preserves flexible unit counts and clamps only when guest changes require it',()=>{const atv=experiences[2]!;expect(withGuestCount({activityId:'atv',guestCount:5,unitCount:4},6,atv).unitCount).toBe(4);expect(withGuestCount({activityId:'atv',guestCount:5,unitCount:5},3,atv).unitCount).toBe(3);expect(withGuestCount({activityId:'atv',guestCount:1,unitCount:1},5,atv).unitCount).toBe(3);});
  it.each(['2026-02-30','2026-10-10','2027-12-01','not-a-date'])('rejects invalid or out-of-window visit date %s',visitDate=>expect(schema.safeParse({...draft(),visitDate}).success).toBe(false));
  it.each(['24:00','10:99','','9:00'])('rejects malformed preference %s',preferredStartTime=>expect(schema.safeParse({...draft(),preferredStartTime}).success).toBe(false));

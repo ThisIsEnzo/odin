@@ -4,38 +4,33 @@ Baseline: `booking/simplified-request-flow` at `c999596458478013baced01f014641a2
 
 ## Package selection
 
-The old homepage CTA lost the package ID; the route passed an ID only as informational context. V3 draft/schema, estimate and persistence supported activities only. CTAs now carry the canonical ID, the form initializes a real package selection, and all three packages can be added/removed directly. Package components appear in Form and Review; Edit and submission retain them. Package-only requests are valid, empty requests are rejected, and malformed IDs, duplicate packages, missing/extra/reordered components and forged canonical quantities are rejected. Unknown client pricing fields are stripped.
+Packages are fixed-price offers. Included activities, duration tiers, participant counts and ATV quantity are part of the canonical package definition. The request form lets a guest add or remove an entire package; it does not let them change its components, duration, guest counts or price. The server schema rejects altered/missing/reordered package components and modified preset values.
 
-Confirmed composition:
+| Package | Fixed inclusions | Base subtotal | Discount | Customer price |
+|---|---|---:|---:|---:|
+| All Inclusive | Horse 1 × 30 min; ATV 1 solo × 30 min; Sauna 1 × 60 min; 1 Restaurant meal | ฿2,200 | 10% | **฿1,980** |
+| Adventure Day | ATV 1 solo × 30 min; Horse 1 × 30 min | ฿1,400 | 10% | **฿1,260** |
+| Couple Escape | Horse 2 × 30 min; Sauna 2 × 60 min; 2 Restaurant meals | ฿3,200 | 15% | **฿2,720** |
 
-| Package | Components |
-|---|---|
-| All Inclusive | Horse Riding, ATV, Sauna |
-| Adventure Day | ATV, Horse Riding |
-| Couple Escape | Horse Riding for **2 riders**, Sauna |
-
-Restaurant is absent from every canonical package. Couple Escape uses `guestCount: 2` in its Horse component, not duplicated display text. Other components retain the request model's one-guest/one-ATV baseline; these are request defaults, not an assertion of approved package capacity. Sauna arrangements, especially Couple Escape's Sauna guest count, still require business confirmation.
-
-Package durations are absent by default. Guests may request an existing approved activity duration or leave it pending; no shortest-tier duration is inserted automatically. A configured package duration initializes the selection and locks that component's duration control.
+Package prices are fixed. The displayed customer price is the base subtotal after the configured package discount. The UI does not show 'From' for packages and no selected package control can alter the fixed inputs.
 
 ## Pricing and business inputs
 
-| Activity | Confirmed tiers (THB) | Billing |
+| Activity | Approved tiers (THB) | Billing |
 |---|---|---|
-| Horse | 60: 1200; 90: 1600; 120: 2000 | Per rider; 2 × 90 = 3200 |
-| Pony | 60: 600; 90: 800; 120: 1000 | Per rider |
-| ATV | 30: solo 600 / shared 900; 60: solo 1000 / shared 1500 | Occupancy per ATV |
-| Sauna | 60: 600; 90: 800; 120: 1000 | **Pending**, never multiplied by guests |
+| Horse Riding | 30: 800; 60: 1500; 90: 2200 | Per rider; maximum rider weight 90 kg |
+| Pony | 60: 600; 90: 800; 120: 1000 | Per rider; existing 60 kg limit unchanged |
+| ATV | 30: solo 600 / shared 900; 60: solo 1000 / shared 1500; 120: solo 1800 | Per vehicle; maximum weight 120 kg; shared 120-minute pricing remains pending |
+| Sauna | 60: 500; 120: 900 | **Per person** |
+| Restaurant | 300 per person, per meal | Charged only when included in a package |
 
-ATV validates `ceil(guests / 2) <= vehicles <= guests`. Shared vehicles = guests − vehicles; solo vehicles = 2 × vehicles − guests. For 5 guests, 30-minute totals are 2400 / 2700 / 3000 for 3 / 4 / 5 vehicles. Five guests with three ATVs at 60 minutes = 4000. Unknown 90/120-minute ATV prices remain pending and cannot be submitted as approved durations.
+ATV retains the existing occupancy arithmetic for 30/60-minute tiers: shared vehicles = guests − vehicles; solo vehicles = 2 × vehicles − guests. The 120-minute tier is solo-only. If any 120-minute vehicle has two occupants, the estimate remains pending rather than applying the solo rate to a shared vehicle.
 
-Horse/Pony 90/60 kg limits remain information on V3 cards; no weight input was introduced.
+Sauna uses `quantityBasis: participant` and a per-person booking model. One guest pays ฿500 for 60 minutes; two guests pay ฿1,000. The 120-minute rate is ฿900 per person.
 
-The existing fixed-price package architecture is preserved as explicit `pricingMode: fixed`. No fixed package price has been confirmed. Legacy mock amounts were removed; internal zero placeholders are marked mock and never rendered or billed as zero. All production packages remain Manager to confirm. Explicit `sum_components` support is available for future approved configuration and tested; switching to it is a business decision. Component totals remain pending whenever any billing basis/duration is unknown; no partial grand total is fabricated.
+Restaurant meals use the fixed package party size, never a sum of guests across activities. The per-person meal amount is ฿300.
 
-Package `discountPercent` is config-driven. Null/undefined/zero produces no discount row or badge. Positive discounts are exact basis-point offers scoped to the package, passed through the existing planner alongside general promotions. Default policy is **EXCLUSIVE**; `discountStacking` and optional `discountStackingGroup` can explicitly select STACKABLE or BEST_ONLY. This preserves conflict groups, best-price selection and sequential percentage arithmetic instead of automatically combining matches. A losing package offer does not produce a misleading discount row. Production percentages remain zero because no percentage was confirmed. Positive percentages and approved fixed/component prices are synthetic test/browser fixtures only.
-
-Remaining business inputs: approved fixed package prices (or explicit approval for component-sum mode), actual package discount percentages and stacking policy, approved/default package component durations and quantities, Sauna billing basis and package guest arrangements.
+Package price amounts in canonical data store the base subtotal before the package discount. The existing exact minor-unit promotion planner applies each configured package discount once, with EXCLUSIVE stacking.
 
 ## Authority, persistence and notifications
 
